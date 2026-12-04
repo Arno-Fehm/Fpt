@@ -1,0 +1,37 @@
+--- a/Nyll/SchemeTheory/Pi1/Affine/Over.lean
++++ b/Nyll/SchemeTheory/Pi1/Affine/Over.lean
+@@ -49,7 +49,7 @@
+   [P.IsStableUnderBaseChange] [Q.IsStableUnderBaseChange]
+ 
+ /-- Pullback along the identity is naturally isomorphic to the identity on the relative category. -/
+-def MorphismProperty.Over.pullbackId [HasPullbacks C] (X : C) :
++def MorphismProperty.Over.nyllPullbackId [HasPullbacks C] (X : C) :
+     MorphismProperty.Over.pullback P Q (𝟙 X) ≅ 𝟭 _ :=
+   NatIso.ofComponents
+     (fun A ↦ MorphismProperty.Over.isoMk
+@@ -68,12 +68,12 @@
+   Equivalence.mk
+     (MorphismProperty.Over.pullback P Q e.inv)
+     (MorphismProperty.Over.pullback P Q e.hom)
+-    ((MorphismProperty.Over.pullbackId P Q _).symm ≪≫
++    ((MorphismProperty.Over.nyllPullbackId P Q _).symm ≪≫
+       MorphismProperty.Over.pullbackCongr e.hom_inv_id.symm ≪≫
+       MorphismProperty.Over.pullbackComp e.hom e.inv)
+     ((MorphismProperty.Over.pullbackComp e.inv e.hom).symm ≪≫
+       MorphismProperty.Over.pullbackCongr e.inv_hom_id ≪≫
+-      (MorphismProperty.Over.pullbackId P Q _))
++      (MorphismProperty.Over.nyllPullbackId P Q _))
+ 
+ end CategoryTheory
+ 
+--- a/Nyll/EtaleFundamentalGroups/Pi1/GaloisCategories/FundamentalGroup.lean
++++ b/Nyll/EtaleFundamentalGroups/Pi1/GaloisCategories/FundamentalGroup.lean
+@@ -27,7 +27,7 @@
+ open CategoryTheory
+ 
+ @[simp]
+-lemma CategoryTheory.Aut.one_hom {C : Type*} [Category C] (X : C) :
++lemma CategoryTheory.Aut.nyll_one_hom {C : Type*} [Category C] (X : C) :
+     (1 : Aut X).asIso.hom = (1 : End X).asHom := rfl
+ 
+ namespace CategoryTheory.PreGaloisCategory

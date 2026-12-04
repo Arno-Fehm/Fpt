@@ -1,0 +1,221 @@
+--- a/TauCeti/RingTheory/GradedAlgebra/HomogeneousLocalization/Basic.lean
++++ b/TauCeti/RingTheory/GradedAlgebra/HomogeneousLocalization/Basic.lean
+@@ -135,7 +135,7 @@
+ /-- A surjective graded ring homomorphism `F` induces a surjection `A_{(s)} →+* B_{(F s)}` for
+ every homogeneous `s`: a fraction `b / F(s)ⁿ` with `b` of degree `n • d` is the image of
+ `a / sⁿ`, where `a` is the degree-`n • d` component of any preimage of `b`. -/
+-theorem Away.map_surjective {F : 𝒜 →+*ᵍ ℬ} (hF : Function.Surjective F) {s : A} {d : ι}
++theorem Away.TauCeti.map_surjective {F : 𝒜 →+*ᵍ ℬ} (hF : Function.Surjective F) {s : A} {d : ι}
+     (hs : s ∈ 𝒜 d) : Function.Surjective (Away.map F s) := by
+   intro z
+   obtain ⟨n, b, hb, rfl⟩ := Away.mk_surjective ℬ (Graded.map_mem F hs) z
+@@ -144,6 +144,10 @@
+   rw [Away.map_mk]
+   congr 1
+   rw [GradedRingHom.map_directSumDecompose, DirectSum.decompose_of_mem_same ℬ hb]
++
++namespace Away
++export TauCeti (map_surjective)
++end Away
+ 
+ /-- Rescaling homogeneous coordinates does not change `Away.lift`: if `ψ a = cⁿ φ a` for every
+ `a` of degree `n`, then `φ` and `ψ` induce the same homomorphism `A_{(f)} →+* R`. -/
+@@ -200,18 +204,20 @@
+ 
+ /-- The degree-zero coefficient map sends `a` to the ordinary fraction `a/1`. -/
+ @[simp]
+-theorem val_fromZeroRingHom {ι A σ : Type*} [AddCommMonoid ι] [DecidableEq ι]
++theorem TauCeti.val_fromZeroRingHom {ι A σ : Type*} [AddCommMonoid ι] [DecidableEq ι]
+     [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ι → σ)
+     [GradedRing 𝒜] (P : Submonoid A) (a : 𝒜 0) :
+     (fromZeroRingHom 𝒜 P a).val = algebraMap A (Localization P) a :=
+   Localization.mk_one_eq_algebraMap _
+ 
++export TauCeti (val_fromZeroRingHom)
++
+ variable {ι R A : Type*} [AddCommMonoid ι] [DecidableEq ι]
+   [CommRing R] [CommRing A] [Algebra R A]
+   (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜] (P : Submonoid A)
+ 
+ /-- Homogeneous localization of a graded algebra is an algebra over its coefficient ring. -/
+-instance algebra : Algebra R (HomogeneousLocalization 𝒜 P) where
++instance TauCeti.algebra : Algebra R (HomogeneousLocalization 𝒜 P) where
+   algebraMap := (fromZeroRingHom 𝒜 P).comp (algebraMap R (𝒜 0))
+   commutes' _ _ := mul_comm _ _
+   smul_def' r z := by
+@@ -220,6 +226,8 @@
+       val_fromZeroRingHom, SetLike.GradeZero.coe_algebraMap]
+     rw [← IsScalarTower.algebraMap_apply R A (Localization P)]
+ 
++export TauCeti (algebra)
++
+ /-- The coefficient map is the composite through the degree-zero part. -/
+ theorem algebraMap_eq_comp :
+     algebraMap R (HomogeneousLocalization 𝒜 P) =
+@@ -227,12 +235,14 @@
+ 
+ /-- Forgetting homogeneity respects coefficients. -/
+ @[simp]
+-theorem val_algebraMap (r : R) :
++theorem TauCeti.val_algebraMap (r : R) :
+     (algebraMap R (HomogeneousLocalization 𝒜 P) r).val =
+       algebraMap R (Localization P) r := by
+   rw [algebraMap_eq_comp, RingHom.comp_apply, val_fromZeroRingHom]
+   simp only [SetLike.GradeZero.coe_algebraMap,
+     ← IsScalarTower.algebraMap_apply R A (Localization P)]
++
++export TauCeti (val_algebraMap)
+ 
+ /-- The coefficient action factors through homogeneous localization into ordinary localization. -/
+ instance isScalarTower :
+--- a/TauCeti/RingTheory/MvPolynomial/Homogeneous.lean
++++ b/TauCeti/RingTheory/MvPolynomial/Homogeneous.lean
+@@ -33,7 +33,7 @@
+ by `a ^ n`, after any change of coefficient ring.
+ 
+ This is not a global `simp` lemma: the degree `n` cannot be inferred from its left-hand side. -/
+-theorem eval₂_const_mul {σ R S : Type*} [CommSemiring R] [CommSemiring S]
++theorem TauCeti.eval₂_const_mul {σ R S : Type*} [CommSemiring R] [CommSemiring S]
+     {p : MvPolynomial σ R} {n : ℕ} (hp : p.IsHomogeneous n)
+     (f : R →+* S) (g : σ → S) (a : S) :
+     _root_.MvPolynomial.eval₂ f (fun i ↦ a * g i) p =
+@@ -45,6 +45,8 @@
+   have hdeg : ∑ i ∈ d.support, d i = n := (hp.degree_eq_sum_deg_support hd).symm
+   simp only [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, hdeg]
+   ring
++
++export TauCeti (eval₂_const_mul)
+ 
+ /-- Scaling the variables of a homogeneous polynomial by a scalar scales its algebra
+ evaluation by the corresponding power of that scalar. The scalar algebra may differ
+--- a/TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean
++++ b/TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean
+@@ -70,7 +70,7 @@
+ /-- `Proj.map f` lies over `Spec` of the ring homomorphism `𝒜 0 →+* ℬ 0` induced by `f` on the
+ degree-zero parts. -/
+ @[reassoc (attr := simp)]
+-theorem map_toSpecZero (f : 𝒜 →+*ᵍ ℬ) (hf : HomogeneousIdeal.irrelevant ℬ ≤
++theorem TauCeti.map_toSpecZero (f : 𝒜 →+*ᵍ ℬ) (hf : HomogeneousIdeal.irrelevant ℬ ≤
+     (HomogeneousIdeal.irrelevant 𝒜).map f) :
+     map f hf ≫ toSpecZero 𝒜 =
+       toSpecZero ℬ ≫ Spec.map (CommRingCat.ofHom f.gradedZeroRingHom) := by
+@@ -91,6 +91,8 @@
+     rw [h𝒜, Away.map_mk]
+     exact Localization.mk_eq_mk_iff.mpr (by simp [Localization.r_iff_exists])
+   exact key
++
++export TauCeti (map_toSpecZero map_toSpecZero_assoc)
+ 
+ /-- Mutually inverse graded ring homomorphisms `f : 𝒜 →+*ᵍ ℬ` and `g : ℬ →+*ᵍ 𝒜` induce mutually
+ inverse morphisms `Proj.map f` and `Proj.map g`. -/
+--- a/TauCeti/AlgebraicGeometry/Morphisms/SchemeTheoreticallyDominant.lean
++++ b/TauCeti/AlgebraicGeometry/Morphisms/SchemeTheoreticallyDominant.lean
+@@ -43,11 +43,17 @@
+ variable {W X Y S : Scheme.{u}}
+ 
+ /-- If a composite is scheme-theoretically dominant, so is its second factor. -/
+-theorem _root_.AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_comp
++theorem _root_.AlgebraicGeometry.IsSchemeTheoreticallyDominant.TauCeti.of_comp
+     (f : W ⟶ X) (g : X ⟶ Y) [IsSchemeTheoreticallyDominant (f ≫ g)] :
+     IsSchemeTheoreticallyDominant g := by
+   constructor
+   exact eq_bot_iff.mpr ((Scheme.Hom.le_ker_comp f g).trans (f ≫ g).ker_eq_bot.le)
++
++end TauCeti
++namespace AlgebraicGeometry.IsSchemeTheoreticallyDominant
++export TauCeti (of_comp)
++end AlgebraicGeometry.IsSchemeTheoreticallyDominant
++namespace TauCeti
+ 
+ /-- Two morphisms into a separated scheme over a base agree if they agree after precomposition
+ with a scheme-theoretically dominant morphism. The source need not be reduced. -/
+--- a/TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean
++++ b/TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean
+@@ -133,10 +133,12 @@
+ sends to the generic point of `Y` (`genericPoint_eq_of_isDominant`). It is characterised by
+ `SpecMap_functionFieldMap_fromSpecStalk` and `eq_functionFieldMap_iff`, and it sends the germ of a
+ section `s` to the germ of `f^* s` (`germToFunctionField_functionFieldMap`). -/
+-noncomputable def functionFieldMap (f : X ⟶ Y) [IsDominant f] :
++noncomputable def TauCeti.functionFieldMap (f : X ⟶ Y) [IsDominant f] :
+     Y.functionField ⟶ X.functionField :=
+   Y.presheaf.stalkSpecializes (specializes_of_eq f.genericPoint_eq_of_isDominant) ≫
+     f.stalkMap (genericPoint X)
++
++export TauCeti (functionFieldMap)
+ 
+ /-- **The pullback of rational functions describes the image of the generic point**: for a
+ dominant morphism `f : X ⟶ Y` of irreducible schemes, the canonical morphism `Spec K(X) ⟶ X`
+--- a/TauCeti/AlgebraicGeometry/IdealSheaf/OfIdealTop.lean
++++ b/TauCeti/AlgebraicGeometry/IdealSheaf/OfIdealTop.lean
+@@ -127,7 +127,7 @@
+ sheaf generated by the pullbacks of the elements of `I`: the zero scheme of `I` pulls back to the
+ zero scheme of `f^*(I)`. -/
+ @[simp]
+-theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.comap_ofIdealTop (I : Ideal Γ(Y, ⊤))
++theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.TauCeti.comap_ofIdealTop (I : Ideal Γ(Y, ⊤))
+     (f : X ⟶ Y) :
+     (Scheme.IdealSheafData.ofIdealTop I).comap f =
+       Scheme.IdealSheafData.ofIdealTop (I.map f.appTop.hom) := by
+@@ -153,6 +153,12 @@
+       pullback.condition]
+     exact J.ker_subschemeι.ge.trans (Scheme.Hom.le_ker_comp _ _)
+ 
++end TauCeti
++namespace AlgebraicGeometry.Scheme.IdealSheafData
++export TauCeti (comap_ofIdealTop)
++end AlgebraicGeometry.Scheme.IdealSheafData
++namespace TauCeti
++
+ /-- **Base change of a closed subscheme of an affine scheme.** For a ring map `R ⟶ S` whose
+ induced morphism `Spec S ⟶ Spec R` is a closed immersion, for instance a surjective ring map, the
+ base change of this closed immersion along `f : X ⟶ Spec R` is the zero scheme of the ideal of
+--- a/TauCeti/AlgebraicGeometry/IdealSheaf/Comap.lean
++++ b/TauCeti/AlgebraicGeometry/IdealSheaf/Comap.lean
+@@ -77,7 +77,7 @@
+ inverse image of `I * J` is `I.comap f * J.comap f`. If these ideals define effective Cartier
+ divisors, this is the ideal-sheaf identity underlying compatibility of their sum with pullback. -/
+ @[simp]
+-theorem comap_mul (I J : Y.IdealSheafData) (f : X ⟶ Y) :
++theorem TauCeti.comap_mul (I J : Y.IdealSheafData) (f : X ⟶ Y) :
+     (I * J).comap f = I.comap f * J.comap f := by
+   -- The proof is local on `X`. Pull back the affine open cover of `Y`; on each member, transport
+   -- across the pullback square, use multiplicativity over the affine target, and then restrict
+@@ -106,15 +106,19 @@
+     _ = (I.comap f).comap g * (J.comap f).comap g := by rw [comap_comp, comap_comp]
+     _ = (I.comap f * J.comap f).comap g := (comap_mul_of_isOpenImmersion _ _ _).symm
+ 
++export TauCeti (comap_mul)
++
+ /-- The inverse image of a power of an ideal sheaf is the power of the inverse image. When the
+ ideals define effective Cartier divisors, this identifies the inverse image of `n • D` with `n`
+ times the inverse image of `D`. -/
+ @[simp]
+-theorem comap_pow (I : Y.IdealSheafData) (f : X ⟶ Y) (n : ℕ) :
++theorem TauCeti.comap_pow (I : Y.IdealSheafData) (f : X ⟶ Y) (n : ℕ) :
+     (I ^ n).comap f = I.comap f ^ n := by
+   induction n with
+   | zero => simp
+   | succ n hn => rw [pow_succ, pow_succ, comap_mul, hn]
++
++export TauCeti (comap_pow)
+ 
+ /-- The inverse image of a finite product of ideal sheaves is the product of the inverse images.
+ When the ideals involved define effective Cartier divisors, this is the corresponding identity
+--- a/TauCeti/AlgebraicGeometry/Morphisms/FinitePresentation.lean
++++ b/TauCeti/AlgebraicGeometry/Morphisms/FinitePresentation.lean
+@@ -40,7 +40,7 @@
+ /-- **Cancellation for morphisms locally of finite presentation** (Stacks, Tag 02FV). If
+ `f ≫ g` is locally of finite presentation and `g` is locally of finite type, then `f` is locally
+ of finite presentation. -/
+-theorem locallyOfFinitePresentation_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
++theorem TauCeti.locallyOfFinitePresentation_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+     [hfg : LocallyOfFinitePresentation (f ≫ g)] [hg : LocallyOfFiniteType g] :
+     LocallyOfFinitePresentation f := by
+   -- the locality instances of the two properties, from their affine-local descriptions
+@@ -79,4 +79,6 @@
+   rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] at hfg
+   exact hfg.of_comp_finiteType _ hg
+ 
++export TauCeti (locallyOfFinitePresentation_of_comp)
++
+ end AlgebraicGeometry

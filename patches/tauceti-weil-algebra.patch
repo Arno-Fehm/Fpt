@@ -1,0 +1,94 @@
+--- a/TauCeti/GroupTheory/PGroup.lean
++++ b/TauCeti/GroupTheory/PGroup.lean
+@@ -68,7 +68,7 @@
+   (hG g).elim fun n hn => ⟨n, by rw [← map_pow, hn, map_one]⟩
+ 
+ /-- A product of two `p`-groups is a `p`-group. -/
+-theorem _root_.IsPGroup.prod (hG : IsPGroup p G) (hH : IsPGroup p H) :
++theorem _root_.IsPGroup.TauCeti.prod (hG : IsPGroup p G) (hH : IsPGroup p H) :
+     IsPGroup p (G × H) := by
+   rintro ⟨g, h⟩
+   obtain ⟨m, hm⟩ := hG g
+@@ -240,3 +240,7 @@
+       (QuotientGroup.quotientMulEquivOfEq hφ.symm)
+ 
+ end TauCeti
++
++namespace IsPGroup
++export TauCeti (prod)
++end IsPGroup
+--- a/TauCeti/RepresentationTheory/Irreducible.lean
++++ b/TauCeti/RepresentationTheory/Irreducible.lean
+@@ -91,11 +91,15 @@
+ /-- **An irreducible representation has a nonzero carrier.** This is `IsSimpleModule.nontrivial`
+ for `ρ.asModule`, read back on `V` along `ρ.asModuleEquiv`; the Mathlib statement is not an
+ instance, so nothing supplies `Nontrivial V` without naming it. -/
+-theorem IsIrreducible.nontrivial {ρ : Representation k G V}
++theorem IsIrreducible.TauCeti.nontrivial {ρ : Representation k G V}
+     (h : ρ.IsIrreducible) : Nontrivial V :=
+   have _ : ρ.IsIrreducible := h
+   have _ := IsSimpleModule.nontrivial k[G] ρ.asModule
+   ρ.asModuleEquiv.symm.toEquiv.nontrivial
++
++namespace IsIrreducible
++export TauCeti (nontrivial)
++end IsIrreducible
+ 
+ /-- **A finite-dimensional irreducible representation has positive dimension.** This is what makes
+ the degree of an irreducible character positive, and, cast into the base field by
+--- a/TauCeti/RepresentationTheory/Subrepresentation.lean
++++ b/TauCeti/RepresentationTheory/Subrepresentation.lean
+@@ -98,11 +98,13 @@
+ 
+ /-- The bottom subrepresentation carries the bottom subspace. -/
+ @[simp]
+-lemma toSubmodule_bot : (⊥ : Subrepresentation ρ).toSubmodule = ⊥ := rfl
++lemma TauCeti.toSubmodule_bot : (⊥ : Subrepresentation ρ).toSubmodule = ⊥ := rfl
+ 
+ /-- The top subrepresentation carries the top subspace. -/
+ @[simp]
+-lemma toSubmodule_top : (⊤ : Subrepresentation ρ).toSubmodule = ⊤ := rfl
++lemma TauCeti.toSubmodule_top : (⊤ : Subrepresentation ρ).toSubmodule = ⊤ := rfl
++
++export TauCeti (toSubmodule_bot toSubmodule_top)
+ 
+ /-- The subrepresentation lattice of a nontrivial representation is nontrivial. -/
+ instance instNontrivial [Nontrivial W] : Nontrivial (Subrepresentation ρ) :=
+@@ -111,8 +113,10 @@
+ 
+ /-- One subrepresentation is contained in another exactly when the subspace it carries is. -/
+ @[simp]
+-lemma toSubmodule_le_toSubmodule {ρ₁ ρ₂ : Subrepresentation ρ} :
++lemma TauCeti.toSubmodule_le_toSubmodule {ρ₁ ρ₂ : Subrepresentation ρ} :
+     ρ₁.toSubmodule ≤ ρ₂.toSubmodule ↔ ρ₁ ≤ ρ₂ := Iff.rfl
++
++export TauCeti (toSubmodule_le_toSubmodule)
+ 
+ /-- One subrepresentation is strictly contained in another exactly when the subspace it carries
+ is. -/
+@@ -155,10 +159,12 @@
+ 
+ /-- **The inclusion of a subrepresentation**, as an intertwining map: the analogue of
+ `Submodule.subtype`, which is the linear map underlying it. -/
+-def subtype (ρ' : Subrepresentation ρ) :
++def TauCeti.subtype (ρ' : Subrepresentation ρ) :
+     Representation.IntertwiningMap ρ'.toRepresentation ρ where
+   toLinearMap := ρ'.toSubmodule.subtype
+   isIntertwining' _ := by ext; rfl
++
++export TauCeti (subtype)
+ 
+ /-- The inclusion of a subrepresentation acts by the subtype coercion. -/
+ @[simp]
+@@ -184,8 +190,10 @@
+     toSubmodule_bot]
+ 
+ /-- The inclusion of a subrepresentation is injective. -/
+-theorem subtype_injective (ρ' : Subrepresentation ρ) : Function.Injective ρ'.subtype := by
++theorem TauCeti.subtype_injective (ρ' : Subrepresentation ρ) : Function.Injective ρ'.subtype := by
+   simpa only [coe_subtype] using Subtype.val_injective
++
++export TauCeti (subtype_injective)
+ 
+ /-- The inclusion of a subrepresentation is zero exactly when the subrepresentation is zero. -/
+ @[simp]

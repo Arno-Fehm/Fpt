@@ -1,0 +1,28 @@
+Fpt Academic Noncommercial License
+
+Each rights holder grants permission, free of charge, to use, copy, check,
+modify, and distribute the original Fpt formalization, in source or compiled
+form, for noncommercial research, private study, and teaching. This permission
+is available to independent researchers as well as institutions.
+
+When sharing copies or adaptations, include this license, retain existing
+authorship and attribution notices, and identify any changes you have made.
+Recipients receive the same permissions for the original Fpt material.
+
+Commercial use of the original Fpt material requires separate permission
+from the relevant rights holders.
+
+Scope
+
+This license covers the original Lean code and accompanying documentation
+to the extent that their authors hold the relevant rights. Third-party
+material, including dependencies, upstream portions of patches, and code
+carrying a separate license or notice, is governed by its respective terms.
+See in particular the LICENSE and NOTICE in Fpt/References/FermatsLastTheorem/.
+
+This license concerns the expression of the formalization. Mathematical
+facts, theorems, and methods may be used independently of this code.
+Rights available under applicable law are unaffected.
+
+The material is provided as is, without warranty. To the extent permitted
+by law, the rights holders disclaim liability arising from its use.

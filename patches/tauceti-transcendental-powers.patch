@@ -1,0 +1,60 @@
+--- a/TauCeti/RingTheory/Algebraic/LinearIndependent.lean
++++ b/TauCeti/RingTheory/Algebraic/LinearIndependent.lean
+@@ -44,7 +44,7 @@
+ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+ 
+ /-- The powers of a transcendental element are linearly independent over the base ring. -/
+-theorem _root_.Transcendental.linearIndependent_pow {x : A} (hx : Transcendental R x) :
++theorem _root_.Transcendental.TauCeti.linearIndependent_pow {x : A} (hx : Transcendental R x) :
+     LinearIndependent R fun n : ℕ ↦ x ^ n := by
+   simpa [Function.comp_def] using (Polynomial.basisMonomials R).linearIndependent.map_injOn
+     (Polynomial.aeval x).toLinearMap (transcendental_iff_injective.mp hx).injOn
+@@ -54,7 +54,8 @@
+ theorem _root_.Transcendental.finrank_span_range_pow {K B : Type*} [CommRing K] [Nontrivial K]
+     [Ring B] [Algebra K B] {x : B} (hx : Transcendental K x) (n : ℕ) :
+     Module.finrank K (Submodule.span K (Set.range fun i : Fin n ↦ x ^ (i : ℕ))) = n :=
+-  (finrank_span_eq_card (hx.linearIndependent_pow.comp _ Fin.val_injective)).trans
+-    (Fintype.card_fin n)
++  (finrank_span_eq_card
++    ((Transcendental.TauCeti.linearIndependent_pow hx).comp _ Fin.val_injective)).trans
++      (Fintype.card_fin n)
+ 
+ /-- **The products `x ^ i y ^ j` are linearly independent**: in a tower `R → K → A` with `K` a
+@@ -67,7 +68,8 @@
+       {p | p.2 < (minpoly K y).natDegree} := by
+   -- The powers of `x` are independent over `R`, those of `y` below `(minpoly K y).natDegree`
+   -- over `K`.
+-  have h := linearIndependent_smul (R := R) hx.linearIndependent_pow (linearIndependent_pow y)
++  have h := linearIndependent_smul (R := R)
++    (Transcendental.TauCeti.linearIndependent_pow hx) (linearIndependent_pow y)
+   have hinj : Function.Injective fun p : {p : ℕ × ℕ | p.2 < (minpoly K y).natDegree} ↦
+       ((p : ℕ × ℕ).1, (⟨(p : ℕ × ℕ).2, p.2⟩ : Fin (minpoly K y).natDegree)) :=
+     fun p q hpq ↦ by
+@@ -79,3 +81,7 @@
+   simp [Algebra.smul_def]
+ 
+ end TauCeti
++
++namespace Transcendental
++export TauCeti (linearIndependent_pow)
++end Transcendental
+--- a/TauCeti/FieldTheory/FunctionField/Place/RatFunc/Order.lean
++++ b/TauCeti/FieldTheory/FunctionField/Place/RatFunc/Order.lean
+@@ -113,7 +113,8 @@
+   rw [ord_adicOfIrreducible_X, ite_eq_left (Associated.refl _)]
+ 
+ /-- `X` is not a proper power in `k(X)`: it has order one at the place `X = 0`. -/
+-theorem _root_.RatFunc.pow_ne_X {n : ℕ} (hn : 1 < n) (c : RatFunc k) : c ^ n ≠ RatFunc.X := by
++theorem _root_.RatFunc.TauCeti.pow_ne_X {n : ℕ} (hn : 1 < n) (c : RatFunc k) :
++    c ^ n ≠ RatFunc.X := by
+   intro h
+   have h1 := congrArg (adicOfIrreducible (irreducible_X (R := k))).ord h
+   rw [ord_pow, ord_adicOfIrreducible_X_self] at h1
+@@ -265,3 +266,7 @@
+       ord_adicOfIrreducible_pos_iff hq hf]
+ 
+ end TauCeti.Place
++
++namespace RatFunc
++export TauCeti (pow_ne_X)
++end RatFunc

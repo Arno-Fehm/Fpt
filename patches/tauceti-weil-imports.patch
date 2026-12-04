@@ -1,0 +1,31 @@
+--- a/TauCeti/Algebra/Homology/ShortComplex/PreservesHomology.lean
++++ b/TauCeti/Algebra/Homology/ShortComplex/PreservesHomology.lean
+@@ -41,7 +41,7 @@
+ `mapCyclesIso` and `mapHomologyIso`, the class map of `S.map F` is the image under `F` of the
+ class map of `S`. -/
+ @[reassoc (attr := simp)]
+-theorem homologyπ_comp_mapHomologyIso_hom [S.HasHomology] [(S.map F).HasHomology]
++theorem TauCeti.homologyπ_comp_mapHomologyIso_hom [S.HasHomology] [(S.map F).HasHomology]
+     [F.PreservesLeftHomologyOf S] :
+     (S.map F).homologyπ ≫ (S.mapHomologyIso F).hom =
+       (S.mapCyclesIso F).hom ≫ F.map S.homologyπ := by
+@@ -61,4 +61,6 @@
+     congrArg (· ≫ F.map S.homologyπ)
+       (congrArg Iso.hom (LeftHomologyData.mapCyclesIso_eq h F)).symm
+ 
++export TauCeti (homologyπ_comp_mapHomologyIso_hom homologyπ_comp_mapHomologyIso_hom_assoc)
++
+ end CategoryTheory.ShortComplex
+--- a/TauCeti/RingTheory/AdicCompletion/Pi.lean
++++ b/TauCeti/RingTheory/AdicCompletion/Pi.lean
+@@ -76,5 +76,9 @@
+   rw [piEquivOfFintype_apply, piEquivOfFintype_apply, pi_of, hx]
+ 
+ /-- A finite product of `I`-adically complete modules is `I`-adically complete. -/
+-instance IsAdicComplete.pi [Finite ι] [∀ i, IsAdicComplete I (M i)] :
++instance IsAdicComplete.TauCeti.pi [Finite ι] [∀ i, IsAdicComplete I (M i)] :
+     IsAdicComplete I (∀ i, M i) where
++
++namespace IsAdicComplete
++export TauCeti (pi)
++end IsAdicComplete

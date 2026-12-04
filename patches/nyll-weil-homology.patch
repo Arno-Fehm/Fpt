@@ -1,0 +1,21 @@
+diff --git a/Nyll/SchemeTheory/HomologicalAlgebra/HomologySequenceExactFunctor.lean b/Nyll/SchemeTheory/HomologicalAlgebra/HomologySequenceExactFunctor.lean
+--- a/Nyll/SchemeTheory/HomologicalAlgebra/HomologySequenceExactFunctor.lean
++++ b/Nyll/SchemeTheory/HomologicalAlgebra/HomologySequenceExactFunctor.lean
+@@ -38,7 +38,7 @@ theorem pOpcycles_mapOpcyclesIso_hom :
+   (S.rightHomologyData.map F).pOpcycles_comp_opcyclesIso_hom
+ 
+ /-- The existing homology comparison retains the original projection of cycles. -/
+-theorem homologyπ_mapHomologyIso_hom :
++theorem nyll_homologyπ_mapHomologyIso_hom :
+     (S.map F).homologyπ ≫ (S.mapHomologyIso F).hom =
+       (S.mapCyclesIso F).hom ≫ F.map S.homologyπ := by
+   let h := S.leftHomologyData
+@@ -152,7 +152,7 @@ theorem map_δ_eq (i j : ι) (hij : c.Rel i j) :
+     HomologicalComplex.map_opcyclesToCycles F S.X₂ i j
+   have hπ : T.X₁.homologyπ j ≫ eH₁.hom =
+       eC₁.hom ≫ F.map (S.X₁.homologyπ j) :=
+-    (S.X₁.sc j).homologyπ_mapHomologyIso_hom F
++    (S.X₁.sc j).nyll_homologyπ_mapHomologyIso_hom F
+   have h₂ : (F.map p ≫ eO₂.inv) ≫ HomologicalComplex.opcyclesMap T.g i =
+       (F.map q ≫ eH₃.inv) ≫ T.X₃.homologyι i := by
+     apply (cancel_mono eO₃.hom).1

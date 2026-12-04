@@ -1,0 +1,14 @@
+{
+  "challenge_module": "FptComparator.Challenge",
+  "solution_module": "FptComparator.Solution",
+  "theorem_names": [
+    "FptComparator.theorem_1_1_char_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
