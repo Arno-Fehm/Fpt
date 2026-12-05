@@ -1,5 +1,9 @@
 # Fpt in Lean
 
+This lean repository contains a full formalization of Theorem 1.1 in the case p=3: There is one existential formula phi_3(x,u) in the language of rings that uniformly defines F_q[u] in F_q(t), for all q=3^n. The rest of this readme.md is AI geneated.
+
+## content and checks
+
 The section and theorem numbers below follow Fpt-62, the manuscript used for the initial formalization. Section 1 contains the formal statements and the proofs of the corollaries from Theorem 1.1. Section 2 proves Theorem 1.1 under the hypothesis of an existentially definable $\ell$-pole predicate. These corollary proofs and the Section 2 reduction have no admissions. Section 3 contains the general descent argument and the characteristic-three construction through Theorem 1.1, with the literature inputs listed below.
 
 Run `lake build Fpt` from this directory. On a fresh checkout, first run `lake run patch-deps`. Lake reapplies the compatibility patches after dependency updates. They give distinct names to declarations that overlap between the Weil, Nyll and TauCeti libraries. The project pins Lean 4.35.0, mathlib, Weil conjectures, Hilbert10, Nyll and TauCeti. Import `Fpt` to use the results. [Toolchain](lean-toolchain) · [Dependency pins and compatibility hook](lakefile.lean) · [Compatibility patches](patches)
