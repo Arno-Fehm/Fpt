@@ -4,7 +4,9 @@ This lean repository contains a full formalization of Section 1, Section 2, and 
 
 The comparator challenge checked with `con-leche --compare` is Theorem 1.1 in the case p=3: There is an existential formula phi_3(x,u) in the language of rings that uniformly defines F_q[u] in F_q(t), for all q=3^n. 
 
-The rest of this readme.md is AI geneated.
+The formalization was obtained with GPT 6.2-Astra, GPT 6.2-Sol and Claude Opus 5.5.
+
+The rest of this README.md is AI geneated.
 
 ## Content and checks
 
