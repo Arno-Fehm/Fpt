@@ -1,6 +1,6 @@
 # Fpt in Lean
 
-This lean repository contains a full formalization of Section 1, Section 2, and Sections 3.1-3.3, which basically covers the deduction of Theorem 1.1 and its corollaries from an existentially definable pole predicate, as well as the construction of such a pole predicate in characteristic 3.
+This lean repository contains a full formalization of Fpt-A, and of Sections 2.1-2.3 of Fpt-B in the case p=3, which basically covers the deduction of Theorem 1.1 and its corollaries from an existentially definable pole predicate, as well as the construction of such a pole predicate in characteristic 3.
 
 The comparator challenge checked with `con-leche --compare` is Theorem 1.1 in the case p=3: There is an existential formula phi_3(x,u) in the language of rings that uniformly defines F_q[u] in F_q(t), for all q=3^n. 
 
