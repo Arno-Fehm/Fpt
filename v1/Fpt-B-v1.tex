@@ -1,0 +1,2924 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pole}[2]{\Phi_{#2}\!\left(#1\right)}
+\newcommand{\Lring}{\mathfrak{L}_{\rm ring}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\Sel}{\operatorname{Sel}}
+
+\setlength{\emergencystretch}{3em}
+\DeclareFontFamily{U}{reviewcyr}{}
+\DeclareFontShape{U}{reviewcyr}{m}{n}
+  {<5><6><7><8><9>gen*wncyr <10->wncyr10}{}
+\DeclareSymbolFont{cyrletters}{U}{reviewcyr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathalpha}{cyrletters}{"58}
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{tfm:wncyr5/X}{0428}
+  \pdfglyphtounicode{tfm:wncyr6/X}{0428}
+  \pdfglyphtounicode{tfm:wncyr7/X}{0428}
+  \pdfglyphtounicode{tfm:wncyr8/X}{0428}
+  \pdfglyphtounicode{tfm:wncyr9/X}{0428}
+  \pdfglyphtounicode{tfm:wncyr10/X}{0428}
+\fi
+
+\begin{document}
+
+\title{Existential pole predicates in $\mathbb{F}_p(t)$}
+\author{}
+\date{}
+
+\begin{abstract}
+For each prime $p$,
+we construct an existentially definable
+pole predicate as used in the companion paper \cite{FptA}.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro:section}
+
+\noindent 
+The companion paper \cite{FptA} proves the theorem
+
+\begin{theorem}\label{intro:main}\label{thm:main}
+For every prime $p$, there is an existential $\mathfrak{L}_{\rm ring}$-formula $\phi_p(x,u)$ such that, for every $q=p^\nu$ and all $x,u\in\mathbb{F}_q(t)$, one has
+$\mathbb{F}_q(t)\models\phi_p(x,u)$ if and only if $x\in\mathbb{F}_q[u]$.
+\end{theorem}
+
+assuming for each prime $p$ the existence of a binary existential predicate $\Phi_u(b)$
+and a prime $\ell<p$ for odd $p$, or $\ell=3$ for $p=2$, such that for every finite extension $\mathbb{F}_q/\mathbb{F}_p$, all $u,b\in\mathbb{F}_q(t)$,
+\begin{enumerate}[(i)]
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\vspace{-0.1cm}
+\item\label{Phi1} if $\Phi_u(b)$ holds and $b$ has a pole at a place where $u$ is regular, then $\ell$ divides its order, and  
+\item\label{Phi2} if $u\notin\mathbb{F}_q$ and $b\in\mathbb{F}_p[u]$, then $\Phi_u(b)$ holds.
+\end{enumerate}
+This AI generated note provides such a pole predicate for every $p$:
+\begin{theorem}\label{thm:pole-existence}
+For every prime $p$, an existentially definable pole predicate satisfying \eqref{Phi1} and \eqref{Phi2} exists. \end{theorem}
+The construction of $\Phi_u(b)$ 
+depends on the congruence class of $p$ mod 12 and varies in difficulty: \label{p-l-table}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\hline
+characteristic & pole modulus $\ell$ & construction\\
+\hline
+$p=3$ & $2$ & Section \ref{three:section}\\
+$p\equiv5,11\pmod{12}$ & $2$ & Section~\ref{inert:section}\\
+$p\equiv7\pmod{12}$ & $2$ & Section~\ref{proj:section}\\
+$p\equiv1\pmod{12}$ & some $\ell|(p+1)/2$ & Section~\ref{oddcyc:section}\\
+$p=2$ & $3$ & Section~\ref{two:section}\\
+\hline
+\end{tabular}
+\end{center}
+For example, to obtain a pole predicate for $p=3$ one only needs Sections \ref{descent:section}--\ref{three:section}. 
+Moreover,
+if one is willing to assume
+finiteness of $\Sha(E/\mathbb F_p(t))[2^\infty]$ for certain elliptic curves $E$,
+one only needs Sections \ref{descent:section}--\ref{quart:section}
+to obtain a pole predicate for all odd primes $p$.
+
+We conclude this introduction with a slightly more detailed overview of the proof and its origin:
+Conditions \eqref{Phi1} and \eqref{Phi2}
+are a slight adaptation and generalization of
+Pheidas's even-order pole
+predicate \cite[Lemma~4.8]{PheidasPoles} in the form used by
+Kozachinskiy, Pasten and Vidaux \cite[Lemma~4.1]{KPV}.
+Section~\ref{sec:pole-construction} constructs 
+$\Phi_u(b)$ satisfying \eqref{Phi1} and \eqref{Phi2}, following classical ideas.
+In \cite{KPV}, the analogous step
+uses their hypothesis (X), finiteness of the relevant Tate--Shafarevich groups,
+which in the function field setting holds unconditionally when the Jacobians are isotrivial,
+as follows from Milne's thesis \cite{Milne_thesis,MilneConstant}.
+We use curves of genus one
+for \(p=3\) and
+odd \(p\equiv2\pmod3\),
+curves of higher genus for
+\(p\equiv7\pmod{12}\),
+and a pair of cyclic covers of odd prime degree for $p\equiv1\pmod{12}$.
+For $p=2$, Section~\ref{two:section} uses three plane cubics
+and a common cubic twist.
+The common quadratic twists in Sections~\ref{quart:section}--\ref{proj:section}
+use the method of twisting both curves successively, as in \cite{SSD} and 
+\cite{HS}.
+Section~\ref{descent:section} introduces the relevant torsors and Selmer
+groups. Sections~\ref{parity:section} and~\ref{quart:section} also give a
+quartic criterion valid in odd characteristic under a rank-parity hypothesis. The five
+constructions in Sections \ref{three:section}--\ref{two:section} are independent of
+that hypothesis.
+
+\subsection{Notation and preliminaries}\label{sec:notation}
+
+We work with $\mathbb N:=\{0,1,2,\ldots\}$.
+For the rest of this document,
+fix a prime $p$ and write $k:=\mathbb{F}_p$ and $K_0:=\mathbb{F}_p(t)$.
+We also use the notation $q=p^e$, $\kappa:=\mathbb{F}_q$, $K:=\mathbb{F}_q(t)$,
+where typically $e$ will {\em not} be fixed.
+We call any binary relation $\Phi$ on $K$
+that satisfies \eqref{Phi1} and \eqref{Phi2} for some prime $\ell<p$ if $p$ is odd and $\ell=3$ if $p=2$, a {\bf pole predicate},
+or an {\bf $\ell$-pole predicate}.
+
+A formula that will again appear
+without further reference
+is
+the $\Lring$-formula
+$\varphi_0(a,b)$, which is
+$\phi_{\mathfrak{g}}(a,b)$ from {\cite[Lemma~4.2]{DaansFrob}} for $\mathfrak{g}=0$,
+which for $a,b\in K$ satisfies
+\begin{itemize}\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+    \item if $(a,b)\notin\kappa^2$,
+    then $K\models\varphi_0(a,b)$ if and only if $b\in a^{p^\mathbb{Z}}$, and
+\item if $(a,b)\in\kappa^2$
+   and either $b\in a^{p^\mathbb{N}}$ or $a\in b^{p^\mathbb{N}}$, then $K\models\varphi_0(a,b)$.
+\end{itemize}
+
+\pdfbookmark[0]{AI disclosure}{ai-disclosure}
+\subsection*{AI disclosure}
+Everything in this document except for the introduction was AI generated
+by Arno Fehm between 
+19 November 2026
+and
+25 November 2026
+using OpenAI's GPT-6.2 Astra 
+and Anthropic's Claude Fable 5.2.
+Parts were then rewritten and released as \cite{FptA};
+see there for more details.
+This document is the part that is not rewritten or human verified yet.
+A Lean (auto-)formalization of the case $p=3$ is available on \href{https://github.com/Arno-Fehm/Fpt}{GitHub}.
+
+\tableofcontents
+
+\section{Construction of an existential pole predicate}\label{sec:pole-construction}
+
+\noindent This section constructs an existential $\ell$-pole predicate for every $p$.
+Propositions~\ref{three:positive}, \ref{inert:positive}, \ref{proj:positive}, \ref{oddcyc:positive} and~\ref{two:positive} together prove Theorem~\ref{thm:pole-existence}: they cover $p=2,3$ and all four possible residue classes of primes $p>3$ modulo $12$. In each construction the local pole exclusion also applies to constant $u$, since $\varphi_0(u,s)$ then forces $s$ to be constant.
+
+\subsection{Selmer groups and the obstruction to rational points}\label{descent:section}\label{parity:section}
+
+Let \(L\) be a global function field of odd characteristic, \(L_v\) its completion at \(v\), and \(J/L\) an abelian variety. Write \(V=J[2](L^{\mathrm{sep}})\). For \(F=L\) or \(L_v\), let \(\delta_F:J(F)/2J(F)\hookrightarrow H^1(F,V)\) be the Kummer map. We write \(\Sel_2(J/L)\) for the group of classes in \(H^1(L,V)\) whose restriction at every \(v\) belongs to the local Kummer image, and \(\Sha(J/L)\) for the group of locally trivial \(J\)-torsor classes. We write \(\Sha(J/L)[2^\infty]\) for its \(2\)-primary subgroup. See \cite[Ch.~I, \S6, pp.~74--75]{Milne}.
+
+For a smooth projective geometrically integral curve \(C/L\) with Jacobian \(J\), \(\operatorname{Pic}^d_{C/L}\) denotes the \(J\)-torsor of degree-\(d\) divisor classes. An \(L\)-point is a rational class. The obstruction to representing it by an \(L\)-rational divisor is described in \cite[\S2 and \S7, equation~(7)]{PS} and addressed for our curves in Proposition~\ref{proj:divisor} and Section~\ref{oddcyc:section}.
+
+\begin{proposition}[The descent exact sequence]\label{descent:kummer}
+There is a natural exact sequence
+\begin{equation}\label{descent:exact}
+ 0\longrightarrow J(L)/2J(L)\xrightarrow{\delta_L}\Sel_2(J/L)
+   \longrightarrow\Sha(J/L)[2]\longrightarrow0 .
+\end{equation}
+In particular a Selmer class is represented by a global point modulo
+doubling exactly when its associated \(J\)-torsor has a global point.
+\end{proposition}
+\begin{proof}
+Apply \cite[Ch.~I, Proposition~6.4, p.~75]{Milne} with \(m=2\) and all places of \(L\). A torsor class is zero exactly when the torsor has an \(L\)-point.
+\end{proof}
+
+For the quartics used below, Lemma~\ref{quart:marked} identifies the \(J[2]\)-torsor of branch points and its image in \(\Sha(J/L)[2]\).
+
+\begin{proposition}[What a Selmer group of dimension one gives]\label{descent:line}
+Suppose \(J\) is an elliptic curve, or the Jacobian of a curve of genus \(g\)
+with an \(L\)-rational divisor of degree \(g-1\). If \(\Sha(J/L)[2^\infty]\)
+is finite and \(\dim_{\mathbb F_2}\Sel_2(J/L)=1\), then
+\(\Sha(J/L)[2^\infty]=0\) and \(\delta_L\) identifies \(J(L)/2J(L)\)
+with the Selmer group. If also \(J(L)[2]=0\), then \(J(L)\) has rank one.
+\end{proposition}
+\begin{proof}
+The rational divisor makes the class of \(\operatorname{Pic}^{g-1}_{C/L}\) zero (for an elliptic curve take the zero divisor). Thus the Cassels--Tate pairing is alternating and is nondegenerate modulo divisible elements \cite[Corollaries~4 and~7, Theorem~8]{PS}. Since \(S=\Sha(J/L)[2^\infty]\) is finite, it has a perfect alternating pairing and \(\#S[2]\) is a square by \cite[Theorem~8, (1) and (3)]{PS}. By \eqref{descent:exact}, \(\#S[2]\le 2\), hence \(S[2]=0\) and \(S=0\). Exactness gives the Kummer identification. Finally \(J(L)\) is finitely generated by \cite[Corollary~7.2]{ConradLN}, so if \(J(L)[2]=0\) its rank is \(\dim_{\mathbb F_2}J(L)/2J(L)=1\).
+\end{proof}
+
+For a quadratic character \(\chi\), we identify \(J^\chi[2]\) with \(V\), since \([-1]\) acts trivially on \(V\).
+
+\begin{lemma}[Intersection of two local Kummer images]\label{descent:norm}
+Let \(F=L_v\), let \(M/F\) be quadratic with character \(\chi\), and
+write \(\delta,\delta^\chi\) for the Kummer maps of \(J,J^\chi\).
+Then
+\[
+ \delta(J(F))\cap\delta^\chi(J^\chi(F))=\delta(N_{M/F}J(M)).
+\]
+If \(J\) has good reduction and \(M/F\) is ramified, the intersection
+is zero.
+\end{lemma}
+\begin{proof}
+The intersection is the Kummer image of the norm subgroup by \cite[Lemma~2.1.2]{MorganThesis}. At good reduction in a ramified quadratic extension this subgroup is \(2J(F)\) by \cite[Lemma~4.1.3]{MorganThesis}. The arguments use only the Kummer maps and the norm in the first case and reduction in odd residue characteristic in the second, so they apply without a polarization. See also \cite[Lemmas~4.1 and~4.3]{HS} for the number-field case.
+\end{proof}
+
+\begin{lemma}[Changing the condition at one place]\label{descent:surgery}
+Let \(J\) be principally polarized and suppose a quadratic twist has the
+same local Kummer images as \(J\) away from \(v\). Write \(W,W'\) for the
+old and new images at \(v\). If \(W\cap W'=0\) and the old Selmer group
+maps onto \(W\), then the new Selmer group is the kernel of localization
+of the old one at \(v\). Its dimension drops by \(\dim W\).
+\end{lemma}
+\begin{proof}
+Let \(c'\) be a new Selmer class and \(c\) an old one. Away from \(v\) their local Tate pairings vanish because each common Kummer image is its own orthogonal complement \cite[Remark~4.5 and Proposition~4.11]{PR}. Global reciprocity then gives \(\langle c'_v,c_v\rangle_v=0\) as well \cite[proof of Theorem~4.14(a)]{PR}. As \(c_v\) ranges over \(W\), this puts \(c'_v\) in \(W^\perp\cap W'=W\cap W'=0\). Conversely, every old class with zero localization satisfies the new conditions. The kernel therefore is the new Selmer group, and surjectivity gives the dimension drop.
+\end{proof}
+
+\begin{lemma}[Local cohomology and finiteness of each Selmer group]\label{descent:local}
+For every place \(v\) one has
+\(\dim_{\mathbb F_2}H^1(L_v,V)=2\dim_{\mathbb F_2} V^{G_{L_v}}\)
+when \(V\) is the two-torsion of a principally polarized abelian variety.
+At a place of good reduction, evaluation at arithmetic Frobenius \(\sigma\)
+identifies the Kummer image with \(V/(\sigma-1)V\).
+For every \(n\ge1\), the global group \(\Sel_{2^n}(J/L)\) is finite.
+\end{lemma}
+\begin{proof}
+For the dimension formula apply local duality and the local Euler characteristic formula to the self-dual module \(V\), whose order is prime to the residue characteristic \cite[Ch.~I, Corollary~2.3 and Lemma~2.9]{Milne}. At good reduction the Kummer image is the unramified subgroup by the Kummer sequence over the valuation ring (see \cite[Remark~4.12 and proof of Proposition~4.13]{PR}). Evaluation at Frobenius identifies this subgroup with \(V/(\sigma-1)V\), since the residue-field Galois group is procyclic and inertia acts trivially on \(V\). Finiteness of \(\Sel_{2^n}(J/L)\) is \cite[Ch.~I, Corollary~6.6 and Remark~6.7, p.~77]{Milne}.
+\end{proof}
+
+\begin{proposition}[Rank or a divisible obstruction]\label{parity:alternative}
+Let \(J/L\) be an elliptic curve with \(J(L)[2]=0\) and
+\(\dim_{\mathbb F_2}\Sel_2(J/L)=1\). Its rank is one with
+\(\Sha(J/L)[2^\infty]=0\), or zero with
+\(\Sha(J/L)[2^\infty]\simeq\mathbb Q_2/\mathbb Z_2\).
+Its analytic rank is odd. Either finiteness of \(\Sha(J/L)[2^\infty]\)
+or the Mordell--Weil rank parity conjecture forces the first outcome.
+\end{proposition}
+
+\begin{proof}
+Put \(r=\operatorname{rank}J(L)\) and \(S=\Sha(J/L)[2^\infty]\). Since \(J(L)[2]=0\), \eqref{descent:exact} gives \(r+\dim_{\mathbb F_2}S[2]=1\). If \(r=1\), then \(S[2]=0\) and \(S=0\). If \(r=0\), then \(S[2]\) has order two. Each \(S[2^n]\) is finite by \cite[Ch.~I, Remark~6.7]{Milne} and cyclic because it has a unique element of order two. Their increasing union is therefore finite cyclic or isomorphic to \(\mathbb Q_2/\mathbb Z_2\). In the finite case Proposition~\ref{descent:line} would give \(r=1\), so only the second possibility remains.
+
+Taking direct limits of the descent sequences for multiplication by \(2^n\) gives
+\[
+ 0\longrightarrow J(L)\otimes\mathbb Q_2/\mathbb Z_2
+ \longrightarrow \Sel_{2^\infty}(J/L)
+ \longrightarrow S\longrightarrow 0 .
+\]
+Thus \(\Sel_{2^\infty}(J/L)\) has corank one in either case. Its corank agrees modulo two with the analytic rank by \cite[p.~507]{TY}. The analytic rank is therefore odd, and the Mordell--Weil rank parity conjecture implies \(r=1\).
+\end{proof}
+
+\subsection{A conditional construction}\label{quart:section}
+
+Fix an odd prime $p$ and put $k=\mathbb F_p$. In this section and
+Sections~\ref{three:section}--\ref{proj:section} the modulus in
+\eqref{Phi1} is $\ell=2$. We construct the quartic predicate
+and prove its two implications separately. In all four sections
+the formula is evaluated in \(K=\kappa(t)\), and \eqref{Phi1} concerns
+the places of \(K\). For the positive implication fix a nonconstant \(r\in K\)
+and take \(u,b\in k[r]\) with \(u\) nonconstant. We construct witnesses
+in the rational subfield \(L=k(r)\subseteq K\), whose exact field of
+constants is \(k\). In particular we choose \(s=u^{p^j}\), so
+\(\varphi_0(u,s)\) holds in \(K\) as well. Proposition~\ref{quart:twist} constructs the two
+Selmer lines unconditionally. The hypothesis on the Tate--Shafarevich
+groups enters in Proposition~\ref{quart:positive}.
+
+In all the pole predicates, 
+$\varphi_0$ denotes the formula from Section~\ref{sec:notation}.
+Define
+\[
+ h(X)=
+ \begin{cases}
+    X+1,&p\ge5,\\
+    X^3+X^2+1,&p=3,
+ \end{cases}
+ \qquad f_\lambda(X)=\lambda^2X^4+h(X).
+\]
+With the abbreviations
+\[
+ c=b+s^2,\qquad G=c^{p^2}-c,\qquad \lambda_i=G+G^3w_i^4\quad (i=1,2),
+\]
+define the formula
+\begin{equation}\label{quart:witness}
+\begin{aligned}
+ \Pole{b}{u}\quad:\!\Longleftrightarrow\quad
+ &\exists s,w_1,w_2,X,Y,z\;\bigl(\varphi_0(u,s)\ \land\ cz\lambda_1\lambda_2\ne0\\
+ &\hspace{43mm}{}\land\ cz^2=f_{\lambda_1}(X)f_{\lambda_2}(Y)\bigr).
+\end{aligned}
+\end{equation}
+Over a field, $a\ne0$ abbreviates $\exists v\,(av=1)$. The
+construction uses the even-pole method of \cite[Lemma~4.1]{KPV}.
+
+\begin{lemma}[Odd poles are excluded]\label{quart:exclude}
+At every place $v$ of the evaluation field $K=\kappa(t)$, if $v(u)\ge0$ and $v(b)<0$ is odd, formula~\eqref{quart:witness} does not hold.
+\end{lemma}
+
+\begin{proof}
+If \(v(u)\ge0\), then \(v(s)\ge0\) in either direction of the Frobenius
+relation, and also when both entries are constant. Assume \(v(b)<0\) is odd. Then \(v(c)=v(b)\) and
+\(v(G)=p^2v(b)\) are negative and odd. When \(w_i\ne0\), the difference
+between the valuations of \(G^3w_i^4\) and \(G\) is
+\(2v(G)+4v(w_i)\ne0\). It follows, also for \(w_i=0\), that
+\(v(\lambda_i)\) is negative and odd.
+For \(v(X)\le0\), the term \(\lambda_i^2 X^4\) has strictly smaller
+valuation than any of the terms of \(h(X)\). For \(v(X)>0\), \(h(X)\) is a
+unit, and \(2v(\lambda_i)+4v(X)\) is even and nonzero. Thus
+\(f_{\lambda_i}(X)\) always has even valuation, including at \(X=0\).
+Comparison of valuations in \eqref{quart:witness} gives a contradiction.
+\end{proof}
+
+\begin{lemma}[Local points on the two quartics]\label{quart:local}
+Let \(u,b\in k[r]\) with \(u\) nonconstant. One can choose
+\(s=u^{p^j}\) so that, for all integral choices of \(w_1,w_2\) giving
+separable quartics of degree four, the two curves in \eqref{quart:covers}
+have points over every completion of \(L=k(r)\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(b,u\in k[r]\), with \(u\) nonconstant, and write \(L=k(r)\).
+Choose \(s=u^{p^j}\) of sufficiently large degree that \(s^2\) dominates
+\(b\) at infinity, also allowing \(b=0\). Then \(c\) and \(G\) are
+nonzero, nonconstant polynomials.
+At the place \(\infty\) of \(L\) defined by \(r^{-1}\), \(c=s^2(1+b/s^2)\)
+is a local square by Hensel's lemma. Take any \(w_i\in k[r]\) giving smooth projective genus-one curves with affine equations
+\begin{equation}\label{quart:covers}
+ C_1:\ y^2=g_1(X)=f_{\lambda_1}(X),\qquad
+ C_2:\ y^2=g_2(X)=c f_{\lambda_2}(X).
+\end{equation}
+For every such integral choice, both curves are everywhere locally
+soluble. The first has the global point \((0,1)\), and the second has a point
+with \(X=0\) at infinity. At a finite place \(v\mid G\) the reduction of
+\(f_{\lambda_2}\) is \(h\), which has simple root \(-1\) for \(p\ge5\) and
+\(1\) for \(p=3\). For a uniformizer \(\varpi_v\), Hensel's lemma gives
+\(X\) with \(f_{\lambda_2}(X)=c\varpi_v^2\), so \(y=c\varpi_v\) works.
+Every finite zero of \(c\) divides \(G\). Every finite place whose residue
+field has size at most \(16\) also divides \(G\), because such a field has
+degree \(1\) or \(2\) over \(k\), and every element in it satisfies
+\(T^{p^2}=T\).
+
+At a remaining place $v$, put $q_v=\#\kappa(v)>16$, where $\kappa(v)$ is the residue field,
+and observe that $c$ is a unit. The reduction of \(f_{\lambda_2}\) is never a scalar
+times a square over the algebraic closure. When the leading coefficient
+is nonzero and \(p\ge5\), a square with its cubic coefficient zero would
+also have its linear coefficient zero. When \(p=3\), the constant
+coefficient is \(1\), so the missing linear coefficient would force the
+cubic coefficient of a square to vanish. If the leading coefficient
+vanishes, \(h\) has odd degree. The Weil character-sum bound
+\cite[Theorem~5.41]{LN} gives at least $(q_v-4-3\sqrt{q_v})/2>0$ residues at
+which \(f_{\lambda_2}\) is nonzero and has the square class of \(c\).
+Hensel lifting in the \(y\)-coordinate gives the required local point.
+\end{proof}
+
+\begin{lemma}[Quartics with separate discriminant primes]\label{quart:special}
+The parameters \(w_i\in k[r]\) and distinct finite places \(v_1,v_2\) of
+\(L\) can be chosen so that each quartic in \eqref{quart:covers} has
+splitting group \(S_4\), and
+\begin{equation}\label{quart:separated}
+ v_i(cG)=v_i(\lambda_j)=0,\qquad
+ v_i(\operatorname{disc}g_j)=
+ \begin{cases}1&i=j,\\0&i\ne j.\end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work first over an algebraic closure of \(L\). The
+reciprocal of \(f_\lambda\) is \(P(Z)+\lambda^2\), where
+\(P=Z^4+Z^3\) for \(p\ge5\), and \(P=Z^4+Z^2+Z\) for \(p=3\).
+The cover \(a=-P(Z)\) is connected of degree four. For \(p\ge5\), inertia
+contains a \(4\)-cycle at infinity and a \(3\)-cycle at zero. A subgroup
+of \(S_4\) containing both is \(S_4\). The critical point \(-3/4\)
+also provides a simple nonzero branch value. For \(p=3\), the three
+critical points satisfy \(Z^3-Z+1=0\). They are simple, and their
+\(P\)-values are \(-Z^2\), distinct and nonzero (the cubic has no opposite
+pair of roots). Inertia there is generated by transpositions. Their
+normal closure is the whole monodromy group, since the quotient cover
+would be tame and branched only at infinity, hence trivial by
+Riemann--Hurwitz. A transitive group generated by transpositions is \(S_4\).
+
+The pullback \(a=\lambda^2\) preserves \(S_4\), since the unique quadratic
+subextension of the splitting field ramifies at a nonzero simple branch
+value. After the pullback this sign subextension ramifies at both
+square roots of that value. Over the algebraically closed coefficient
+field the further pullback \(\lambda=G+G^3W^4\) is cyclic of degree four,
+branched only over \(G\) and infinity. It cannot contain the sign
+subextension. Its intersection with the splitting field is therefore
+trivial, since the only nontrivial cyclic quotient of \(S_4\) has order
+two. Thus the geometric and arithmetic generic groups over \(L(W)\) are
+$S_4$. Both square roots of the selected nonzero branch value are
+algebraic over $k$, whereas $G$ is nonconstant in $k(r)$. Thus both differ
+from $G$. The inverse images of either in the $W$-line are simple zeros of the
+quartic discriminant at which \(\lambda\ne0\). Indeed the corresponding
+fibre has just one double root of ramification index two, and all the
+subsequent maps are unramified there.
+
+Fix one such simple zero. Its field of definition is finite separable
+over \(L\). By Chebotarev \cite[Theorem~9.13A]{Rosen}, there are arbitrarily large
+finite places splitting in its Galois closure. Outside finitely many of
+them the reduction is still a simple zero, with \(cG\lambda\) a unit.
+Take two such places \(v_i\). At \(v_i\), choose \(w_i\) modulo \(v_i^2\)
+above the simple zero that avoids the unique lift with zero discriminant
+modulo \(v_i^2\). The discriminant then has valuation one.
+Prescribe \(w_j\) for \(j\ne i\) to avoid the finitely many zeros of
+\(\lambda_j\operatorname{disc}g_j\) in the residue field. The Chinese
+remainder theorem gives progressions for the two \(w_i\). The reciprocal
+quartic \(P(Z)+(G+G^3W^4)^2\) is monic in \(Z\). Integral
+Hilbert irreducibility over \(k(r)\) \cite[Corollary~3.5]{BE}, applied
+after the corresponding affine substitutions of \(W\), supplies
+specializations with group \(S_4\) in both progressions. Multiplication
+of the second quartic by \(c\) leaves its roots unchanged and multiplies
+its discriminant by the unit \(c^6\) at the chosen places. This proves
+\eqref{quart:separated}.
+\end{proof}
+
+\begin{lemma}[The root classes and their two distinguished places]\label{quart:marked}
+For the quartics of Lemma~\ref{quart:special} the four branch points
+give a nonzero class \(\alpha_i\in\Sel_2(E_i/L)\), where
+\(E_i=\operatorname{Jac}(C_i)\). Its class in \(H^1(L,E_i[2])\) is
+preserved under quadratic twist. At \(v_i\), \(E_i\) has reduction type
+\(I_1\), and the other Jacobian has good reduction. The sign field of \(E_i\) ramifies at \(v_i\) and the other sign field is unramified there.
+\end{lemma}
+
+\begin{proof}
+Write \(E_i=\operatorname{Jac}(C_i)\) and \(V_i=E_i[2](L^{\rm sep})\).
+The four ramification points of \(C_i\to\mathbb P^1\) form a torsor under
+\(V_i\), whose class we denote by \(\alpha_i\in H^1(L,V_i)\).
+If \(D_i\) denotes the class of a fibre, the map
+\(Q\mapsto[2Q-D_i]\) makes \(C_i\) its associated \(2\)-covering, since
+choosing a ramification point as origin identifies this map with multiplication by two over
+\(L^{\rm sep}\). Its class is nonzero because the root torsor is
+transitive of degree four. The group on \(V_i\) is
+\(S_4/V_4=S_3=\mathrm{GL}_2(\mathbb F_2)\), from the action on the three
+pairings of the roots. Separate local solubility puts both \(\alpha_i\)
+in \(\operatorname{Sel}_2(E_i)\). Twisting the curve \(C_i\) by its
+covering involution leaves \(\alpha_i\) and \(V_i\) identified with their
+original classes, because the involution fixes each ramification point and acts
+by \([-1]\) on \(E_i\).
+
+By \cite[\S2, Lemma~2.9 and Theorem~2.10]{CFS}, the integral binary quartic \(y^2=g_j(X)\) gives an integral Weierstrass equation for \(E_j\) with discriminant \(16\operatorname{disc}(g_j)\). By \eqref{quart:separated} its valuation at \(v_i\) is zero for \(j\ne i\) and one for \(j=i\), so the equation is minimal. These valuations give good reduction for \(j\ne i\) and type \(I_1\), with trivial geometric component group, for \(j=i\) \cite[\S7, steps~1--2]{TateAlgorithm}.
+The unique quadratic subfield of \(L(V_i)\) is
+\(L(\sqrt{\operatorname{disc}g_i})\). It ramifies at \(v_i\) and is
+unramified at the other distinguished place.
+\end{proof}
+
+\begin{proposition}[A common twist with two Selmer lines]\label{quart:twist}
+A single quadratic twist of the two curves of Lemma~\ref{quart:marked}
+gives \(\Sel_2(E_i^\chi/L)=\mathbb F_2\alpha_i\) for both \(i=1,2\).
+Each twisted elliptic curve has trivial rational \(2\)-torsion.
+\end{proposition}
+
+\begin{proof}
+We adapt the common-twist argument of \cite[Proposition~7.2]{HS}.
+We give the prime selection for \(L=k(r)\).
+
+Suppose that \(\beta\in\operatorname{Sel}_2(E_1)\) is independent of
+\(\alpha_1\). Let \(N/L\) be the Galois extension defined by \(V_1\)
+and cocycles representing \((\alpha_1,\beta)\). Then
+\[
+ \operatorname{Gal}(N/L)=(V_1\oplus V_1)\rtimes S_3.
+\]
+Indeed \(H^1(S_3,V_1)=0\) because the normal subgroup of order three has
+vanishing positive-degree cohomology on \(V_1\) and has no invariants.
+Inflation--restriction gives independent restrictions of the two cocycles
+to \(G_{L(V_1)}\). Their joint image is all of \(V_1^2\), as a proper
+submodule of this semisimple module is killed by a nonzero equivariant
+linear combination of the projections
+(\(\operatorname{End}_{S_3}(V_1)=\mathbb F_2\)). The cocycle image in the
+semidirect product thus contains its kernel and surjects onto \(S_3\).
+Its abelianization is \(C_2\), since the coinvariants of \(V_1\) vanish.
+Any nontrivial Galois subextension of \(L(V_2)/L\) contains its sign
+field. The sole quadratic subfield of \(N\) is the first sign field,
+so \(N\) and \(L(V_2)\) are disjoint over \(L\). In the compositum
+the two sign characters and their product all ramify at \(v_1\) or
+\(v_2\), by \eqref{quart:separated}. Hence no nontrivial abelian
+subextension is unramified at both places.
+
+Let \(S\) be the finite set of other \emph{finite} bad places of the
+two elliptic curves. Adjoin to \(L\) the quadratic constant extension
+and the square roots of the monic polynomials \(P\in k[r]\) representing
+the places in \(S\). This abelian extension is unramified at both
+\(v_i\), so is disjoint from \(N L(V_2)\). Choose a transposition
+\(\sigma\) on \(V_1\) and a lift in \(\operatorname{Gal}(N/L)\) whose
+cocycle coordinates in \(V_1/(\sigma-1)V_1\) are zero for \(\alpha_1\)
+and nonzero for \(\beta\). Choose a \(3\)-cycle on \(V_2\) and the
+identity on the auxiliary abelian extension.
+Chebotarev \cite[Theorem~9.13A]{Rosen}, with the prime degree allowed to vary, realizes these conditions
+at a good finite prime with monic generator \(\pi\), away from the two
+distinguished places. Splitting in the quadratic constant extension makes
+\(\deg\pi\) even, and monicity then makes \(\pi\) a local square at infinity
+by Hensel's lemma. For \(P\in S\), polynomial quadratic reciprocity
+\cite[Theorem~3.3]{Rosen} gives \((\pi/P)=(P/\pi)=1\) since \(\deg\pi\) is even,
+so \(\pi\) is a local square at \(P\) as well.
+
+Twist both curves by \(\pi\). Away from \(\pi\) the local Kummer images
+are unchanged. The twist is split at \(S\) and infinity, and an unramified
+twist at good reduction has the same unramified Kummer image. At \(v_i\) an unramified twist preserves the geometric type \(I_1\). If the local twisting character is nontrivial, let \(M/F\) be its quadratic extension, with \(F=L_{v_i}\). The Tamagawa numbers of \(E_i/F\), \(E_i^\chi/F\) and \(E_i/M\) are all one, so the norm-index formula \cite[Lemma~2.1.7]{MorganThesis} makes the norm surjective for both twists. By \cite[Lemma~2.1.2]{MorganThesis} each of their Kummer images therefore equals their intersection.
+
+At \(\pi\), Frobenius acts by a transposition on the three nonzero points of \(V_1\) and by a \(3\)-cycle on those of \(V_2\). Lemma~\ref{descent:local} gives \(H^1(L_\pi,V_2)=0\) and shows that \(H^1(L_\pi,V_1)\) has dimension two, with old Kummer image the unramified line. The ramified twist has transverse Kummer image by Lemma~\ref{descent:norm}.
+
+The localizations at \(\pi\) of \(\alpha_1,\beta\) are respectively zero
+and a generator of the old line.
+Lemma~\ref{descent:surgery} shows that the new first Selmer group is
+the kernel of localization at \(\pi\). It contains \(\alpha_1\) and
+has dimension one less. For the second curve the local group is zero
+and hence its Selmer group is unchanged.
+
+Interchange the curves and repeat as needed. Each step preserves the
+two root modules and the distinguished good or \(I_1\) reduction, and
+the new finite bad places are included in \(S\) in the next step.
+Finiteness of the Selmer groups eventually gives a common twist for
+which each Selmer group is the line spanned by its \(\alpha_i\).
+The \(S_3\)-action on each two-torsion module has no nonzero invariant,
+so every quadratic twist has trivial rational \(2\)-torsion.
+\end{proof}
+
+\begin{proposition}[The quartic pole predicate]\label{quart:positive}
+Suppose \(\Sha(E/K_0)[2^\infty]\) is finite for all elliptic curves over
+\(K_0\), or that Mordell--Weil rank parity holds for these curves. Then
+\eqref{quart:witness} satisfies \eqref{Phi1} and~\eqref{Phi2}.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{quart:exclude} proves the negative implication. For the
+positive implication, choose the quartics of Lemmas~\ref{quart:local}
+and~\ref{quart:special} over \(L=k(r)\) and the twist of
+Proposition~\ref{quart:twist}. The hypotheses over \(K_0\) apply over the
+isomorphic field \(L\). Proposition~\ref{descent:line} under finiteness,
+or Proposition~\ref{parity:alternative} under rank parity, gives
+\(\Sha(E_i^\chi/L)[2]=0\) and rank one. By \eqref{descent:exact} the
+two twisted coverings have rational points. A genus-one torsor with a
+rational point is isomorphic to its elliptic curve, so positive rank gives
+infinitely many points. We can thus choose affine points outside the
+finite ramification loci on both curves.
+
+Write the common twist as \(d y_i^2=g_i(X_i)\).
+The chosen points have \(y_1y_2\ne0\), and give
+\[
+ f_{\lambda_1}(X_1)f_{\lambda_2}(X_2)
+   = c\left(\frac{d\,y_1y_2}{c}\right)^2.
+\]
+The inclusion \(L\hookrightarrow K\) carries these witnesses to
+solutions of \eqref{quart:witness} in \(K\). Take \(r=u\) for
+\eqref{Phi2}.
+\end{proof}
+
+\subsection{Construction of $\Phi$ for $p=3$}\label{three:section}
+
+Let \(k=\mathbb F_3\). A different quartic keeps the independent sign
+fields of Section~\ref{quart:section} and makes every Jacobian isotrivial.
+
+In \eqref{quart:witness} take \(p=3\) and replace the quartic by
+\begin{equation}\label{three:quartic}
+ f_\lambda(X)=A_\lambda X^4+X+1,\qquad A_\lambda=1+\lambda^2.
+\end{equation}
+Thus \(\Pole{b}{u}\) is formula~\eqref{quart:witness} with this
+\(f_\lambda\), \(c=b+s^2\), \(G=c\) and
+\(\lambda_i=G+G^3w_i^4\). All variables range over \(K=\kappa(t)\).
+
+\begin{lemma}[Odd poles and local points in characteristic three]\label{three:local}
+The formula with \eqref{three:quartic} excludes odd poles at every place of
+\(K\) where \(u\) is regular. For \(u,b\in k[r]\) with \(u\) nonconstant,
+a sufficiently large Frobenius power \(s\) makes both quartics locally
+soluble over \(L=k(r)\) for every integral choice of their parameters
+giving smooth quartics.
+\end{lemma}
+
+\begin{proof}
+At a place where \(u\) is regular and \(b\) has a negative odd
+valuation, \(v(G)=v(c)=v(b)\), so both \(\lambda_i\) have negative odd valuation by the
+calculation in Lemma~\ref{quart:exclude}. In particular
+\(v(A_{\lambda_i})=2v(\lambda_i)\). If \(v(X)\le0\), the leading term
+of \eqref{three:quartic} dominates. If \(v(X)>0\), then \(X+1\) is a
+unit and \(2v(\lambda_i)+4v(X)\ne0\). Together with \(f_{\lambda_i}(0)=1\)
+this proves that all the quartic values have even valuation, whereas
+\(c\) has odd valuation. This proves \eqref{Phi1}.
+
+For the forward implication take a nonconstant \(r\in K\) and
+\(b,u\in k[r]\) with \(u\) nonconstant, and work in \(L=k(r)\).
+Choose \(s=u^{3^j}\) with \(2\deg s>\deg b\), allowing \(b=0\).
+Then \(c\) is nonconstant, and \(c\) is a square at infinity in
+\(L\). As before, consider the smooth projective models with equations
+\(C_1\colon y^2=f_{\lambda_1}(X)\) and
+\(C_2\colon y^2=c f_{\lambda_2}(X)\), for integral \(w_i\) to be
+chosen. The first has the point \((0,1)\), and the second has a local
+point at infinity with \(X=0\). If \(v\mid G\) is finite, the reduction
+of \(f_{\lambda_2}\) is \(X^4+X+1\); its root \(X=1\) has derivative
+\(2\). Hensel's lemma lifts this root to \(x\in L_v\), giving the point \((x,0)\).
+At every other finite place \(c\) is a unit. If \(A_{\lambda_2}\) vanishes in the residue field, the reduced equation \(y^2=c(X+1)\) has the smooth point \((-1,0)\). Otherwise \(f_{\lambda_2}-Xf_{\lambda_2}'=1\) shows that the reduced quartic is separable, and its smooth projective double cover has genus one. Over a residue field of size \(q\) it has at least \(q+1-2\sqrt q>0\) rational points by \cite[Theorem~5.2.3]{Sticht}. A smooth residue point lifts to \(C_2(L_v)\).
+\end{proof}
+
+For \(A=A_\lambda\ne0\) and \(\tau\in L^\times\), the binary quartic Jacobian formula \cite[(2-3), Theorem~2.10]{CFS} applied to \(y^2=\tau(AX^4+X+1)\) gives
+\[
+ E_{A,\tau}\colon\quad V^2=U^3-\tau^2 A U+\tau^3 A.
+\]
+Its discriminant is \(\tau^6A^3\). The three nonzero geometric two-torsion points have \(V=0\), and their coordinates \(U/\tau\) are the roots of \(T^3-AT+A\).
+
+\begin{lemma}[Separate sign fields and local cohomology]\label{three:special}
+There are integral \(w_1,w_2\) and distinct finite places \(v_1,v_2\)
+such that both quartics have group \(S_4\). At \(v_i\), the sign field of
+the \(i\)-th quartic ramifies, \(H^1(L_{v_i},V_i)=0\), and the other
+Jacobian has good reduction. Here \(V_i=\operatorname{Jac}(C_i)[2]\).
+\end{lemma}
+
+\begin{proof}
+The reciprocal of \eqref{three:quartic} is
+\begin{equation}\label{three:reciprocal}
+ Z^4+Z^3+A_\lambda.
+\end{equation}
+Suppose \(A=A_\lambda\) has a simple prime factor \(P\) in \(k[r]\). The cubic \(T^3-AT+A\) is Eisenstein at \(P\). Hence the Galois group acts transitively on the three nonzero two-torsion points, equivalently on the three partitions of the quartic roots into pairs as in Lemma~\ref{quart:marked}. Its order is divisible by three, so it contains a \(3\)-cycle.
+
+A root \(z\in L\) of \eqref{three:reciprocal} would lie in \(k[r]\) by monicity. Since \(\lambda\) is nonconstant, so is \(z\), and comparison of leading coefficients gives \(\operatorname{lc}(z)^4=-\operatorname{lc}(\lambda)^2\), impossible in \(k=\mathbb F_3\). The group thus fixes no root. A subgroup of \(S_4\) containing a \(3\)-cycle and fixing no root is transitive, so its order is divisible by \(12\). The discriminant of \(Z^4+Z^3+A\) is \(A^3\), since its derivative is \(Z^3\). It is a nonsquare, which excludes \(A_4\). The group is therefore \(S_4\).
+
+Put \(B=1+G^2\), \(\lambda(W)=G+G^3W^4\) and \(F(W)=1+\lambda(W)^2\). Given a nonzero multiple \(M\) of \(cGB\), take \(w\) divisible by \(MB\) and of sufficiently large degree. Then \(F(w)/B\) is a nonconstant polynomial congruent to \(1\) modulo \(M\), since \(w\mid F(w)-B\). Choose a monic irreducible factor \(P\) of this quotient. Thus \(P\nmid M\), and \(P\nmid w\) since otherwise \(P\mid B\). Also \(\lambda(w)^2\equiv-1\bmod P\), so \(F'(w)=8G^3w^3\lambda(w)\) is a unit modulo \(P\). If \(P^2\mid F(w)\), replace \(w\) by \(w+MP\). The congruence \(F(w+MP)\equiv F(w)+MPF'(w)\bmod P^2\) then gives \(v_P(F(w+MP))=1\). In either case \(M\mid w\) and \(v_P(F(w))=1\) for the resulting \(w\).
+
+First take \(M=cGB\), giving \(w_1,P_1\). Next take \(M=cGB P_1\lambda_1A_{\lambda_1}\), giving \(w_2,P_2\). At \(P_2\) the elements \(c,\lambda_1,A_{\lambda_1}\) are units. At \(P_1\) we have \(w_2\equiv0\), hence \(\lambda_2\equiv G\) and \(A_{\lambda_2}\equiv B\), both units. The primes are distinct, and the preceding argument gives \(S_4\) for both quartics. Write \(v_i=v_{P_i}\).
+
+Put \(V_i=\operatorname{Jac}(C_i)[2](L^{\rm sep})\).
+Over \(L_{v_i}\) the same Eisenstein cubic gives \(V_i^{G_{L_{v_i}}}=0\). Lemma~\ref{descent:local} gives
+\begin{equation}\label{three:vanish}
+ H^1(L_{v_i},V_i)=0.
+\end{equation}
+At \(v_i\) the other Jacobian \(E_{A_{\lambda_j},\tau}\) has good reduction, since \(\tau\in\{1,c\}\) and \(A_{\lambda_j}\) are units there.
+Furthermore \(L(V_i)\) has sign subfield
+\(L(\sqrt{A_{\lambda_i}})\), ramified at \(v_i\) and unramified
+at \(v_j\) for \(j\ne i\). Indeed, the sign on the three pairings
+is the ordinary sign on \(S_4\). 
+\end{proof}
+
+\begin{lemma}[A constant model after finite extension]\label{three:isotrivial}
+The Jacobians of the smooth curves constructed from \eqref{three:quartic},
+and all their quadratic twists, become isomorphic to \(Y^2=X^3-X\) over a
+finite separable extension of \(L\). Their \(2\)-primary
+Tate--Shafarevich groups are finite.
+\end{lemma}
+
+\begin{proof}
+Over \(L(\sqrt\tau)\) the Jacobian \(E_{A,\tau}\) is isomorphic to \(E_{A,1}\). Choose a root \(e\) of
+\(T^3-AT+A\) and \(d\) with \(d^4=A\), both in finite separable
+extensions. Substituting \(U=d^2X+e\), \(V=d^3Y\) yields
+\(Y^2=X^3-X\). In particular the Jacobian is isotrivial with
+\(j=0\).
+
+Milne's theorem for abelian varieties that become constant over a finite Galois extension now gives finiteness of the full Tate--Shafarevich group of each Jacobian \cite[Theorem~3 and Remark~(2), p.~103]{MilneConstant}.
+\end{proof}
+
+\begin{proposition}[The pole predicate in characteristic three]\label{three:positive}
+For \(p=3\), the existential formula of \eqref{three:quartic} with \eqref{quart:witness} and \(G=c\) satisfies \eqref{Phi1} and~\eqref{Phi2} unconditionally with $\ell=2$, uniformly over all finite constant fields of characteristic $p$.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{quart:twist} uses the
+distinguished places in two ways. By Lemma~\ref{three:special}, ramification of the separate sign
+subfields gives the disjointness needed for the Chebotarev prime
+selection. At each distinguished place the unramified twists must
+also preserve both Kummer images. For the curve with good reduction this
+follows from the unramified Kummer condition, and for the other curve
+it follows from \eqref{three:vanish}. Quadratic twisting preserves the
+module \(V_i\), so \eqref{three:vanish} remains available at every
+step. All other inputs to that argument are unchanged: the two
+quartic root torsors are nontrivial classes by transitivity, their
+separate local solubility puts them in the two Selmer groups, and the
+actions on their two-torsion modules are the full \(S_3\). This gives a common quadratic twist for which each \(2\)-Selmer
+group is the line generated by the corresponding root torsor class.
+By Lemma~\ref{three:isotrivial} and Proposition~\ref{descent:line} each
+twisted covering has a rational point, and its Jacobian has rank one.
+Choose affine points off the branch loci and multiply their equations as in
+Proposition~\ref{quart:positive}. All these witnesses belong to
+\(L=k(r)\subseteq K\). Taking \(r=u\) gives \eqref{Phi2} in
+\(K\). Lemma~\ref{three:local} gives \eqref{Phi1} there.
+\end{proof}
+
+\subsection{Construction of $\Phi$ for $p\equiv 2\pmod 3$, $p>3$}\label{inert:section}
+
+Assume \(p>3\) and \(p\equiv2\pmod3\). We use quartics with
+isotrivial Jacobians of \(j\)-invariant zero. Their common quadratic
+sign field changes the prime-selection argument. We first make both
+Selmer dimensions odd and then lower each by two at a time.
+
+Here \(\Pole{b}{u}\) is formula~\eqref{quart:witness} with the following terms:
+\begin{equation}\label{inert:formula}
+ c=b+s^2,\qquad G=c^{p^2}-c,\qquad
+ \lambda_i=G-G^3w_i^4,\qquad
+ f_\lambda(X)=-\frac{\lambda^2}{12}X^4+\lambda X^2+X+1.
+\end{equation}
+All coefficients belong to the prime field, and all scalar variables
+range over \(K=\kappa(t)\).
+
+\begin{lemma}[Valuations and local points]\label{inert:local}
+The formula \eqref{quart:witness} with the terms \eqref{inert:formula} excludes an odd pole of \(b\) at
+every place of \(K\) where \(u\) is regular. If \(u,b\in k[r]\) with \(u\) nonconstant,
+one can choose \(s\) so that both smooth quartics have points over all
+completions of \(k(r)\), for every integral choice of \(w_i\).
+\end{lemma}
+
+\begin{proof}
+If \(b\) has an odd pole
+at a place where \(u\) is regular, then \(c,G,\lambda_i\) have negative
+odd valuation as in Lemma~\ref{quart:exclude}. Put
+\(n=v(X)\), \(h=v(\lambda_i)<0\). For \(n\le0\), the quartic term is
+strictly lowest. For \(n>0\), \(h+2n\) is nonzero and the minimum of
+\(2(h+2n),h+2n,n,0\) is attained uniquely at the first or last term.
+At \(X=0\) the value is \(1\). All values have even valuation, which
+proves the odd-pole exclusion.
+
+For completeness let \(r\in K\) be nonconstant, \(b,u\in k[r]\), and
+\(L=k(r)\). Choose \(s=u^{p^j}\) as in Lemma~\ref{quart:local}
+so that \(c,G\) are nonconstant and \(c\) is a square at infinity.
+As before use
+\[
+ C_i:\ y^2=g_i(X),\qquad g_1=f_{\lambda_1},\qquad
+ g_2=c f_{\lambda_2}.
+\]
+For integral \(w_i\) giving separable quartics these curves are locally
+soluble everywhere. Indeed, \(g_1(0)=1\), and \(g_2(0)\) is a square
+at infinity. At finite primes dividing \(G\), use the simple root
+of \(X+1\) as in the Hensel argument for \eqref{quart:covers}. This
+includes all zeros of \(c\) and all finite residue fields of order at
+most \(16\). At every other prime \(c\) is a unit. Even after reduction
+the quartic cannot be a scalar times a square over the algebraic closure.
+If \(\lambda=0\) the reduction is linear. Otherwise a quadratic square
+with nonzero constant and linear coefficients must have a nonzero
+cubic coefficient. The character-sum estimate in Lemma~\ref{quart:local} applies unchanged.
+\end{proof}
+
+\begin{lemma}[The Jacobian and the generic splitting group]\label{inert:monodromy}
+The smooth quartics in \eqref{inert:formula} have isotrivial Jacobians
+of \(j\)-invariant zero. The root polynomial over \(L(W)\) has geometric
+group \(A_4\), arithmetic group \(S_4\), and sign field
+\(\mathbb F_{p^2}(r)(W)\).
+\end{lemma}
+
+\begin{proof}
+For a binary quartic with coefficients \(a,b_1,c_1,d,e\) in descending
+order, the invariants are \(I=12ae-3b_1d+c_1^2\) and
+\(J=72ac_1e-27ad^2-27b_1^2 e+9b_1c_1d-2c_1^3\).
+The Jacobian has model \(y^2=x^3-27Ix-27J\)
+\cite[\S2, equations~(1)--(2)]{FisherBQ}. We use the ordinary polynomial
+discriminant \((4I^3-J^2)/27\), one sixteenth of Fisher's \(\Delta\).
+For \eqref{inert:formula} these become
+\begin{equation}\label{inert:invariants}
+ I=0,\qquad J=\lambda^2(9/4-8\lambda).
+\end{equation}
+Multiplying a quartic by \(c\) multiplies \(J\) by \(c^3\).
+All the Jacobians under consideration, including their quadratic
+twists, have $j=0$ and are isotrivial. In fact, over a finite separable
+extension, extracting a sixth root of the nonzero constant term of the
+short Weierstrass model identifies it with $y^2=x^3+1$.
+Their Tate--Shafarevich groups are therefore finite
+\cite[Theorem~3 and p.~103, Remark~(2)]{MilneConstant},
+as in Lemma~\ref{three:isotrivial}.
+
+Put \(z=1/X\). The reciprocal equation is
+\(z^4+z^3+\lambda z^2-\lambda^2/12=0\).
+With $\xi=\lambda/z^2-6$ the corresponding rational map is
+\[
+ z=\frac{12}{\xi^2-48},\qquad
+ \lambda=\frac{144(\xi+6)}{(\xi^2-48)^2}.
+\]
+It is separable of degree four, with one triple point over zero
+at $\xi=\infty$. Its geometric monodromy is a transitive subgroup
+of \(A_4\) by \eqref{inert:invariants}, and contains a \(3\)-cycle,
+so is \(A_4\). Over an algebraically closed field the base change
+\(\lambda=G-G^3W^4\) for any fixed \(G\ne0\) is cyclic of degree
+four. It preserves this group because the abelianization of \(A_4\)
+has order three. Over \(L(W)\) the discriminant has square class
+\(-3\), a nonsquare in \(k\) since \(p\equiv2\bmod3\). The
+arithmetic group is therefore \(S_4\), and its sign field over \(L(W)\) is \(L'(W)\), where \(L'=k_2(r)\) and \(k_2=\mathbb F_{p^2}\).
+\end{proof}
+
+\begin{lemma}[Four prescribed odd-degree places]\label{inert:places}
+There are \(w_1,w_2\in k[r]\) with both splitting groups \(S_4\)
+and four distinct finite places \(A_1,A_2,R_1,R_2\) of odd degree
+at which \(cG\) is a unit. At each \(R_i\) both \(\lambda_j\) have
+valuation one. At \(A_i\) the other parameter \(\lambda_{3-i}\) has
+valuation one, whereas \(f_{\lambda_i}\) has unit leading coefficient,
+unit discriminant and a simple residue root. The two \(2\)-torsion
+fields intersect precisely in \(L'\).
+\end{lemma}
+
+\begin{proof}
+First we show that \(G\) has a zero of odd multiplicity. To see this,
+write \(c=c_0^{p^h}\) with \(c_0\) separable and use
+the unramified-fibre bound of \cite[Lemma~2.1]{FptA} above the \(p^2\) values of \(\mathbb F_{p^2}\).
+Thus \(L(\sqrt G)/L\) ramifies, so it is geometric. Chebotarev for geometric extensions \cite[Theorem~9.13B]{Rosen} provides odd-degree places of arbitrarily large degree splitting in
+it and avoiding the zeros and poles of \(cG\). At each of them
+\(G\) is a nonzero residue square. A solution of \(W^2=1/G\)
+is a simple zero of \(G-G^3W^4\); choosing \(W\) modulo the square
+of the prime can give valuation exactly one.
+
+For the other condition at \(A_i\), over its residue field take the
+curve defined by
+\[
+ 144(v+6)=(G-G^3W^4)(v^2-48)^2 .
+\]
+It is geometrically irreducible by the geometric argument in Lemma~\ref{inert:monodromy}, which applies to every nonzero residue \(G\).
+It has bidegree \((4,4)\) on \(\mathbb P^1\times\mathbb P^1\);
+its smooth projective model has genus at most nine. The projection
+to \(\lambda\) has degree at most sixteen. Exclude the preimages of
+\(0,9/32,\infty\), which removes at most \(48\) geometric points.
+The Weil bound for curves \cite[Theorem~5.2.3]{Sticht} then supplies a residue point on the remaining
+open curve for every sufficiently large residue cardinality.
+The displayed parameterization gives a root at that point, and
+\eqref{inert:invariants} makes it simple. The Chinese remainder
+theorem and integral Hilbert irreducibility in the resulting
+progressions \cite[Corollary~3.5]{BE} now give \(w_1,w_2\in k[r]\)
+with all these prescriptions and both splitting groups \(S_4\).
+
+Let \(E_i=\operatorname{Jac}(C_i)\), \(V_i=E_i[2]\) and let
+\(\alpha_i\) denote the class of the four roots. The covering and
+local-solubility arguments of Lemmas~\ref{inert:local} and~\ref{quart:marked} give
+nonzero \(\alpha_i\in\operatorname{Sel}_2(E_i)\), fixed under the
+standard identification of root classes for quadratic twists.
+At \(A_i\) its localization is zero by Hensel lifting the simple
+root. At each prescribed place with \(v(\lambda_j)=1\), the
+coefficient \(-27J(g_j)\) in the short Weierstrass equation has
+valuation two. The inertia group on \(V_j\) has image of order
+three: the three nonzero \(2\)-torsion points are obtained by
+taking cube roots of \(27J(g_j)\), and the cube roots of unity
+are unramified locally. Thus \(V_j\) has no local invariants,
+and \(H^1(L_v,V_j)=0\) by the local Euler characteristic formula
+and self-duality (the residue characteristic is odd). The same
+conclusion holds at a good place with Frobenius a \(3\)-cycle.
+
+The fields \(L(V_i)\) have group \(S_3\), since \(V_i\) describes
+the three pairings of four roots. Their sign subfield is \(L'\).
+They are distinct by ramification at \(A_1\), so their intersection
+is exactly \(L'\). The Galois group of their compositum is the
+fibre product \(S_3\times_{C_2}S_3\). Its abelianization is \(C_2\):
+simultaneous conjugation by two transpositions inverts the kernel
+\(C_3\times C_3\). Thus its only nontrivial abelian subextension
+is \(L'\).
+\end{proof}
+
+\begin{proposition}[Prescribing the two rank parities]\label{inert:parities}
+A common quadratic twist can make both Selmer groups have odd dimension
+while preserving their distinguished classes. More precisely, for either \(i\)
+one can reverse the rank parity of \(E_i\), preserve that of the other curve,
+and keep both marked classes in their respective Selmer groups.
+\end{proposition}
+
+\begin{proof}
+The root and \(2\)-torsion fields are fixed under quadratic twisting. We use each pair \(A_i,R_i\) once, choosing the first twist to split locally at the pair reserved for the second.
+
+Write \(A_i,R_i\) also for their monic generators. Choose a good
+finite prime \(\pi\), away from the four prescribed places and all
+current bad places, with these conditions:
+\begin{enumerate}
+\item its degree is even and Frobenius on each \(V_j\) is a \(3\)-cycle,
+\item \(d=A_iR_i\pi\) is a square at every finite bad place outside
+      \(\{A_i,R_i\}\), and at both other distinguished places.
+\end{enumerate}
+Indeed, form the multiquadratic extension generated by \(L'\) and
+\(\sqrt P\) for the monic polynomials \(P\) at which the second
+condition is required. Their classes are independent modulo
+constants, by taking valuations. This extension intersects the
+two-torsion compositum in \(L'\). The required \(3\)-cycles fix
+\(L'\), and we prescribe the signs on the square roots of the \(P\)
+by quadratic reciprocity \cite[Theorem~3.3]{Rosen}. For even \(\deg\pi\),
+\((P/\pi)=(\pi/P)\) must equal \((A_iR_i/P)\).
+Chebotarev realizes the compatible conditions. Monicity and the
+even total degree also make \(d\) a local square at infinity.
+
+Twist both curves by \(d\). At \(A_i\) the retained class on the
+active curve is locally zero. At \(R_i\) on both curves and
+at \(A_i\) on the other curve, the entire local \(H^1\) vanishes.
+It vanishes on both curves at \(\pi\) too. At all other places
+the local Kummer image is unchanged, by local squareness at the
+bad places and the unramified description at places of good
+reduction. This proves the assertion about the classes.
+
+It remains to compute the change of dimension on the active curve $E$.
+Put $v=A_i$, $V=E[2]$ and $U=H^1(L_v,V)$. At $v$ the curve has good
+reduction. Its Frobenius acts by a transposition on the three nonzero
+points of $V$, because its sign cuts out the quadratic extension of
+constants and $\deg v$ is odd. Thus $\dim V^{G_{L_v}}=1$, and
+Lemma~\ref{descent:local} gives $\dim U=2$. The old and new local
+Kummer images $W,W'$ are transverse lines by Lemma~\ref{descent:norm}
+and local Tate duality. On the inactive curve the local conditions
+agree everywhere, so its Selmer group is unchanged.
+
+We give the one-place parity argument over the global function field $L$.
+The theta group of the line bundle $\mathcal O_E(2[O])$ gives quadratic
+forms $q_w$ on $H^1(L_w,V)$, with polar form the local Tate pairing.
+The local Kummer images are maximal totally isotropic, and global
+classes have $\sum_w q_w=0$ by Brauer reciprocity
+\cite[Corollary~4.7, Propositions~4.9 and~4.11, proof of
+Theorem~4.14(a), and Example~4.18]{PR}. The quadratic twist gives
+the same forms under the canonical identification of the two
+$2$-torsion modules. Indeed the twisting involution fixes the theta
+group. Its elements over $T\in E[2]\setminus\{O\}$ are represented
+by functions with divisor $2[T]-2[O]$, each a scalar multiple of
+$x-x(T)$ in a Weierstrass equation. Negation fixes these functions
+and also fixes the scalars over $T=O$. Thus the isomorphism of theta
+groups over the quadratic extension descends. In particular $W$ and
+$W'$ are isotropic for the same $q_v$. This is the local calculation in
+\cite[Lemma~5.2(ii)]{KMR}.
+
+Let $S_{\rm rel}$ consist of the global classes satisfying the common
+conditions away from $v$, and $S_0$ of those classes whose localization
+at $v$ is zero. Write $Z$ for the image of $S_{\rm rel}$ in $U$.
+Since the common conditions are self-annihilating, strict and relaxed
+conditions are dual. The Poitou--Tate comparison sequence
+\cite[Ch.~I, Theorem~4.10(c)]{Milne} gives
+\[
+ 0\longrightarrow S_0\longrightarrow S_{\rm rel}
+ \longrightarrow U\longrightarrow S_{\rm rel}^{*}
+ \longrightarrow S_0^{*}\longrightarrow0 ,
+\]
+where $*$ denotes finite character duality. Hence
+$2\dim Z=\dim U=2$. Global reciprocity gives $q_v|_Z=0$ because
+the localizations at every other place lie in a Kummer image.
+The split quadratic plane $U$ has just two isotropic lines:
+if $w,w'$ generate $W,W'$, the polar pairing of $w,w'$ is nonzero
+and therefore $q_v(w+w')\ne0$. It follows that $Z$ equals exactly
+one of $W,W'$. The old and new Selmer groups modulo $S_0$ are
+$Z\cap W$ and $Z\cap W'$. Their dimensions differ by one.
+This proves the change of Selmer parity, a special case of the
+argument of \cite[Theorem~3.9]{KMR}.
+
+By Lemma~\ref{inert:monodromy} the Tate--Shafarevich group is finite.
+Its \(2\)-primary subgroup has a perfect alternating pairing, as in
+Proposition~\ref{descent:line}. In any such finite group \(A\), take an
+element of maximal order \(2^e\) and a partner with pairing of order
+\(2^e\). They span a nondegenerate copy of \((\mathbb Z/2^e)^2\)
+which splits off orthogonally. Induction shows that \(\dim A[2]\) is
+even. Since \(V_j(L)=0\), the exact sequence~\eqref{descent:exact}
+now shows that the \(2\)-Selmer dimension has the parity of the rank.
+Apply these operations for whichever of the two initial dimensions
+are even. We now have two odd dimensions, both at least one.
+\end{proof}
+
+The root-number formula gives an independent check in this family
+\cite[Theorem~3.1]{CCHRoots}. At the two odd-degree places $A_i,R_i$ the
+active curve has reduction parameters $e=12/\gcd(v(\Delta),12)$ changing
+from $1$ to $2$ and from $3$ to $6$, respectively. The product of the
+two sign ratios is $-1$, since $-3$ is a nonsquare in $k$. For the other
+curve both changes are from $3$ to $6$ and the product is $+1$. At the
+auxiliary even-degree place the ratio is $+1$ on each curve.
+
+\begin{proposition}[Lowering the first dimension by two]\label{inert:shrink}
+Suppose both Selmer dimensions are odd and both \(\alpha_i\) are retained.
+If the first dimension exceeds one, a common twist lowers it by two,
+preserves \(\alpha_1\), and preserves the second Selmer group. Thus a
+common twist realizes both marked lines simultaneously.
+\end{proposition}
+
+\begin{proof}
+Mazur and Rubin lower the 2-Selmer dimension of one elliptic curve by
+two by prescribing the localizations of two classes at a split prime
+\cite[Corollary~3.4(i) and proof of Proposition~5.2]{MRTwists}.
+Here that prime must also preserve $\alpha_1$ and the second Selmer group.
+
+If the first dimension exceeds one, take classes
+\(\alpha_1,\beta,\eta\) that are linearly independent in it.
+As in the proof of Proposition~\ref{quart:twist}, \(H^1(S_3,V_1)=0\) and
+\(\operatorname{End}_{S_3}(V_1)=\mathbb F_2\), so their cocycles
+and \(V_1\) cut out a field \(N\) with group \(V_1^3\rtimes S_3\).
+It intersects \(L(V_2)\) in \(L'\). To see this, an intersection
+strictly containing \(L'\) would be \(L(V_2)\). A surjection
+\(\operatorname{Gal}(N/L)\to S_3\) kills the normal \(2\)-subgroup
+\(V_1^3\), since \(S_3\) has no nontrivial normal \(2\)-subgroup.
+Its \(S_3\)-field would thus be \(L(V_1)\), whereas \(L(V_2)\)
+is different. The compositum \(N L(V_2)\) again has only \(L'\)
+as a nontrivial abelian subextension: the coinvariants of \(V_1^3\)
+vanish and the quotient is \(S_3\times_{C_2}S_3\).
+
+Choose Frobenius acting trivially on \(V_1\), with cocycle values
+zero for \(\alpha_1\) and an ordered basis of \(V_1\) for
+\(\beta,\eta\), and acting by a \(3\)-cycle on \(V_2\).
+These choices are compatible on \(L'\). As above, adjoining square
+roots of the monic polynomials of all finite bad places meets the
+governing compositum only inside \(L'\). Taking the identity on
+the resulting multiquadratic extension, including \(L'\), Chebotarev
+supplies a good finite \(\pi\) of even degree satisfying these
+conditions and locally square at all finite bad places. Its monic
+generator is a square at infinity as well.
+
+Twist both curves by \(\pi\). For the second curve \(H^1(L_\pi,V_2)=0\).
+For the first curve the old unramified local Kummer image has
+dimension two in a four-dimensional local \(H^1\). Its ramified
+twist has transverse Kummer image, by Lemma~\ref{descent:norm}.
+The old localizations of \(\beta,\eta\) span the old image.
+Lemma~\ref{descent:surgery} identifies the new first Selmer group with
+the kernel of the old localization, of codimension two. The class
+\(\alpha_1\) is in that kernel. For the second curve all conditions agree.
+Iterating and then interchanging the curves gives the claimed common twist.
+\end{proof}
+
+\begin{proposition}[The pole predicate when the sign field is constant]\label{inert:positive}
+For \(p>3\) with \(p\equiv2\pmod3\), the existential formula~\eqref{inert:formula}
+with \eqref{quart:witness} satisfies \eqref{Phi1} and~\eqref{Phi2}
+unconditionally with $\ell=2$, uniformly over all finite constant fields of characteristic $p$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{inert:local} proves the exclusion. Take the curves from
+Lemma~\ref{inert:places} and twist them as in Propositions~\ref{inert:parities}
+and~\ref{inert:shrink}. Their Jacobians have finite Tate--Shafarevich
+groups by Lemma~\ref{inert:monodromy}. The marked Selmer lines and the
+absence of rational \(2\)-torsion give rank one and trivial \(\Sha[2]\)
+by Proposition~\ref{descent:line}. The two coverings thus have affine
+points with nonzero ordinates. Multiplying the two equations, as in
+Proposition~\ref{quart:positive}, gives witnesses in \(L=k(r)\subseteq K\).
+Taking \(r=u\) proves \eqref{Phi2} in \(K\).
+\end{proof}
+
+\subsection{Construction of $\Phi$ for $p\equiv 3\pmod4$, $p\geq 7$}\label{proj:section}
+
+Assume \(p\ge7\) and \(p\equiv3\pmod4\). Let \(k=\mathbb F_p\), \(K=\kappa(t)\), and set
+\[
+ g=(p-1)/2,\qquad d=2g+1=p,\qquad
+ f_\lambda(X)=\lambda^2X^{p+1}+X^p+2X+1 .
+\]
+Here \(g\) is odd. We construct an unconditional replacement for the
+predicate \(\Phi_u\) using an effective divisor of odd degree on each of two twists.
+
+Put
+\[
+ c=b+s^2,\qquad D=c^{p^2}-c,\qquad
+ \lambda_i=D+D^3w_i^4,\qquad d_1=1,\quad d_2=c .
+\]
+For a monic polynomial $P$ of fixed degree $m$, the notation
+$F\equiv_P G$ abbreviates the conjunction of the $m$ coefficient
+equalities of the remainders modulo $P$. These are polynomial equalities
+in the coefficients, since $P$ is monic. In the formula
+\[
+\begin{aligned}
+ \mathcal D_{m,e,f}(\delta,a,\lambda)\quad:\!\Longleftrightarrow\quad
+   &\exists P,X,Y,H,J\;\bigl(P'H\equiv_P 1\ \land\ YJ\equiv_P 1\\
+   &\hspace{34mm}{}\land\ \delta Y^e\equiv_P a f_\lambda(X)\bigr),
+\end{aligned}
+\]
+each quantifier denotes $m$ scalar quantifiers. For $P$ these range over
+its coefficients below degree $m$; for $X,Y,H,J$ they range over all
+coefficients of polynomials of degree less than $m$.
+The first equality makes $K[Z]/(P)$ finite \'etale, and the second
+makes the image of $Y$ a unit. With the polynomial $f_\lambda$ above, put
+\begin{equation}\label{proj:ring}
+\begin{aligned}
+ \Pole{b}{u}\quad:\!\Longleftrightarrow\quad
+  &\exists s,w_1,w_2,\delta\;\Bigl(\varphi_0(u,s)
+    \ \land\ c\delta\lambda_1\lambda_2(\lambda_1^2-2)(\lambda_2^2-2)\ne0\\
+  &\hspace{33mm}{}\land\ \bigwedge_{i=1}^2
+      \mathcal D_{d,2,f}(\delta,d_i,\lambda_i)\Bigr).
+\end{aligned}
+\end{equation}
+Thus $\Phi_u$ is existential in the pure ring language. Write
+$P_i,X_i,Y_i$ for the corresponding witnesses in its $i$th conjunct and
+$R_i=K[Z]/(P_i)$.
+
+\begin{lemma}[An odd pole is excluded in an odd-degree algebra]\label{proj:exclude}
+Formula~\eqref{proj:ring} implies \eqref{Phi1}.
+\end{lemma}
+
+\begin{proof}
+Let \(v\) be a place of \(K\) where \(v(u)\ge0\) and \(v(b)\) is negative
+and odd. Then \(v(s)\ge0\),
+and \(v(c),v(D),v(\lambda_i)\) are negative and odd, by the valuation calculation of Lemma~\ref{quart:exclude}. Each algebra \(R_i\otimes_K K_v\) has a
+field factor of odd degree, since the sum of its factor degrees is \(d\).
+Its ramification index is odd. At the corresponding valuation \(w\), if
+\(w(X)\le0\) the leading term of \(f_{\lambda_i}(X)\) strictly dominates
+all the others. If \(w(X)>0\) the lower part is a unit, and
+\(2w(\lambda_i)+(p+1)w(X)\equiv2\pmod4\). Thus \(f_{\lambda_i}(X)\)
+has even valuation in all cases, including \(X=0\).
+The equality $\delta Y_1^2=f_{\lambda_1}(X_1)$ in the first algebra forces \(v(\delta)\)
+even. In the second algebra $\delta Y_2^2=c f_{\lambda_2}(X_2)$ forces \(v(\delta)\equiv v(c)\pmod2\).
+This contradiction proves the odd-pole exclusion.
+\end{proof}
+
+For the positive implication, suppose \(u,b\in k[r]\) for a nonconstant \(r\in K\), with
+\(u\) nonconstant, and work over \(L=k(r)\). Choose \(s=u^{p^j}\) with
+\(2\deg_r(s)>\deg_r(b)\), taking any sufficiently large \(j\) for \(b=0\).
+Then \(c,D\) are nonconstant and \(c\) is a square at infinity. We seek
+integral \(w_i\) and a common quadratic twist of the two smooth projective
+curves with affine equations
+\[
+ C_i:\ y^2=d_i f_{\lambda_i}(x).
+\]
+
+\begin{lemma}[Local points on the hyperelliptic curves]\label{proj:local}
+For integral \(w_i\) with \(\lambda_i(\lambda_i^2-2)\ne0\), the
+curves \(C_i\) have genus \(g\) and are locally soluble everywhere over \(L\).
+\end{lemma}
+
+\begin{proof}
+Whenever \(\lambda_i(\lambda_i^2-2)\ne0\), these equations have genus
+\(g\). The first curve has \((0,1)\). Over the completion \(L_\infty\) the second has a point with \(x=0\), since \(c\) is a square there. At a finite place dividing \(D\), the
+reduction \(X^p+2X+1\) has the simple root \(-1/3\). Hensel lifting
+\(f_{\lambda_2}(X)=c\varpi^2\), for a local uniformizer \(\varpi\),
+gives a point on \(C_2\). This includes all finite zeros of \(c\) and
+all places of residue degree at most two. At any remaining finite
+place, \(c\) is a unit and the residue cardinality \(q\ge p^3\)
+exceeds \((p+1)^2\). Every reduction of \(f_\lambda\) has a root of
+odd multiplicity over the algebraic closure. For \(\lambda=0\) its
+degree is \(p\) and its derivative is 2. For \(\lambda^2=2\) it is
+\((X+1)^p(2X+1)\), with two distinct roots. At the other values it is
+separable of degree \(p+1\), since a common root with its derivative
+would give \(\lambda^2=2\). The quadratic character bound
+\cite[Theorem~5.41]{LN} gives at least
+\((q-(p+1)-p\sqrt q)/2>0\) arguments at which its value has the
+prescribed nonzero square class. Hensel's lemma gives a local point.
+\end{proof}
+
+\begin{proposition}[The branch group and two independent determinant fields]\label{proj:group}
+The smooth curves \(C_i\) and their Jacobians are isotrivial. One can
+specialize \(w_1,w_2\in k[r]\) so that both branch polynomials have
+Galois group \(G=\operatorname{PGL}_2(\mathbb F_p)\), and choose distinct
+finite places \(v_i\) away from \(cD\) where
+\(v_i(\lambda_i^2-2)=1\) and \(\lambda_{3-i}(\lambda_{3-i}^2-2)\)
+is a unit. The determinant fields are distinct.
+\end{proposition}
+
+\begin{proof}
+Consider the generic polynomial \(F_A(X)=AX^{p+1}+X^p+2X+1\).
+Put $z=X^{-1}$ and $Y=-(z+2)$. In characteristic $p$,
+\[
+ X^{-(p+1)}F_A(X)=z^{p+1}+2z^p+z+A=Y^{p+1}+Y+(A-2).
+\]
+This is Abhyankar's projective trinomial $F_{2,p}$ with parameter $A-2$.
+Its generic Galois group and its action on the projective line are given in
+\cite[pp.~265--267, equation~(2.1)]{Abhyankar}. We give the argument
+in these coordinates to track ramification under the two substitutions below.
+The distinct roots of $F_A$ satisfy
+\[
+    X^p=-(2X+1)/(AX+1).
+\]
+The right side is an invertible fractional linear transformation for
+\(A\ne2\). Thus every cross ratio of four distinct roots is fixed by
+the \(p\)-th power map. Sending three roots to \(0,1,\infty\) identifies the
+whole set of \(p+1\) roots with \(\mathbb P^1(\mathbb F_p)\), and its
+Galois group with a subgroup of \(G=\operatorname{PGL}_2(\mathbb F_p)\).
+This projective equivalence for a polynomial of the form
+$aX^{p+1}+bX^p+cX+d$ with $ad-bc\ne0$ is also recorded in
+\cite[Lemma~2.2, p.~346]{KW}.
+This also proves that each smooth hyperelliptic double cover branched
+at such a set is isotrivial. After a finite separable extension one
+can move the branch points as above and take the square root of the
+scalar relating the transformed double-cover equation to \(y^2=x^p-x\).
+Consequently its Jacobian and all its quadratic twists are isotrivial.
+
+Over \(\overline L(A)\) the root cover is connected: it is the rational
+map \(A=-(X^p+2X+1)/X^{p+1}\) of degree \(p+1\). At \(A=2\) its
+fibre has a point of multiplicity \(p\), so the inertia group contains
+an element of order \(p\). A transitive subgroup of \(G\) containing
+such an element contains \(\operatorname{PSL}_2(\mathbb F_p)\):
+the element generates the full translation subgroup fixing its unique
+fixed point. Transitivity supplies the corresponding subgroup at a
+different point, and the upper and lower elementary matrices generate
+\(\operatorname{SL}_2(\mathbb F_p)\). The discriminant is
+\((A-2)^p\), by taking the resultant with \(AX^p+2\) and using
+\(4\mid(p+1)\). Its nonsquare class gives the full group \(G\).
+The unique quadratic subfield is ramified at \(A=2\).
+Here and below we use that the only proper nontrivial quotient of
+\(G\) is its determinant square-class quotient of order two:
+\(\operatorname{PSL}_2(\mathbb F_p)\) is simple \cite[Theorem~3.5]{ConradPSL}.
+Its centralizer fixes the unique fixed point of each subgroup of order
+\(p\), hence fixes all points of \(\mathbb P^1(\mathbb F_p)\) and is trivial.
+
+The change \(A=\lambda^2\) is unramified above 2 and preserves \(G\).
+The next change \(\lambda=D+D^3W^4\) is geometrically cyclic of degree
+four and ramifies only above \(D\) and infinity. It cannot contain
+the quadratic subextension ramified at the two points \(\lambda^2=2\).
+The geometric generic group therefore stays \(G\); the cross-ratio
+description gives the same upper bound for the arithmetic group.
+The zeros of \(\lambda^2-2\) in the \(W\)-line are simple, since
+\(D\) is nonconstant. As in the prime selection in Lemma~\ref{quart:special}, choose two
+distinct large finite places \(v_1,v_2\) splitting in the Galois closure
+of the field of a simple zero, away from the divisors of \(cD\) and
+the finitely many exceptional reduction primes. At \(v_i\) prescribe
+\(w_i\) modulo \(v_i^2\) to give \(v_i(\lambda_i^2-2)=1\), and prescribe
+\(w_j\), \(j\ne i\), to give \(v_i(\lambda_j(\lambda_j^2-2))=0\).
+Chinese remaindering and integral Hilbert irreducibility
+\cite[Corollary~3.5]{BE} give \(w_1,w_2\in k[r]\) in these progressions
+with both Galois groups equal to \(G\). The two determinant fields
+\(L(\sqrt{\lambda_i^2-2})\) ramify at their respective \(v_i\)
+and are unramified at the other.
+\end{proof}
+
+Bhargava, Gross and Wang describe the same even-subset module and
+odd-subset torsor for an even-degree hyperelliptic equation
+\cite[Proposition~22(2),(4), pp.~462--463]{BGW}. We recall the
+description to keep track of its class on both twists.
+
+\begin{lemma}[The marked class in the Picard group]\label{proj:marked}
+Let \(H_0\) be the degree-two hyperelliptic fibre class of \(C_i\), and
+let \(J_i\) be its Jacobian. Even subsets of the branch points modulo
+complement describe \(V_i=J_i[2]\). The halves of \(H_0\) form the
+torsor of odd subsets modulo complement. Its class \(\alpha_i\) belongs
+to \(\Sel_2(J_i/L)\), maps to \(\operatorname{Pic}^1_{C_i/L}\) in
+\(H^1(L,J_i)\), and stays fixed in \(H^1(L,V_i)\) under twisting.
+\end{lemma}
+
+\begin{proof}
+Work first over an algebraic closure and write \(P\) for a branch
+point on the double cover. The divisor of \(x-x(P)\) gives \(2P\sim H_0\),
+and that of \(y\) gives \(\sum P\sim(g+1)H_0\).
+An even subset \(S\) therefore gives the class
+\(\sum_{P\in S}P-(|S|/2)H_0\) in \(J_i[2]\). Symmetric difference is
+addition, and complement gives the same class. To check injectivity,
+replace \(S\) by its complement if necessary so that \(|S|\le g+1\)
+and represent \(H_0\) by the fibre at infinity. A function with the
+indicated principal divisor would be regular on the affine curve and have
+pole order at most \(|S|/2\le g\) at both points at infinity.
+Such a function is a polynomial in \(x\). Indeed an affine regular
+function is \(a(x)+b(x)y\), and if \(b\ne0\) its term \(b(x)y\)
+has pole order at least \(g+1\), with opposite leading signs at the
+two points. A polynomial in \(x\) has even valuation at every branch
+point. It therefore cannot vanish simply on a nonempty \(S\).
+The even-subset quotient has \(2^{2g}\) elements, the cardinality of
+\(J_i[2]\). The construction commutes with the Galois action.
+
+For an odd subset use \(\sum_{P\in S}P-((|S|-1)/2)H_0\) of degree one.
+Differences of these classes give the even-subset module, and doubling
+each gives \(H_0\). They thus form the asserted torsor under \(V_i\).
+The inclusion of the halves in \(\operatorname{Pic}^1\) identifies
+the torsor obtained by extending the group from \(V_i\) to \(J_i\).
+The hyperelliptic involution fixes the branch points, so twisting
+leaves the class in \(H^1(L,V_i)\) fixed. Before twisting,
+Lemma~\ref{proj:local} provides points locally, so
+\(\operatorname{Pic}^1\) is locally trivial. The local Kummer sequence at every place therefore puts \(\alpha_i\) in the Selmer group.
+\end{proof}
+
+\begin{lemma}[The branch module and its cohomology]\label{proj:module}
+For \(V=V_i\) and the class \(\alpha=\alpha_i\) of Lemma~\ref{proj:marked}, the module \(V\) is absolutely irreducible with
+\(\operatorname{End}_G(V)=\mathbb F_2\), and
+\begin{equation}
+ H^1(G,V)=\mathbb F_2\alpha .                               \label{proj:h1}
+\end{equation} At \(v_i\) one has
+\(H^1(L_{v_i},V_i)=0\), and the other Jacobian has good reduction.
+\end{lemma}
+
+\begin{proof}
+For the stabilizer \(B\) of infinity, each even-subset class
+has a unique representative avoiding infinity. This identifies
+\(V|_B\) with the augmentation subspace of the permutation module
+on \(\mathbb F_p\). Over \(\overline{\mathbb F}_2\), the translations
+have the \(p-1\) distinct nontrivial characters, permuted transitively
+by dilations. This proves absolute irreducibility, and gives
+\(H^1(B,V)=0\) by inflation--restriction since the translation group
+has odd order and no invariants. A cocycle on \(G\) can be normalized
+uniquely to vanish on \(B\). Its value on inversion must be invariant
+under the dilations, since inversion normalizes this subgroup. Their
+fixed space has dimension one: among their two orbits \(\{0\}\) and
+\(\mathbb F_p^\times\) only the second is even. As \(B\) and inversion
+generate \(G\), this bounds \(\dim H^1(G,V)\) by one. The odd-subset
+torsor has no fixed class, for such a class would give an invariant
+proper subset or a preserved bipartition, contrary to the doubly
+transitive projective action. This proves \eqref{proj:h1}, with
+inflation identifying this class in \(H^1(L,V)\). The action on \(V\)
+is faithful: the even-subset class of a two-element subset determines
+that subset since \(p+1\ge8\), and the action on pairs is faithful.
+
+An element acting on the branch points by a \(p\)-cycle and a fixed
+point has \(V^\sigma=0\), as for the translations above. A generator
+of the split torus has cycle lengths \(1,1,p-1\) and has
+\(\dim V^\sigma=1\), by the dilation calculation. It fixes an odd
+subset of size one. At \(v_i\), write \(A=\lambda_i^2\). The shifted
+polynomial at \(X=-1\) has constant term of valuation one, and all
+coefficients below degree \(p\) except that constant vanish modulo
+the maximal ideal. The degree-\(p\) coefficient is a unit. The Newton
+polygon segment of slope \(-1/p\) therefore gives inertia divisible
+by \(p\). It contains a \(p\)-cycle and \(V_i^{I_{v_i}}=0\).
+Local duality and the local Euler characteristic formula for the
+self-dual module \(V_i\) of order prime to the residue characteristic
+from Section~\ref{descent:section} give \(H^1(L_{v_i},V_i)=0\). The other Jacobian has good reduction
+at \(v_i\): its branch polynomial has unit leading coefficient and
+separable reduction, and \(c\) is a unit.
+\end{proof}
+
+\begin{proposition}[A common twist preserving the two Picard classes]\label{proj:twist}
+A common quadratic twist can be chosen so that each Jacobian has
+\(2\)-Selmer group generated by its nonzero class \(\alpha_i\).
+\end{proposition}
+
+\begin{proof}
+Suppose a current first Selmer group contains \(\beta\) independent of
+\(\alpha_1\), with both distinguished classes still in the current
+Selmer groups. The extension \(N\) cut out by \(V_1\) and a cocycle for
+\(\beta\) has group \(V_1\rtimes G\). Indeed \eqref{proj:h1} shows the
+restriction of \(\beta\) to the kernel of the action on \(V_1\) is
+nonzero, and its image is a submodule, hence all of \(V_1\).
+The semidirect product has abelianization of order two since the
+coinvariants of \(V_1\) vanish. It follows that \(N\) is disjoint from
+\(L(V_2)\): any nontrivial common Galois quotient of the latter would
+contain its determinant field, whereas the only quadratic subfield of
+\(N\) is the first determinant field. In \(NL(V_2)\) each nontrivial
+quadratic character ramifies at one of the distinguished places.
+
+Adjoin separately the quadratic constants and the square roots of the
+monic generators of every finite bad place of the current Jacobians
+other than \(v_1,v_2\). This elementary abelian extension is unramified
+at both distinguished places, so is disjoint from \(NL(V_2)\).
+Choose Frobenius on \(V_1\) to be a split-torus generator \(\sigma\),
+with lift in \(V_1\rtimes G\) giving a nonzero value of \(\beta\)
+in \(V_1/(\sigma-1)V_1\). Choose Frobenius on \(V_2\) to be a
+\(p\)-cycle, and trivial on the auxiliary extension. Chebotarev
+gives these conditions at a new good finite prime \(\pi\), using its
+monic generator as twisting element. As in Proposition~\ref{quart:twist},
+its even degree and quadratic reciprocity make it a square at
+infinity and at the prescribed finite bad places.
+
+Away from \(\pi\) both twists have the same local Kummer images. One has
+the unramified Kummer image at good reduction, the original image
+where the twist is split, and the zero group where the distinguished
+prime has \(H^1=0\). At \(\pi\) the second local cohomology group is
+zero. For the first curve the local group has dimension two by Lemma~\ref{descent:local}. Its old Kummer image is the unramified line
+and its new one is transverse. For the last assertion apply Lemma~\ref{descent:norm}. At this good prime a ramified quadratic norm has image
+\(2J_1(L_\pi)\), since it reduces to doubling on residue-field points
+and the formal group is uniquely 2-divisible. The first distinguished
+class is locally zero at \(\pi\), since the split torus fixes a branch
+point. The old class \(\beta\) spans the old local line there.
+Lemma~\ref{descent:surgery} now removes exactly one dimension from
+the first Selmer group. It preserves \(\alpha_1\), and the second Selmer
+group is unchanged. Repetition and interchange of the two curves give
+the required common twist \(\delta\).
+\end{proof}
+
+\begin{proposition}[An effective divisor of the prescribed odd degree]\label{proj:divisor}
+On each curve of Proposition~\ref{proj:twist} there is an effective
+finite étale divisor of degree \(2g+1=p\) defined over \(L\), disjoint
+from the branch locus and from the fibre at infinity.
+\end{proposition}
+
+\begin{proof}
+The Jacobians are isotrivial by Proposition~\ref{proj:group}. After a
+finite extension their \(2\)-primary Tate--Shafarevich groups are finite
+by the constant case \cite[Theorem~3 and p.~103, Remark~(2)]{MilneConstant}.
+The kernel of restriction is killed by the extension degree, and each
+bounded \(2\)-power level is finite by descent
+(Lemma~\ref{descent:local} and the \(2^n\)-version of \eqref{descent:exact}). Finiteness thus descends
+to \(L\). Because \(g\) is odd, \((g-1)/2\) times a hyperelliptic
+fibre is an \(L\)-rational divisor of degree \(g-1\).
+Proposition~\ref{descent:line} gives \(\Sha(J_i/L)[2]=0\).
+The image of \(\alpha_i\) is the class of \(\operatorname{Pic}^1\)
+by Lemma~\ref{proj:marked}, so the final curve has an \(L\)-rational
+degree-one divisor class.
+
+We explain why this class supplies an actual divisor. We use the index
+and the dimension of a space of sections as annihilators of the Brauer
+obstruction \cite[Proposition~7.1.15(i) and the preceding paragraph, p.~190]{CTSBrauer}. Add \(g\)
+hyperelliptic fibres to obtain a rational class \(\xi\) of degree
+\(d=2g+1\). Over a finite Galois splitting field pick a line bundle
+representing \(\xi\) and isomorphisms to its Galois conjugates. Their failure
+to satisfy the cocycle identity is a scalar \(2\)-cocycle representing
+an obstruction \(a\in\operatorname{Br}(L)\). It vanishes exactly when the
+isomorphisms can be rescaled to descend the bundle. Over a field with a
+rational point of the curve one can normalize the isomorphisms on its
+one-dimensional fibre, which makes the obstruction vanish. A fibre above an \(L\)-rational nonbranch value consists of points whose residue degrees
+sum to two. Restriction and corestriction at those points therefore give
+\(2a=0\).
+
+Riemann--Roch and \(d>2g-2\) give \(m=h^0(\xi)=g+2\)
+\cite[Tag~0BS6]{Stacks}. The induced semilinear maps on this space have
+the same scalar cocycle. Taking determinants shows that its \(m\)-th
+power is a coboundary, so \(ma=0\). Since \(m\) is odd, \(a=0\).
+We obtain a line bundle over \(L\) of degree \(2g+1\), which is very
+ample \cite[Tag~0H2V]{Stacks}. Smooth hyperplane sections form a nonempty
+open in the hyperplane space \cite[Tag~0FD6]{Stacks}. Avoiding the finite
+branch and infinity loci is also a nonempty open condition. As \(L\) is
+infinite, a hyperplane in the intersection gives the required divisor.
+\end{proof}
+
+\begin{proposition}[The odd-genus pole predicate]\label{proj:positive}
+For \(p\ge7\) with \(p\equiv3\pmod4\), the existential formula~\eqref{proj:ring} satisfies \eqref{Phi1} and~\eqref{Phi2} unconditionally with $\ell=2$, uniformly over all finite constant fields of characteristic $p$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{proj:exclude} proves \eqref{Phi1}. For the positive
+implication, take the two divisors of Proposition~\ref{proj:divisor}.
+Each coordinate algebra \(R\) is finite étale of degree \(p\) over \(L\)
+and has a single generator. Indeed, after passing to a splitting field,
+the failure of two coordinates to be distinct is a finite union of
+proper linear conditions on an element of \(R\). Density of \(L^p\)
+in affine space over the splitting field gives an element with \(p\)
+distinct coordinates. Its separable minimal polynomial has degree \(p\).
+The affine coordinates of the divisor give \(X,Y\in R\) with \(Y\) a unit.
+On both divisors they satisfy \eqref{proj:ring} with the same twist
+\(\delta\). If \(R=L[Z]/(P)\) is either coordinate algebra, then
+\(R\otimes_L K=K[Z]/(P)\) is again finite \'etale of rank \(p\).
+The same coordinates satisfy \eqref{proj:ring} there, and the inverses
+of \(P'(Z)\) and \(Y\) map to inverses. Taking \(r=u\) gives
+\eqref{Phi2} in \(K\).
+\end{proof}
+
+\subsection{Construction of $\Phi$ for $p\equiv1\pmod{12}$}
+\label{oddcyc:section}
+Assume that $p\equiv1\pmod{12}$. Retain $k=\mathbb F_p$ and $K=\kappa(t)$.
+We construct the pole predicate of \eqref{Phi1}--\eqref{Phi2}
+using two cyclic covers of odd prime degree. Their equations impose incompatible
+valuation conditions at a forbidden pole. For polynomial inputs the problem is to find
+one scalar twist on which both covers have a divisor of degree one.
+We construct that twist over $k(r)$, where $r$ is an indeterminate, and use the
+embedding $r\mapsto u$ only after the divisors have been obtained.
+
+\subsubsection[The existential pole formula]{The existential pole formula}\label{oddcyc:test}
+Choose a prime $\ell\mid(p+1)/2$. Since $p\equiv1\pmod{12}$, the integer
+$(p+1)/2>1$ is odd and prime to three.
+In particular $5\le\ell<p$. Write $n=p+1$, $g=(\ell-1)(p-1)/2$ and $N=2g+1$.
+Then $g\equiv1\pmod\ell$ and $N\equiv3\pmod\ell$.
+Put
+\begin{equation}\label{oddcyc:input}
+ c=b+s^\ell,\quad \lambda_i=c(1+cw_i^\ell)^\ell,\quad
+ f_a(X)=aX^{p+1}+X^p+2X+1,\quad (d_1,d_2)=(1,c^2).
+\end{equation}
+For the polynomial $f$ in \eqref{oddcyc:input}, define
+\begin{equation}\label{oddcyc:pole-witness}
+\begin{aligned}
+ \Pole{b}{u}\quad:\!\Longleftrightarrow\quad
+  &\exists s,w_1,w_2,\delta\;\Bigl(\varphi_0(u,s)
+    \ \land\ c\delta\prod_{i=1}^2\lambda_i(\lambda_i-2)\ne0\\
+  &\hspace{33mm}{}\land\ \bigwedge_{i=1}^2
+      \mathcal D_{N,\ell,f}(\delta,d_i,\lambda_i)\Bigr).
+\end{aligned}
+\end{equation}
+Here $\mathcal D$ is the coordinate formula preceding \eqref{proj:ring}.
+Its $i$th occurrence gives a finite \'etale algebra $E_i=K[Z]/(P_i)$
+of dimension $N$ and elements $X_i,Y_i\in E_i$ with $Y_i$ invertible
+and $\delta Y_i^\ell=d_i f_{\lambda_i}(X_i)$. Both occurrences use
+the same scalar $\delta$.
+
+\begin{lemma}[Exclusion of poles of order prime to $\ell$]\label{oddcyc:pole}
+The predicate $\Phi_u$ is existential in the ring language. If $v$ is a normalized place
+of $K$ with $v(u)\ge0$ and $v(b)<0$, then $\Pole{b}{u}$ implies $\ell\mid v(b)$.
+\end{lemma}
+\begin{proof}
+For nonconstant $u$, 
+$\varphi_0(u,s)$
+expresses the orbit condition in $K$.
+A finite \'etale algebra of rank $N$ over an
+infinite field is monogenic. See the proof of Proposition~\ref{proj:positive}.
+Consequently every such algebra has a presentation $K[Z]/(P)$ covered by
+$\mathcal D_{N,\ell,f}$. Its coordinate equalities show directly that
+\eqref{oddcyc:pole-witness} is existential in the ring language.
+
+Suppose $\ell\nmid v(b)$. For nonconstant $u$ the orbit condition gives $v(s)\ge0$, and for constant $u$ the formula $\varphi_0(u,s)$ forces $s$ to be constant.
+Thus $v(c)=v(b)$.
+When $w_i\ne0$, the valuation of $cw_i^\ell$ is nonzero modulo $\ell$.
+Consequently $v(1+cw_i^\ell)\le0$, also when $w_i=0$. Thus $v(\lambda_i)<0$ and
+$v(\lambda_i)\equiv v(c)\pmod\ell$. In $E_i\otimes K_v$ choose a field factor of
+degree prime to $\ell$. One exists since the sum of the degrees is $N$.
+Its normalized valuation $v'$ scales $v$ by a ramification index $e$ prime to $\ell$
+(the completions have finite residue fields).
+For nonzero $X$ of nonpositive valuation the leading term of $f_{\lambda_i}$
+has strictly smaller valuation than the other terms. For $v'(X)>0$ the lower part is
+a unit, and $v'(\lambda_i)+n v'(X)\ne0$ since it is nonzero modulo $\ell$.
+For $X=0$ the value is one. Thus
+$v'(f_{\lambda_i}(X_i))$ modulo $\ell$ is either zero or $ev(c)$.
+Dividing the congruence from \eqref{oddcyc:pole-witness} by $ev(c)$ in $\mathbb F_\ell$
+gives $v(\delta)/v(c)\in\{0,1\}$ from the first curve and
+$v(\delta)/v(c)\in\{2,3\}$ from the second. These sets are disjoint.
+\end{proof}
+
+\subsubsection{Specializing the branch polynomials}\label{oddcyc:branch-parameters}
+For the positive implication work over $F=k(r)$, with $r$ transcendental.
+Take $u=r$, $b\in k[r]$, and $s=r^{p^j}$ with $\ell\deg(s)>\deg(b)$ if
+$b\ne0$. Then $c=b+s^\ell$ is a nonconstant polynomial and an $\ell$th power
+in the completion at infinity. Set
+\[
+ h=\frac n2,\qquad m=\frac{h}{\gcd(h,\ell^2)},\qquad
+ \rho=\frac{\ell^2}{\gcd(h,\ell^2)}.
+\]
+Then $m\ell^2=h\rho$ and $\rho\in\{1,\ell\}$ since $\ell\mid h$.
+At the distinguished place $m$ will be the pole order of $w_i$, and
+$h\rho$ that of $\lambda_i$.
+We use $G=\operatorname{PGL}_2(k)$ in its action on $\mathbb P^1(k)$.
+\begin{proposition}[Two branch fields with prescribed ramification]\label{oddcyc:parameters}
+There exist four distinct finite places $A_1,A_2,B_1,B_2$ of odd degree, and
+$w_i$ integral off $A_i$ at finite places, such that both root fields have group $G$.
+At $B_i$ the determinant quadratic field of the $i$th splitting field is ramified,
+and the other splitting field is unramified. At $A_i$ the element $c$ is a unit and
+$v(\lambda_i)=-h\rho$, with leading residue one for the monic uniformizer $A_i$.
+At $A_i$ wild inertia contains a $p$-cycle on the roots of the other polynomial.
+\end{proposition}
+\begin{proof}
+With $a$ independent, the reciprocal change of variables in the proof of
+Proposition~\ref{proj:group} again gives Abhyankar's trinomial
+$Y^{p+1}+Y+(a-2)$. Away from $a=0,2$ the root equation
+is $X^p=-(2X+1)/(aX+1)$. The map on the right is fractional linear, so every
+cross ratio of four distinct roots belongs to $k$. Sending three roots to $0,1,\infty$
+identifies the $n$ roots with $\mathbb P^1(k)$ and their Galois permutations
+with a subgroup of $G$. The geometric cover is connected, since
+$a=-(X^p+2X+1)/X^{p+1}$ is a separable rational map of degree $n$.
+At $a=2$ the polynomial is $(X+1)^p(2X+1)$, with a point of multiplicity $p$.
+Inertia has order divisible by $p$, so it contains a translation subgroup of order $p$
+in $G$. Transitivity gives a conjugate of this subgroup with a different fixed point.
+In coordinates with those two fixed points at zero and infinity the two groups are
+the full opposite unipotent groups, since $k$ is prime. They generate
+$\operatorname{PSL}_2(k)$ by elementary row operations.
+The discriminant is $(-1)^{n(n-1)/2}(a-2)^p$, by taking the resultant with
+$aX^p+2$. This is nonsquare over the geometric parameter field. Permutation sign
+on $G$ equals determinant modulo squares: a generator of the split torus has a
+$(p-1)$-cycle and two fixed points, and $G^{\rm ab}=C_2$.
+The geometric group is therefore $G$.
+
+Over an algebraic closure of $F$ the substitutions
+$a=c Z^\ell$, $Z=1+c w^\ell$ are successive cyclic extensions of rational
+function fields of degree $\ell$. At each step the full root group is preserved:
+it has no cyclic quotient of order $\ell$. The arithmetic generic group over $F(w)$ is $G$ as well.
+
+Choose the four odd-degree places away from $c(c-2)$. The map $x\mapsto x^\ell$
+on their residue fields is bijective since $p\equiv-1\pmod\ell$.
+At $A_i$ prescribe $w_i=W_i/A_i^m$ with the residue of $W_i$ chosen so
+$\bar c^{\ell+1}\overline W_i^{\ell^2}=1$. At $A_{3-i}$ and $B_i$ prescribe
+$\lambda_i=2$ modulo the prime by taking two successive $\ell$th roots in the
+residue field. Here $w_i$ and $1+cw_i^\ell$ are nonzero since $c\ne0,2$
+modulo the prime. The derivative of $c(1+cw^\ell)^\ell$ is therefore nonzero;
+choose the lift modulo the prime squared to give valuation exactly one for
+$\lambda_i-2$. At $B_{3-i}$ prescribe $w_i=0$ modulo the prime. These are simultaneous
+congruences on $W_i\in k[r]$. The Chinese remainder theorem leaves a full arithmetic
+progression of possible values. Substitution of its affine parametrization into
+the generic polynomial leaves the generic group unchanged. Integral Hilbert
+irreducibility \cite[Corollary~3.5]{BE} gives a polynomial specialization with that group.
+For a monic integral model use the reciprocal polynomial
+$Z^n+2Z^p+Z+\lambda_i$ and scale its roots by a fixed polynomial clearing denominators.
+The discriminant proves the determinant assertion. At $B_{3-i}$ the leading
+coefficient and discriminant are units, so the splitting field is unramified there.
+
+At a simple zero of $\lambda_i-2$, translate $X=-1+Z$. The constant term has
+valuation one, all coefficients of intermediate degrees $1$ through $p-1$
+have positive valuation, and the coefficient of degree $p$ is a unit.
+The Newton polygon has a segment of length $p$ and slope $-1/p$.
+Thus the inertia order is divisible by $p$; its wild subgroup contains a
+$p$-cycle on the $p+1$ roots.
+\end{proof}
+
+\subsubsection{The cyclic cover and its degree-one class}
+\label{oddcyc:geometry}
+Set $k'=\mathbb F_{p^2}$ and $F'=k'(r)$. Fix a primitive $\ell$th root
+of unity $\zeta\in k'$ and put $\varpi=\zeta-\zeta^{-1}$. For
+$\lambda,d\in F^\times$, with $\lambda\ne2$, let $C$ be the
+smooth projective model of
+\[
+ y^\ell=d f_\lambda(x),\qquad f_\lambda(X)=\lambda X^{p+1}+X^{p}+2X+1.
+\]
+Write $J=\operatorname{Jac}(C)$. On $J_{F'}$, the letter $\zeta$
+also denotes the automorphism induced by $(x,y)\mapsto(x,\zeta y)$.
+The equations and assertions below also apply after multiplying $d$
+by any scalar in $F^\times$.
+
+For a separable isogeny $f:A\to B$ over a global function field $D$,
+$\Sel_f(A/D)$ imposes at each $v$ the local image of
+$B(D_v)/fA(D_v)\to H^1(D_v,A[f])$. The global and local Kummer sequences for $f$, together with this local condition, give
+\[
+ 0\longrightarrow B(D)/fA(D)\longrightarrow\Sel_f(A/D)
+ \longrightarrow\ker\!\left(\Sha(A/D)\xrightarrow{f}\Sha(B/D)\right)\longrightarrow0 .
+\]
+For cyclic-cover Jacobians see \cite[Sections~3--4 and~6]{PoonenSchaeferSeven}.
+
+\begin{lemma}[Isotriviality and finiteness]\label{oddcyc:constant}
+The curve $C$ is geometrically integral of genus $g=(\ell-1)(p-1)/2$. It becomes a
+constant curve after a finite separable extension of $F'$. In
+particular $\Sha(J/F')$ is finite.
+\end{lemma}
+\begin{proof}
+The derivative of $f_\lambda$ is $\lambda X^{p}+2$; substituting
+a zero of the derivative into $f_\lambda$ gives $1-2/\lambda$.
+The polynomial thus has $p+1$ simple roots. The cyclic cover of degree $\ell$ is totally
+ramified at these roots and unramified above infinity, since $\ell\mid p+1$.
+Geometric integrality follows from the simple zeros, and tame
+Riemann--Hurwitz gives $2g-2=-2\ell+(p+1)(\ell-1)$. On the branch set
+one has $x^p=-(2x+1)/(\lambda x+1)$. The fractional linear map
+on the right is invertible, so all cross ratios are fixed by
+$p$th-power Frobenius. After a finite separable extension, sending
+three roots to $0,1,\infty$ identifies the full branch set with
+$\mathbb P^1(\mathbb F_p)$. All branch multiplicities in the
+Kummer equation are $1$ modulo $\ell$. In the normalized coordinate
+its Kummer function and $X^p-X$ have the same divisor modulo
+$\ell$, including at infinity since $-p\equiv1\pmod\ell$.
+Their ratio is a scalar times an $\ell$th power, because every
+degree-zero divisor on $\mathbb P^1$ is principal. An $\ell$th root
+of the scalar yields a constant equation after a finite separable
+extension. Choose such an extension Galois, say $M/F'$. Milne's
+constant-case theorem \cite[Theorem~3 and p.~103, Remark~(2)]{MilneConstant}
+gives finiteness of $\Sha(J/M)$. The kernel of
+restriction embeds in $H^1(\operatorname{Gal}(M/F'),J(M))$, a
+finite group since $J(M)$ is finitely generated and its cohomology
+in positive degrees is killed by $[M:F']$.
+\end{proof}
+
+\begin{lemma}[The distinguished class]\label{oddcyc:marked}
+Let $\Omega$ be the branch set, let $\boldsymbol{1}$ be its constant
+vector, and set
+\[
+ V=\ker\bigl(\mathbb F_\ell^{\Omega}\xrightarrow{\sum}\mathbb F_\ell\bigr)
+             /\mathbb F_\ell\boldsymbol{1},\qquad
+ T=\{a\in\mathbb F_\ell^{\Omega}:\textstyle\sum a_\omega=1\}
+             /\mathbb F_\ell\boldsymbol{1}.
+\]
+Over $F'$, one has $V=J[\varpi]$ as Galois modules. The class
+$\alpha$ of the $V$-torsor $T$ maps in $H^1(F',J)$ to the class of
+$\operatorname{Pic}^1_C$. The constructions of $V,T$ by branch points
+are equivariant over $F$, and depend only on the branch polynomial.
+In particular, if $C$ has a local divisor class of degree one at
+all places of $F'$, then $\alpha\in\operatorname{Sel}_\varpi(J/F')$.
+\end{lemma}
+\begin{proof}
+Let $W_\omega$ denote the point above the root $\omega$ and $H$ the
+pole fibre of the degree-$\ell$ $x$-map. One has $\ell W_\omega\sim H$
+by the function $x-\omega$, and $\sum W_\omega\sim ((p+1)/\ell)H$ by $y$.
+The degree-zero ramification-divisor description of the kernel of
+$1-\zeta$ is precisely $V$, by Poonen--Schaefer
+\cite[Proposition~6.2 and its consequence in the final display of
+Section~6]{PoonenSchaeferSeven}. This description is by taking
+differences of ramification points, so the action on $V$ is the
+ordinary permutation action, also for automorphisms conjugating
+$\zeta$ to $\zeta^{-1}$ (these isogenies have the same kernel).
+The degree-one cocycle obtained from a branch point, its image in
+$H^1(F',J)$, and its Selmer condition under local solubility are described
+in \cite[Lemma~9.1, proof of Theorem~13.2 and the following paragraph]{PoonenSchaeferSeven}.
+See also Creutz \cite[\S3, pp.~300--301]{CreutzPic}.
+
+For integer lifts $\widetilde a_\omega$ of the entries of $a\in T$,
+form the divisor class
+\[
+ \sum_\omega\widetilde a_\omega W_\omega-
+ \frac{\sum_\omega\widetilde a_\omega-1}{\ell}H.
+\]
+The two divisor relations above make it independent of the lifts and
+of addition of a constant vector. It lies in $\operatorname{Pic}^1_C$,
+and differences realize the inclusion $V\hookrightarrow J$. The quotient $\varpi/(1-\zeta)=-\zeta^{-1}(1+\zeta)$ is a cyclotomic unit since $\ell$ is odd, so their kernels and local Kummer images agree. This
+identifies the image of its torsor class. The final assertion follows
+from exactness of the local Kummer sequence for $\varpi$.
+\end{proof}
+
+\begin{proposition}[Initial local divisors]\label{oddcyc:localpoints}
+Suppose $b,u\in k[r]$ with $u$ nonconstant. Choose $s=u^{p^j}$ with
+$\ell\deg_r s>\deg_r b$ when $b\ne0$ and put $c=b+s^\ell$. Take
+$d=1$ or $d=c^2$, and let $\lambda=c(1+cw^\ell)^\ell$ be nonzero with
+$\lambda\ne2$. Suppose that $w$ is integral away from infinity and a finite
+set of odd-degree places at which $c$ is a unit. Then $C$ has an actual
+divisor of degree one at every completion of $F$. After extension of
+constants the same holds at every completion of $F'$. Consequently its
+marked class belongs to the $\varpi$-Selmer group over $F'$.
+\end{proposition}
+\begin{proof}
+At infinity $c=s^\ell(1+b/s^\ell)$ is an $\ell$th power by Hensel's lemma.
+At an exceptional odd-degree place every unit in $F_v$ is an $\ell$th
+power, because the residue cardinality is $-1$ modulo $\ell$ and
+$p\ne\ell$. In both cases $x=0$ gives a local point.
+At every other finite place, $c,w,\lambda$ are integral. If $c$ vanishes
+in the residue field then so does $\lambda$. Wherever $\lambda$ reduces
+to zero the reduction of $f_\lambda$ has the simple root $-1/3$, since
+its derivative is 2. Wherever $\lambda$ reduces to 2, the reduction is
+$(X+1)^p(2X+1)$, with the simple root $-1/2$. In both cases a lifted
+branch point lies on every twist.
+
+At every remaining place $d,\lambda,\lambda-2$ are units. The projective
+curve has good reduction: the finite branch roots are distinct in the
+residue field after an unramified extension, and the pole order $p+1$
+is divisible by $\ell$. In the reciprocal chart one may use $y/x^{(p+1)/\ell}$;
+the cover is \'etale above infinity. The special fibre is smooth and
+geometrically integral by the simple branch points. For all sufficiently
+large $n$ the Weil bound $q^n+1-2gq^{n/2}>0$ gives points over the
+degree-$n$ extension of the residue field. Smooth lifting and trace give
+local divisors of degrees $n$ and $n+1$ and their difference has degree one.
+The local divisors remain of degree one on scalar extension. Now apply
+Lemma~\ref{oddcyc:marked}.
+\end{proof}
+
+\subsubsection{The branch module and the selection of primes}
+Let $\eta$ be the quadratic character of $F'/F$.
+Identify the branch set $\Omega$ with $\mathbb P^1(k)$ as in
+Proposition~\ref{oddcyc:parameters}, so $G=\operatorname{PGL}_2(k)$ acts on the module
+$V$ and the affine $V$-torsor $T$ of Lemma~\ref{oddcyc:marked}. Write
+$\alpha\in H^1(G,V)$ for the class of $T$.
+
+\begin{lemma}[Cohomology of the branch module]\label{oddcyc:cohom}
+The module $V$ is absolutely irreducible, $\operatorname{End}_G(V)=\mathbb F_\ell$, and $H^1(G,V)=\mathbb F_\ell\alpha$.
+\end{lemma}
+\begin{proof}
+Let $B$ be the affine group fixing $\infty$. Subtracting the coefficient at $\infty$ times $\mathbf1$ identifies $V|_B$ with the augmentation subspace of $\mathbb F_\ell^{k}$. Over an algebraic closure the translations act through the distinct $p-1$ nontrivial characters of the additive group of $k$, each once. Dilations permute them transitively. This proves absolute irreducibility and the endomorphism assertion, and gives $V^B=0$. Since $\ell\nmid |B|=p(p-1)$, $H^1(B,V)=0$. A representative of a class in $H^1(G,V)$ can therefore be chosen uniquely to vanish on $B$. Its value at $s:x\mapsto 1/x$ is fixed by the dilation group, since $s$ normalizes that subgroup. In the affine augmentation representation a dilation-invariant vector has two coordinates, one on $0$ and one on $k^\times$, subject to the nonzero linear condition that their weighted sum vanish. Thus the fixed space has dimension one. Since $B,s$ generate $G$, $\dim H^1(G,V)\le1$.
+
+If the affine torsor had an invariant class there would be a vector $a$ of total sum one with $g a-a=c_g\mathbf1$ for every $g$. The map $g\mapsto c_g$ is additive. The abelianization of $G$ is of order two, so it is zero. Transitivity would make $a$ constant, contradicting $\sum a=1$ because $\ell\mid(p+1)$. Thus $\alpha\ne0$.
+\end{proof}
+
+Suppose the two branch splitting fields $M_i/F$ have group $G$, and the quadratic determinant field of each is ramified at a place where the other branch splitting field is unramified. Write $V_i$ and $\alpha_i$ for the corresponding pulled-back module and class. Twisting the superelliptic equations preserves all these branch data. The action of the constant involution on $H^1(F',V_i)$ is the action on this branch-point module. By inflation--restriction for the group of order two, its two eigenspaces identify with $H^1(F,V_i)$ and $H^1(F,V_i\otimes\eta)$, respectively. This assertion uses the fact that $2$ is invertible in $\mathbb F_\ell$. In the identifications of Lemma~\ref{oddcyc:descent}, denote the corresponding Selmer subspaces by $S_i^\pm$.
+
+\begin{lemma}[Prescribed good primes]\label{oddcyc:prime}
+One can prescribe, independently, the Frobenius conjugacy class on each $M_i$, the degree modulo $2\ell$ of a new monic irreducible $\pi$, and the class of its residue in $(k[r]/P)^\times/((k[r]/P)^\times)^\ell$ at every member of a prescribed finite set of finite primes $P$. The new prime can avoid any given finite set. If its degree is even, Frobenius on $V_i$ is a generator $g$ of a split torus, and $S_i^+$ contains $\beta_+\notin\mathbb F_\ell\alpha_i$ and $S_i^-$ contains $0\ne\beta_-$, it can additionally be chosen so that at the two primes of $F'$ above $\pi$ the joint localizations of $\beta_+,\beta_-$ span the sum of the two unramified local lines. The localization of $\alpha_i$ is zero there.
+\end{lemma}
+\begin{proof}
+The only nontrivial proper quotient of $G$ is $C_2$: $\operatorname{PSL}_2(k)$ is simple, and its centralizer in $G$ is trivial since an element centralizing all the order-$p$ subgroups fixes each of their distinct fixed points. Hence any common nontrivial Galois quotient of the two branch fields would identify their determinant fields, contrary to the separate ramification. They are linearly disjoint over $F$. Every nontrivial product of their determinant characters is ramified, so no constant extension meets their compositum nontrivially. Thus
+\[
+ L=M_1M_2F',\qquad \operatorname{Gal}(L/F)=\Gamma=G\times G\times C_2.
+\]
+The only constant subfield of $L$ is the one in $F'$: all cyclic quotients of $\Gamma$ factor through its elementary abelian $2$-quotient, and a character involving either determinant is ramified.
+
+In the case with the two additional classes put $U_+=V_i$, $U_-=V_i\otimes\eta$. These are nonisomorphic simple $\Gamma$-modules since the central $C_2$ acts by opposite signs. Inflation--restriction for the projection to the $i$th $G$ gives $H^1(\Gamma,U_+)=\mathbb F_\ell\alpha_i$: the omitted factors act trivially, and an invariant homomorphism from them to $V_i$ is zero since $V_i^G=0$. For $U_-$ take first the normal central $C_2$; both its invariants and its higher cohomology vanish, so $H^1(\Gamma,U_-)=0$. Each selected class therefore restricts nontrivially to $G_L$. Represent them by cocycles $b_+,b_-$. On $G_L$ they are homomorphisms. Their joint image is a $\Gamma$-submodule in $U_+\oplus U_-$ projecting nontrivially onto both factors. It is the full direct sum: a proper submodule surjecting on both would be the graph of an isomorphism between the two distinct simple modules.
+
+Let $N$ be the field of the combined cocycle representation $\sigma\mapsto(b_+(\sigma),b_-(\sigma),\overline\sigma)$ with values in $(U_+\oplus U_-)\rtimes\Gamma$. Surjectivity onto the kernel and quotient implies that its image is the whole semidirect product. Its abelianization is $\Gamma^{\rm ab}$, since each $U_\pm$ has vanishing coinvariants. In the case with no extra classes take $N=L$. In either case every abelian subextension of $N/F$ lies in $L$ and has exponent two.
+
+For the residue requirements put $D=\prod P$. The Carlitz cyclotomic extension of conductor $D$ has Galois group $(k[r]/D)^\times$, and the Artin element at a monic prime $\pi$ is the residue class of $\pi$. It is the compositum of the analogous extensions of conductors $P$. In each of those extensions the decomposition group at infinity is $k^\times$. These facts are stated in \cite[pp.~61--62 and Proposition~1(i)]{NX}. Take the maximal exponent-$\ell$ subextension $R/F$. Its group is the product of the prescribed residue quotients by the Chinese remainder theorem. It is the compositum of the individual exponent-$\ell$ subextensions, in each of which the rational place $\infty$ splits completely because $\ell\nmid(p-1)$. Thus $\infty$ splits completely in $R$, so $R$ is geometric. If the set of $P$ is empty put $R=F$.
+
+Let $F_{2\ell}=\mathbb F_{p^{2\ell}}(r)$. The fields $R$ and $F_{2\ell}$ are linearly disjoint over $F$ as $R$ is geometric. The only possible intersection of $N$ with $RF_{2\ell}$ is $F'$: the intersection is abelian of exponent two, and the maximal such subfield of $RF_{2\ell}$ is $F'$. This proves that prescribed residue classes and degree modulo $2\ell$ are compatible with the desired element of $\operatorname{Gal}(N/F)$ as soon as its action on $F'$ is the prescribed parity. The branch components can be chosen independently of this parity. Function-field Chebotarev \cite[Theorem~9.13A]{Rosen} supplies a prime outside any given finite set with the resulting Frobenius class.
+
+For the final assertion the parity is even. On each $U_\pm$ the chosen $\Gamma$-element acts by the split-torus generator $g$. The group it generates on $V_i$ has order $p-1$ prime to $\ell$ and one-dimensional invariant space by the dilation calculation in Lemma~\ref{oddcyc:cohom}. For each sign choose its translation component in the semidirect product with nonzero image in $V_i/(g-1)V_i$. At a chosen prime of $F'$ over $\pi$ these images are the evaluations of the unramified cocycles on Frobenius, because the residue degree of this prime over $\pi$ is one. The cyclic group generated by $g$ fixes a branch point, so the branch torsor $\alpha_i$ restricts to zero. Identify the local lines at the two primes by conjugation. The joint images then have the form $(a,a)$ and $(b,-b)$ with $a,b\ne0$. Since $2\ne0$ in $\mathbb F_\ell$ these span the direct sum. Choices of a prime in the Galois closure conjugate the representatives and do not affect the asserted ranks.
+\end{proof}
+
+\subsubsection{Conjugation, local Kummer conditions, and the Selmer difference}
+\label{oddcyc:local}
+Let $\tau$ be the nonidentity
+automorphism of the quadratic constant extension $F'/F$.
+Let $J/F$ denote the Jacobian of one of our covers after any scalar twist
+by an element of $F^\times$. The element $\varpi=\zeta-\zeta^{-1}$ is
+a uniformizer of $O=\mathbb Z_\ell[\zeta]$, and $V=J[\varpi]$ is the
+same branch module on every twist by Lemma~\ref{oddcyc:marked}.
+
+\begin{lemma}[Descent to the quadratic twist]\label{oddcyc:descent}
+Over $F$ the endomorphism $\varpi$ descends to an isogeny
+$\phi:J\longrightarrow J^\eta$, where $J^\eta$ denotes the quadratic twist by negation.
+Identify the varieties with their duals via the canonical polarizations. The dual isogeny
+restricts to $-\varpi$ over $F'$, and the kernels of $\phi,\phi^\vee$ are $V,V\otimes\eta$.
+The plus and minus eigenspaces of $\operatorname{Sel}_{\varpi}(J/F')$ under the ordinary
+cohomological action on $H^1(F',V)$ identify respectively with
+$\operatorname{Sel}_\phi(J/F)$ and $\operatorname{Sel}_{\phi^\vee}(J^\eta/F)$.
+\end{lemma}
+\begin{proof}
+Conjugation sends $\zeta$ to $\zeta^{-1}$ and hence $\varpi$ to $-\varpi$.
+This is precisely the descent condition to the twisted target.
+Automorphisms of the curve preserve the canonical polarization, so Rosati sends $\zeta$ to
+$\zeta^{-1}$. This proves the assertion about the dual isogeny and its kernel.
+Restriction in degree one identifies cohomology for $V$ over $F$ with the invariants
+over $F'$, since the extension degree is two. The same argument for
+$V\otimes\eta$ gives the anti-invariants. Restriction preserves every Kummer image.
+Conversely, on the invariants the composite of corestriction with restriction is doubling;
+corestriction of a Kummer image is a Kummer image by compatibility with the norm map.
+Multiplication by two is invertible on all these finite-exponent cohomology groups.
+This works also for the product of the local fields over a split place, and proves
+the asserted equalities of Selmer conditions. The sign change between $\varpi$ and
+$-\varpi$ leaves their Kummer image unchanged.
+\end{proof}
+
+\begin{lemma}[The obstruction on a Selmer line]\label{oddcyc:ct}
+Suppose $\Sha(J/F')[\ell^\infty]$ is finite. If
+$\dim_{\mathbb F_\ell}\operatorname{Sel}_{\varpi}(J/F')\le1$, then
+$\Sha(J/F')[\ell^\infty]=0$.
+\end{lemma}
+\begin{proof}
+Write $M=\Sha(J/F')[\ell^\infty]$. The Kummer sequence gives
+$\dim M[\varpi]\le1$. The norm $1+\zeta+\cdots+\zeta^{\ell-1}$ on $J$ factors through the Jacobian of the genus-zero quotient and is zero. Thus the cyclotomic ring $O$ acts on $M$. The finite $O$-module $M$ is therefore cyclic by the structure
+theorem over the discrete valuation ring $O$.
+
+Let $\lambda_J:J\to J^\vee$ be the canonical principal polarization and
+write $C(x,y)=\langle x,\lambda_J y\rangle$ for the induced
+Cassels--Tate pairing on $M$. It is perfect by finiteness
+\cite[Ch.~I, Theorem~6.26(a)]{Milne} and antisymmetric by
+\cite[Corollary~6]{PS}. Since $\ell$ is odd, it is alternating.
+A curve automorphism preserves the canonical polarization, so
+$\zeta^\vee\lambda_J\zeta=\lambda_J$. Functoriality for an isogeny
+and its dual \cite[Ch.~I, Remark~6.10(a)]{Milne} gives
+\[
+ C(\zeta x,y)=\langle x,\zeta^\vee\lambda_J y\rangle
+             = C(x,\zeta^{-1}y).
+\]
+By bilinearity the same calculation gives $C(ax,y)=C(x,\bar a y)$
+for $a\in\mathbb Z[\zeta]$. It extends to $O=\mathbb Z_\ell[\zeta]$
+because a power of $\ell$ annihilates $M$.
+
+Both $J$ and $\lambda_J$ descend to $F$. In the description of the
+pairing as a sum of local Brauer invariants \cite[\S12.2]{PS},
+transporting the defining cochains by $\tau$ takes the local Brauer
+class at $w$ to its image under $F'_w\simeq F'_{\tau w}$.
+This field isomorphism preserves the local invariant, and $\tau$
+permutes the places. Summing yields $C(\tau x,\tau y)=C(x,y)$.
+Following Mazur and Rubin
+\cite[Proposition~A.11 and proof of Theorem~6.1, pp.~606--607]{MRLocal},
+put $B(x,y)=C(x,\tau y)$. It is perfect, and $\tau(ay)=\bar a\,\tau y$
+gives
+\[
+ B(ax,y)=C(x,\bar a\,\tau y)=B(x,ay).
+\]
+Since $B(y,x)=C(\tau y,x)=-C(x,\tau y)$ and $\ell$ is odd, $B$ is alternating.
+If $M\ne0$, choose an $O$-module generator $v$. For $a,b\in O$, balance gives $B(av,bv)=B(v,abv)=B(bv,av)$.
+Consequently $B=0$, and perfection yields $M=0$.
+\end{proof}
+
+Define $D(J)=\dim\operatorname{Sel}_\phi(J/F)-
+\dim\operatorname{Sel}_{\phi^\vee}(J^\eta/F)$, with dimensions over $\mathbb F_\ell$.
+At each place $v$ denote the $\phi$-Kummer image in $H^1(F_v,V)$ by $U_v(J)$.
+
+\begin{proposition}[Variation of the Selmer difference]\label{oddcyc:wiles}
+For another $\ell$th twist $J'$ by an element of $F^\times$,
+\[
+ D(J')-D(J)=\sum_v(\dim U_v(J')-\dim U_v(J)).
+\]
+\end{proposition}
+\begin{proof}
+The common identification of the two kernel modules on twists preserves their duality: over a splitting field the twist is an isomorphism of polarized Jacobians intertwining the isogenies, and its descent cocycle acts trivially on both kernels. At every place, the local Kummer images for an isogeny and its dual are exact annihilators
+in local Tate duality, by the Kummer exact sequence and functoriality of local duality
+\cite[I, Corollary~2.3, Theorem~3.4 and Remark~3.6]{Milne}.
+For clarity, for nested Selmer conditions $U_v\subset W_v$ on the finite prime-to-characteristic
+module $V$, Poitou--Tate gives the exact sequence
+\[
+ 0\to S_U\to S_W\to\bigoplus_v W_v/U_v
+ \to S_{U^\perp}^{\,*}\to S_{W^\perp}^{\,*}\to0,
+\]
+where $S$ denotes the Selmer group cut out by the indicated conditions and star is
+Pontryagin duality. Indeed, local duality identifies the indicated middle map with
+pairing against global dual classes; exactness is the orthogonality of the images
+of global localization in Poitou--Tate \cite[I, Theorem~4.10]{Milne}.
+Only finitely many places have different conditions, since at unramified places of
+good reduction both images are the same unramified subgroup. Apply the nested formula
+twice, relative to $U_v(J)\cap U_v(J')$, and subtract dimensions.
+\end{proof}
+
+\begin{lemma}[Changing the local condition by a ramified twist]\label{oddcyc:localchange}
+Let $v$ be a place of $F$, put $q_v=p^{\deg v}$, and suppose there is a
+finite Galois extension $M/F_v$ of degree prime to $\ell$ such that
+$J$ has good reduction over $M$, $\mu_\ell\subset M$, and every point
+of $V$ is $M$-rational. Let $I$ be the image of inertia on $V$ and
+let $g$ denote arithmetic residue Frobenius on $V^I$. In particular,
+$g$ has order prime to $\ell$, since the action on $V$ factors through
+$\operatorname{Gal}(M/F_v)$.
+
+If $\ell\nmid v(d)$, the Kummer images of $J$ and its twist $J^d$
+in $H^1(F_v,V)$ intersect in zero, and
+\[
+   \dim U_v(J)=\dim (V^I)^{g=1},\qquad
+   \dim U_v(J^d)=\dim (V^I)^{g=q_v}.
+\]
+The second superscript denotes the eigenspace for $q_v$ in
+$\mathbb F_\ell$, equal to $-1$ at odd-degree places and $1$ at
+even-degree places.
+\end{lemma}
+\begin{proof}
+Over $M$ the untwisted isogeny is identified with $\varpi$.
+By restriction and corestriction, the two local images over $F_v$
+can be recovered by taking invariants of the respective Kummer images over $M$ for
+the ordinary action on $H^1(M,V)$. Good reduction gives the unramified Kummer image:
+the isogeny extends to a finite \'etale map of abelian schemes there. It gives unramified
+classes, and the unramified group and local Kummer image both have size $\# V$, the
+latter since $\varpi$ is invertible on an open pro-$p$ subgroup and the residual
+quotient is finite. In particular the old image corresponds to $V$ via evaluation on
+residue Frobenius. Inertia in $\operatorname{Gal}(M/F_v)$ acts on this $V$ in its
+natural representation, as does the residue Frobenius $g$.
+
+On the ramified twist, the good Jacobian's $\varpi^2$-torsion was unramified before
+twisting; now a tame inertia element acts there by $\zeta^j$, where $j$ is
+nonzero modulo $\ell$. This holds because $[M:F_v]$ is prime to $\ell$. The subgroup of
+$\varpi^2$-torsion fixed by this inertia element is exactly $V$, since
+$\zeta^j-1$ has $\varpi$-valuation one. Thus $V$ injects into
+$J^d(M)/\varpi J^d(M)$ and exhausts it by the same counting argument on an open
+pro-$p$ group. For $T\in V$, take $S$ with $\varpi S=T$.
+The Kummer cocycle at this inertia element takes value
+$(\zeta^j-1)S=((\zeta^j-1)/\varpi)T$, a nonzero scalar times $T$.
+Restriction identifies the whole new image with
+$\operatorname{Hom}(I_M,V)=V(-1)$; here $I_M$ is inertia over $M$ and its maximal
+pro-$\ell$ tame quotient is $\mathbb Z_\ell(1)$. This injection into ramified classes
+also proves transversality. Restriction is equivariant for $\operatorname{Gal}(M/F_v)$:
+its inertia acts naturally on $V$ and trivially on $\mu_\ell$. Its residue Frobenius
+acts naturally on $V$ and by $p^{-\deg v}$ on the twist $(-1)$.
+Invariants therefore correspond to $V^I$ with $gT=q_vT$
+on the ramified side and $gT=T$ on the unramified side.
+This gives both dimension formulas.
+\end{proof}
+
+\begin{proposition}[The odd-degree parity place]\label{oddcyc:special}
+Let $v$ have odd degree and let $\pi$ be a uniformizer. With $h,m,\rho$
+as in Section~\ref{oddcyc:branch-parameters}, suppose
+$v(\lambda)=-h\rho$ and $v(c)=0$. Assume that the leading unit
+$U=\pi^{h\rho}\lambda$ has residue one. For
+\[
+  y^\ell=d_0 f_\lambda(x),\qquad f_\lambda(x)=\lambda x^{p+1}+x^p+2x+1,
+  \qquad d_0\in\mathcal O_v^\times,
+\]
+the old and ramified local images have dimensions $(h+1)/2-2$ and
+$(h-1)/2$, respectively. In particular the change of the local contribution
+to $D$ is $+1$. The marked class of the branch divisors is locally zero after
+the quadratic constant extension. Such a pole and leading unit arise for
+$\lambda=c(1+cw^\ell)^\ell$ by taking $v(w)=-m$ and prescribing
+the leading unit of $w$ in the residue field.
+\end{proposition}
+\begin{proof}
+Every unit in $F_v$ is an $\ell$th power, since $p^{\deg v}\equiv-1\pmod\ell$
+and the residue characteristic is different from $\ell$. For the prescribed $w$ the valuation of $\lambda$ is $\ell^2v(w)=-m\ell^2=-h\rho$;
+its leading residue is $\bar c^{\ell+1}(\operatorname{lc} w)^{\ell^2}$.
+This can be set to one, since $\ell^2$-powering is a bijection of the residue field.
+The unit $U$ now has an $n$th root by Hensel's lemma. Let $M$ be the compositum
+of the quadratic constant extension with $F_v(\sqrt\pi)$, a biquadratic Galois
+extension of $F_v$. Put
+\[
+       x=(\sqrt\pi)^{\rho} U^{-1/n}Z.
+\]
+After scaling $y$ by an $\ell$th root of $d_0$, the equation has smooth special
+fibre $y^\ell=Z^n+1$. Indeed its branch sections are disjoint, and the chart at
+infinity is unramified because the leading coefficient is a unit and $\ell\mid n$.
+The $n$ roots of $Z^n+1$ belong to the quadratic residue extension, since
+$2n\mid p^2-1$. They are simple, so all branch points lift over $M$
+by Hensel's lemma. Thus $V$ is rational over $M$, which also contains
+$\mu_\ell$ and has degree four prime to $\ell$, as required by
+Lemma~\ref{oddcyc:localchange}. Tame inertia on these roots sends $z$ to $-z$, since
+$\rho$ is odd. There are $h$ unordered pairs $\{z,-z\}$, with $h$
+odd since $p\equiv1\pmod4$. On the normalized roots the residue Frobenius sends
+$z$ to $z^p=-z^{-1}$, up to the sign of the chosen lift: indeed
+$p^{\deg v}\equiv p\pmod{2n}$. Exactly one pair $\{i,-i\}$ is fixed,
+since $z^n=-1$, $n\equiv2\pmod4$, and $i^2=-1$; the other $h-1$ pairs
+make $(h-1)/2$ two-cycles.
+
+Taking invariants under the prime-to-$\ell$ inertia group commutes with taking
+augmentation and constant quotients. Thus $V^I$ is the augmentation space on these
+$h$ orbits modulo constants (each orbit has the same length two, invertible modulo $\ell$).
+On the original permutation module Frobenius has eigenvalue multiplicities
+$(h+1)/2$ and $(h-1)/2$. The augmentation quotient by constants removes two trivial
+constituents. Lemma~\ref{oddcyc:localchange} proves the stated dimensions.
+Each orbit is stable under local Galois over the quadratic constant extension,
+and weights $2^{-1}$ on a single orbit and zero elsewhere sum to one modulo
+$\ell$. This gives a fixed point on the branch-divisor torsor.
+\end{proof}
+
+\subsubsection{A common twist with two prescribed Selmer lines}\label{oddcyc:surgery}
+For the two current Jacobians $J_i$, write $S_i^+,S_i^-$ for the constant-involution eigenspaces of their $\varpi$-Selmer groups over $F'$, and set $D_i=\dim S_i^+-\dim S_i^-$. Dimensions are over $\mathbb F_\ell$. Distinguished classes $\alpha_i$ lie in $S_i^+$. The two distinguished places $A_i$ are the odd-degree places from the parameter construction. All new twisting factors belong to $F^\times$. Local complementarity and the variation of $D_i$ are those of Proposition~\ref{oddcyc:wiles} and Lemma~\ref{oddcyc:localchange}.
+
+For $y^\ell=f(x)$ over a number field containing $\mu_\ell$, with
+$\ell\nmid\deg f$ and full symmetric branch group, Yu lowers a positive
+Selmer dimension by prescribing localization at a prime and twisting
+there \cite[Lemma~3.8 and Proposition~4.2]{Yu}.
+Here a common twist must control the two conjugation eigenspaces on
+each of two Jacobians.
+
+For reference, the three odd-degree changes on the active curve are displayed below.
+The middle two columns give the dimensions of the local condition for $\phi$.
+The other curve has zero local cohomology at each of the indicated places.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Place and action on the roots & Before & After & Change in $D_i$\\
+\hline
+$A_i$, tame inertia exchanges pairs & $(h+1)/2-2$ & $(h-1)/2$ & $+1$\\
+Good, nonsplit involution & $h-2$ & $h$ & $+2$\\
+Good, identity & $p-1$ & $0$ & $-(p-1)$\\
+\hline
+\end{tabular}
+\end{center}
+At the changing places of good reduction, the prescribed Frobenius on
+the branch points is the identity, an involution, a split-torus generator
+of order $p-1$, or a $p$-cycle. All four orders are prime to $\ell$.
+The unramified extension splitting the branch points, enlarged by the
+quadratic constants, therefore supplies $M$ in
+Lemma~\ref{oddcyc:localchange}. The Frobenius in the table is over
+$F_v$. Above an odd-degree place it squares after extension to $F'$,
+whereas above an even-degree place both completions are $F_v$.
+
+The later even-degree primes have another purpose. Each has two places above it in $F'$, allowing two independent localizations to be removed at once.
+
+\begin{proposition}[Adjusting the two differences]\label{oddcyc:adjust}
+A common twist can make $D_1=D_2=1$ while keeping
+both $\alpha_i$ in their respective Selmer groups.
+\end{proposition}
+\begin{proof}
+If $D_i$ is even, twist at its distinguished place $A_i$ as in
+Proposition~\ref{oddcyc:special}. At this place $v(\lambda_i)$ has the prescribed negative order and the leading unit of $\lambda_i$ is $1$ modulo the place. The opposite module has zero local cohomology, because wild inertia contains a translation subgroup of order $p$ with no invariant vectors: inflation--restriction for the pro-$p$ wild inertia proves this for $\ell\ne p$. Take as global twisting factor the monic
+generator of $A_i$ times one auxiliary prime polynomial from
+Lemma~\ref{oddcyc:prime}. Arrange that the factor is a local $\ell$th
+power at all previously bad places other than $A_i$, including
+infinity. At finite protected places prescribe the inverse of $A_i$ modulo local $\ell$th powers, using Hensel's lemma. At infinity prescribe the degree of the auxiliary prime to be $-\deg A_i$ modulo $\ell$; the product is monic so its unit part is an $\ell$th power there. At the auxiliary prime impose a $p$-cycle on each module.
+Such a cycle fixes no nonzero element of $V_i$, even after squaring,
+so local $H^1$ over $F'$ is zero there. For this last assertion the
+unramified part vanishes by the absence of fixed vectors and the
+ramified part vanishes by tame inertia, since the residue field
+contains $\mu_\ell$. The common twist now changes the parity of
+$D_i$ and leaves the other difference unchanged. Do this once for
+each difference which was even. The unused distinguished place is
+protected by the $\ell$th-power constraints.
+
+From this point all changing places are places of good reduction of
+the current twists. At an odd-degree place prescribe a nonsplit
+involution on the first module and a $p$-cycle on the second. The
+involution has $h$ orbits of length two, hence on $V_1$ the two
+eigenspaces have dimensions $h-2$ and $h$. Proposition~\ref{oddcyc:wiles} and Lemma~\ref{oddcyc:localchange} show that introducing
+ramification of order $\ell$ at this place changes $D_1$ by $+2$ and
+leaves $D_2$ fixed. Over $F'$ the residue Frobenius on the first module
+is now the identity even before twisting, so the marked class is locally
+zero. 
+The $p$-cycle fixes a branch point.
+
+If the Frobenius on the first module is instead the identity, the
+same change is $-(p-1)$, since $\dim V_1=p-1$. Again the marked class is
+locally zero. Lemma~\ref{oddcyc:prime} permits arbitrary repetition,
+always using a new monic prime of odd degree divisible by $\ell$ which
+is a local $\ell$th power at all earlier bad places. The monic generator
+is then also an $\ell$th power at infinity. At all remaining places the
+current model has good reduction and the twist is unramified, hence
+the unramified Kummer condition is unchanged. For any odd $D_1$,
+choose an integer $a\ge0$ with $D_1-(p-1)a\le1$. After $a$ moves of
+the second type, $(1-D_1+(p-1)a)/2$ moves of the first type give $D_1=1$.
+The same construction with the curves interchanged gives $D_2=1$
+without changing $D_1$.
+\end{proof}
+
+\begin{proposition}[Removing a pair of unwanted classes]\label{oddcyc:kill}
+Assume $D_i=1$ for each curve and the marked classes are retained.
+There is a further common twist defined over $F$ such that, over $F'$,
+\[
+ \operatorname{Sel}_{\varpi}(J_1)=\mathbb F_\ell\alpha_1,
+ \qquad \operatorname{Sel}_{\varpi}(J_2)=\mathbb F_\ell\alpha_2
+\]
+for the final Jacobians.
+\end{proposition}
+\begin{proof}
+If the first Selmer group is larger than its marked line, it contains
+a plus class $\beta_+$ outside that line and a nonzero minus class
+$\beta_-$. By Lemma~\ref{oddcyc:prime}, there is a new monic prime $P$
+of even degree divisible by $\ell$, locally an $\ell$th power at all
+current bad places, whose two places $w,w^\tau$ over $F'$ have the
+following properties. Frobenius acts on the first module as a
+split-torus generator (two fixed points and a $(p-1)$-cycle), on the second
+as a $p$-cycle. The first has a one-dimensional fixed space and a
+one-dimensional coinvariant space: the three permutation cycles each
+have length prime to $\ell$ and two trivial factors are removed.
+The unramified evaluations of $\beta_+,\beta_-$ at $w$ are both
+nonzero. Identify the local lines over $w$ and $w^\tau$ by $\tau$.
+The two classes have evaluations $(s,s)$ and $(t,-t)$, respectively,
+with $st\ne0$. They span the direct sum of the two old local images.
+
+Twist by $P$. Away from these places the local conditions are unchanged
+for both curves. At $w,w^\tau$ the second local $H^1$ is zero. On
+the first curve the new local images are transverse to the old ones
+by Lemma~\ref{oddcyc:localchange}. Let a global class satisfy the common
+conditions at all other places. Pair it over $F'$ with any old Selmer
+class by the local Tate pairings for the isogeny. The polarization
+identifies its dual isogeny with $-\varpi$, so the old local Kummer
+images equal their own annihilators. At the other places the local
+pairings vanish. By reciprocity their sum at $w,w^\tau$ is zero for
+every old class. Since the old localizations span the whole direct
+sum of the two old images, its annihilator is that very same direct
+sum; thus the global class localizes inside the old images. It lies
+in the new Selmer group precisely if both localizations vanish.
+
+The new first Selmer group is therefore the kernel of these two
+localizations on the old one. It loses one dimension of each sign.
+Its marked class remains, since the split torus fixes a branch point.
+The second group is unchanged. The dimensions are finite by the Kummer sequence, finiteness of $\Sha$ from Lemma~\ref{oddcyc:constant}, and finite generation of the Mordell--Weil groups over global function fields. Repeating
+for the first and then for the second curve proves the assertion.
+\end{proof}
+
+\subsubsection{Global divisors and polynomial inputs}
+\begin{proposition}[From the Selmer line to a divisor]\label{oddcyc:cyclicsha}
+Suppose the coefficient $d$ of the final curve belongs to $F^\times$.
+If $\operatorname{Sel}_\varpi(J/F')=\mathbb F_\ell\alpha$, then the
+class of $\operatorname{Pic}^1_C$ vanishes over $F'$. There is an
+effective \'etale divisor over $F$ of degree $2g+1$ off the branch and infinity loci.
+\end{proposition}
+\begin{proof}
+By Lemmas~\ref{oddcyc:constant} and~\ref{oddcyc:ct}, the $\ell$-primary subgroup of $\Sha(J/F')$ vanishes. Since $\alpha$ belongs to the Selmer group, its image in $H^1(F',J)$ belongs to $\Sha(J/F')[\varpi]$ and is therefore zero. Lemma~\ref{oddcyc:marked} identifies this image with the class of $\operatorname{Pic}^1_C$.
+
+Let $\xi\in\operatorname{Pic}^1_C(F')$ be a rational class. Its
+Brauer obstruction $a$ (\cite[\S3, (3-1)]{CreutzPic}) is killed by
+$\ell$. Indeed it vanishes after
+restriction to a field over which $C$ has a point, since the descent
+isomorphisms can be normalized on the fibre there, and one can
+apply restriction and corestriction to the residue fields in a
+separable fibre of degree $\ell$. Recall that $N=2g+1$. The bundle
+representing $N\xi$ over a separable closure has a space of sections
+of dimension $N+1-g=g+2$ by Riemann--Roch. The scalar obstruction
+for its semilinear descent is $Na$. Determinants of the induced maps
+on sections show $(g+2)Na=0$. Since $p\equiv-1\pmod\ell$, one has
+$g\equiv1\pmod\ell$ and hence $g+2\equiv N\equiv3\pmod\ell$.
+The prime $\ell$ is at least five, so $a=0$ and $\xi$
+is represented by a degree-one divisor. Pushing forward such a divisor
+from $F'$ to $F$ gives a divisor of degree two over $F$, and a fibre
+has degree $\ell$. Subtracting $(\ell-1)/2$ times the degree-two divisor from an $F$-rational fibre of degree $\ell$ gives a degree-one divisor over $F$. Over $F$ its $N$-fold multiple
+is very ample; the base field is infinite. The hyperplanes containing the tangent line at a fixed geometric point have codimension two, and that point varies in a one-dimensional family. One can also avoid the finitely many hyperplanes of incidence with the prescribed points (one proper linear subspace in the dual space per point). The resulting nonempty open in the dual projective space has a point over the infinite ground field. Such a hyperplane cuts an \'etale divisor away from the branch and infinity
+loci, of the stated degree.
+\end{proof}
+
+\begin{proposition}[The pole predicate for primes congruent to one modulo twelve]\label{oddcyc:positive}
+Let $\kappa$ be any finite field of characteristic $p\equiv1\pmod{12}$. For
+$K=\kappa(t)$ and every $u\in K$, the existential predicate $\Phi_u$ of
+\eqref{oddcyc:input}--\eqref{oddcyc:pole-witness} satisfies \eqref{Phi1} and \eqref{Phi2}
+with modulus $\ell$, where the prime $\ell\mid(p+1)/2$ and the formula are chosen independently of $\kappa$.
+\end{proposition}
+\begin{proof}
+First take $F=k(r)$, $u=r$ and $b=P(r)$. Choose $s,w_i$ as in
+Proposition~\ref{oddcyc:parameters}. Proposition~\ref{oddcyc:localpoints} puts
+the two marked classes in their initial Selmer groups. They are nonzero by
+Lemma~\ref{oddcyc:cohom} and the surjection of the Galois group over $F'$
+onto each branch group. Propositions~\ref{oddcyc:adjust} and~\ref{oddcyc:kill}
+give a common multiplier $a\in F^\times$ for the two right-hand sides so
+that both resulting Selmer groups equal their marked lines. Each curve
+$Y^\ell=a d_i f_{\lambda_i}(X)$ therefore admits an \'etale divisor of degree
+$N$ off infinity and the branch points by Proposition~\ref{oddcyc:cyclicsha}.
+The affine coordinates on this divisor, in its coordinate algebra, satisfy
+\eqref{oddcyc:pole-witness} with $\delta=a^{-1}$ and $Y$ a unit.
+
+For an arbitrary nonconstant $u\in K$, embed $F\hookrightarrow K$ by $r\mapsto u$.
+Apply scalar extension to the two finite \'etale algebras and their elements.
+Rank, \'etaleness, and all field equations and unit conditions are preserved.
+This proves the positive implication, including when $K/k(u)$ has an inseparable
+part. Lemma~\ref{oddcyc:pole} proves the negative implication in $K$ itself.
+The use of $F'=\mathbb F_{p^2}(r)$ in the Selmer argument imposes no restriction
+on $[\kappa:k]$, since the divisors giving the witnesses are already defined over $F$.
+\end{proof}
+
+\subsection{Construction of $\Phi$ for $p=2$}\label{two:section}
+
+Assume $p=2$. We construct the pole predicate with modulus $\ell=3$. The cubics below
+specialize the branch polynomial of Section~\ref{oddcyc:section} to
+characteristic two. At a pole of order prime to three, each cubic equation
+excludes one of the three possible residues of the common multiplier's valuation.
+For a polynomial input we construct a common twist on which all three cubics
+have affine points. We use the isogeny descent, Cassels--Tate pairing and
+Selmer comparison from Section~\ref{oddcyc:local}. Their applications below
+are at the prime three, which is invertible in characteristic two.
+
+\subsubsection{The predicate and the exclusion of poles}\label{two:test}
+
+Write $k=\mathbb F_2$, let $\kappa$ be a finite field of characteristic two,
+and set $K=\kappa(t)$ and $\ell=3$. Put
+\[
+ f_a(X)=aX^3+X^2+1 .
+\]
+With the abbreviations
+\begin{equation}\label{two:input}
+ c=b+s^3,\qquad \lambda_i=c\,(1+cw_i^3)^3\qquad(i=1,2,3),
+\end{equation}
+define
+\begin{equation}\label{two:witness}
+\begin{aligned}
+ \Pole{b}{u}\quad:\!\Longleftrightarrow\quad
+  &\exists s,\delta,\mathbf w,\mathbf x,\mathbf y\;
+    \Bigl(\varphi_0(u,s)\ \land\ c\delta\prod_{i=1}^3\lambda_i y_i\ne0\\
+  &\hspace{33mm}{}\land\ \bigwedge_{i=1}^3
+       \delta y_i^3=c^{i-1}f_{\lambda_i}(x_i)\Bigr),
+\end{aligned}
+\end{equation}
+where $\mathbf w=(w_1,w_2,w_3)$ and likewise for $\mathbf x,\mathbf y$.
+A single inverse expresses the inequation, so $\Phi_u$ is existential in the pure ring language.
+
+\begin{lemma}[Exclusion of poles of order prime to three]\label{two:pole}
+Let $v$ be a normalized place of $K$ with $v(u)\ge0$ and $v(b)<0$. Then $\Pole{b}{u}$ implies $3\mid v(b)$.
+\end{lemma}
+\begin{proof}
+Suppose $3\nmid v(b)$. For nonconstant $u$, $s$ lies in the symmetric Frobenius orbit of $u$. 
+For constant $u$, $\varphi_0(u,s)$ implies that $s$ is constant.
+In either case $v(s)\ge0$ and $v(c)=v(b)$.
+If $w_i\ne0$ then $v(cw_i^3)\not\equiv0\pmod3$, so $v(1+cw_i^3)\le0$; this also holds for $w_i=0$. Hence
+$v(\lambda_i)<0$ and $v(\lambda_i)\equiv v(c)\pmod3$.
+
+Let $x\in K$. If $x=0$ then $f_{\lambda_i}(x)=1$. If $x\ne0$ and $v(x)\le0$, the term $\lambda_ix^3$ has
+valuation strictly smaller than $2v(x)$ and than $0$, so $v(f_{\lambda_i}(x))=v(\lambda_i)+3v(x)$.
+If $v(x)>0$, then $x^2+1$ is a unit and $v(\lambda_ix^3)\ne0$, so $v(f_{\lambda_i}(x))$ is $0$ or
+$v(\lambda_i)+3v(x)$. In all cases $v(f_{\lambda_i}(x_i))\equiv0$ or $v(c)\pmod 3$. Since $y_i\ne0$,
+\eqref{two:witness} gives, in $\F_3$,
+\[
+ \frac{v(\delta)}{v(c)}\in\{i-1,\ i\}\qquad(i=1,2,3).
+\]
+These three sets have empty intersection, a contradiction.
+\end{proof}
+
+This explains the use of three curves. Two translates of
+$\{0,1\}$ in $\mathbb F_3$ always intersect.
+
+\subsubsection{The cubic curves}\label{two:curves}
+
+Work over the global fields $F=k(r)$ and $F'=\mathbb F_4(r)$. Let
+$\tau$ generate $\operatorname{Gal}(F'/F)$ and let $\eta$ be the corresponding
+quadratic character. Write $q_v=2^{\deg v}$ for the residue cardinality at
+a place $v$ of $F$. If $\deg v$ is odd, $q_v\equiv-1\pmod3$ and every unit
+of $F_v$ is a cube, by Hensel's lemma.
+
+For $\lambda,d\in F^\times$ write $C=C_{\lambda,d}$ for the plane cubic
+\[
+ Y^3=d(\lambda X^3+X^2Z+Z^3)
+\]
+and $E$ for its Jacobian. Fix a primitive cube root $\zeta_3\in\mathbb F_4$.
+We use $\zeta$ for the automorphism $(x,y)\mapsto(x,\zeta_3y)$ and for
+its induced action on $E$ by pushforward. In the endomorphism ring of $E$
+put $\varpi=\zeta-\zeta^{-1}$. Let $\Omega$ be the three roots of
+$f_\lambda$ in $F^{\rm sep}$. Their reciprocals are the roots of
+\begin{equation}\label{two:reciprocal}
+ z^3+z+\lambda=0.
+\end{equation}
+
+\begin{lemma}[The cubic and its constant model]\label{two:geometry}
+$C$ is smooth of genus one. The fixed points of $\zeta$ on $C$ are the
+three points $W_\omega=(\omega,0)$, for $\omega\in\Omega$. After a finite
+separable extension of $F'$, the curve becomes isomorphic to the smooth
+projective model of $y'^3=x'^2+x'$. In particular $\Sha(E/F')$ is finite.
+\end{lemma}
+\begin{proof}
+The three partial derivatives of the homogeneous equation, in the
+order $X,Y,Z$, are $d\lambda X^2$, $Y^2$ and $d(X^2+Z^2)$.
+They have no common projective zero. A smooth plane cubic is
+geometrically integral and has genus one. Since $f_\lambda'(X)=\lambda X^2$
+and $f_\lambda(0)=1$, its roots are simple. A projective point fixed by
+$\zeta$ has either $Y=0$ or $X=Z=0$, and $(0:1:0)$ is not on $C$.
+The roots give precisely the three stated fixed points.
+
+After adjoining the roots, take a fractional linear coordinate $x'$ sending
+$\omega_1,\omega_2,\omega_3$ to $0,1,\infty$, respectively. The divisor of
+$f_\lambda/(x'^2+x')$ on $\mathbb P^1$ is
+$3([\omega_3]-[\infty])$. Thus
+$f_\lambda=\theta(x'^2+x')(x-\omega_3)^3$ for a nonzero scalar $\theta$.
+After adjoining $(d\theta)^{1/3}$, division of $y$ by
+$(d\theta)^{1/3}(x-\omega_3)$ gives the claimed equation. All field
+extensions used are separable. Both $C$ and its Jacobian are now constant,
+so the finiteness assertion follows from
+\cite[Ch.~I, Remark~6.27 and footnote~19]{Milne}.
+\end{proof}
+
+\begin{lemma}[The isogeny kernel and marked class]\label{two:marked}
+\begin{enumerate}
+\item $V=E[\varpi]=E[1-\zeta]$ is an \'etale group of order three,
+generated over $F^{\rm sep}$ by any difference $[W_\omega-W_{\omega'}]$
+of distinct fixed points. As a $G_F$-module it is
+$\mathbb F_3(\chi_\lambda)$, where $\chi_\lambda$ is the sign character
+on $\Omega$.
+\item For $\wp(h)=h^2+h$, the character $\chi_\lambda$ is given by
+the Artin--Schreier class of $1+1/\lambda$ in $F/\wp(F)$. In particular,
+$\chi_\lambda=\eta\psi_\lambda$, where $\psi_\lambda$ is the character
+of $1/\lambda$.
+\item The set $T=\{W_\omega:\omega\in\Omega\}$ is a $V$-torsor. Its
+class $\alpha\in H^1(F,V)$ maps to the class of $C$ in $H^1(F,E)$.
+Over any extension $F_1/F$, its restriction vanishes precisely when
+$f_\lambda$ has a root in $F_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose a fixed point as geometric origin. The resulting automorphism of
+$E$ has order three and is nontrivial. The endomorphism $1-\zeta$
+is an isogeny, so $(1-\zeta)(1+\zeta+\zeta^2)=0$ gives
+$1+\zeta+\zeta^2=0$ in $\operatorname{End}(E)$. Hence
+$\varpi=\zeta(1-\zeta)$ and $\varpi^2=[-3]$. Since $[-3]$ has
+degree nine, $\varpi$ has degree three, prime to the characteristic.
+For distinct $W_1,W_2$, the class of $W_1-W_2$ is nonzero by
+the genus-one identification with $\operatorname{Pic}^1$, and is
+fixed by $\zeta$. For an ordering of the three points the cyclic
+differences $W_1-W_2$, $W_2-W_3$, $W_3-W_1$ therefore give three
+nonzero elements of $V$ whose sum is zero. In a group of order
+three they must all agree. A transposition acts on this generator
+by negation and a three-cycle fixes it. This argument also covers
+Galois elements conjugating $\zeta$ to $\zeta^{-1}$.
+
+For roots $z_1,z_2,z_3$ of \eqref{two:reciprocal} put
+$\theta=\sum_{\rm cyc}z_1z_2^2$ and $\theta'=\sum_{\rm cyc}z_1^2z_2$.
+In terms of the elementary symmetric functions, multiplication gives
+\[
+ \theta+\theta'=e_1e_2-3e_3,\qquad
+ \theta\theta'=e_2^3+e_1^3e_3-6e_1e_2e_3+9e_3^2 .
+\]
+Here $e_1=0$, $e_2=1$, $e_3=\lambda$. Thus
+$S=\theta/\lambda$ satisfies $S^2+S=1+\lambda^{-2}$.
+Even permutations fix $S$ and odd permutations send it to $S+1$.
+The right side is congruent to $1+\lambda^{-1}$ modulo $\wp(F)$,
+and the Artin--Schreier class of $1$ defines the constant extension
+$F'/F$. This proves (2).
+
+Differences of the fixed points lie in $V$, and translation by $V$
+acts simply transitively on the three points. The inclusion
+$T\subset C$ respects the torsor actions via $V\hookrightarrow E$,
+so extending the structure group gives $C$. A $V$-torsor is trivial
+exactly when it has a rational point. For $T$ this is the asserted
+root condition.
+\end{proof}
+
+The descriptions of $V,T,\chi_\lambda$ and $\alpha$ are independent of
+$d$, under the branch-point identifications just made. Let $E^\eta$ be
+the twist by the negation automorphism for $F'/F$. The isogeny $\varpi$
+over $F'$ descends to $\phi:E\to E^\eta$ over $F$ since
+$\tau(\varpi)=-\varpi$. The dual isogeny restricts to $-\varpi$ over
+$F'$ because the deck transformation preserves the canonical polarization.
+Thus $\ker\phi=V$ and $\ker\phi^\vee=V\otimes\eta$.
+Taking invariants and anti-invariants for $\tau$ on cohomology
+identifies the corresponding eigenspaces of $\operatorname{Sel}_{\varpi}(E/F')$
+with $\operatorname{Sel}_\phi(E/F)$ and
+$\operatorname{Sel}_{\phi^\vee}(E^\eta/F)$. Indeed the restriction and
+corestriction argument of Lemma~\ref{oddcyc:descent} applies to the
+local Kummer conditions as well, since the constant extension has
+degree two and the modules have exponent three. Write $U_v(E)$
+for the local $\phi$-Kummer image in $H^1(F_v,V)$.
+
+\begin{lemma}[The cubic at a place]\label{two:roots}
+Let $v$ be a place of $F$ and $\lambda\in F_v^\times$.
+\begin{enumerate}
+\item If $v(\lambda)=0$, the three roots of \eqref{two:reciprocal} are distinct modulo $v$, and $\Omega$ is unramified at $v$.
+\item If $v(\lambda)>0$, then $f_\lambda$ has a root in $F_v$.
+\item If $v(\lambda)>0$ is odd, then $\chi_\lambda$ is ramified at $v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Modulo $v$ the derivative $z^2+1$ has the only root $1$, where \eqref{two:reciprocal} takes the value $\lambda\ne0$.
+(2) Modulo $v$ the cubic is $z(z+1)^2$. Its simple root lifts to a root $z_0\in F_v$, and $z_0\ne0$ since
+$\lambda\ne0$; then $1/z_0$ is a root of $f_\lambda$.
+(3) The function $1+1/\lambda$ has a pole of odd order at $v$, so its Artin--Schreier extension is totally
+ramified there \cite[Proposition~3.7.8]{Sticht}.
+\end{proof}
+
+\begin{lemma}[Local cohomology and local Kummer images]\label{two:local}
+Let $v$ be a place of $F$.
+\begin{enumerate}
+\item $\dim H^1(F_v,V)=[\chi_{\lambda,v}=1]+[\chi_{\lambda,v}=\eta_v]$. In particular $H^1(F_v,V)=0$ and
+$H^1(F_v,V\otimes\eta)=0$ when $\chi_\lambda$ is ramified at $v$; the dimension is $1$ when $\deg v$ is odd and
+$\chi_\lambda$ is unramified; and when $\deg v$ is even it is $2$ if $\chi_{\lambda,v}=1$ and $0$ if $\chi_{\lambda,v}$
+is the nontrivial unramified character.
+\item Suppose $v(\lambda)=0$ and $3\mid v(d)$. Then $E$ has good reduction at $v$ and
+$U_v(E)=H^1_{\mathrm{ur}}(F_v,V)$, of dimension $[\chi_{\lambda,v}=1]$.
+\item Suppose $v(\lambda)=0$ and $3\nmid v(d)$. Then $U_v(E)\cap H^1_{\mathrm{ur}}(F_v,V)=0$ and
+$\dim U_v(E)=[\chi_{\lambda,v}=\eta_v]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Here $[P]$ is one if $P$ holds and zero otherwise. The local Euler characteristic of a module of order prime to the residue characteristic is trivial, and
+$H^2(F_v,V)$ is dual to $H^0(F_v,V^*)$ with $V^*=\operatorname{Hom}(V,\mu_3)=V\otimes\eta$
+\cite[Ch.~I, Corollary~2.3 and Lemma~2.9]{Milne}. An unramified quadratic character of $F_v$ is trivial or the
+character $\epsilon_v$ of the unramified quadratic extension, and $\eta_v=\epsilon_v^{\deg v}$. These facts give (1), including the vanishing for the dual module when $\chi_\lambda$ is ramified.
+
+(2) After absorbing a cube into $y$ we may take $d$ a unit. The proof of Lemma~\ref{two:geometry} shows that
+the reduction of $C$ is smooth. The constant twist $E^\eta$ also has good reduction by unramified descent. The isogeny $\phi$ extends to an \'etale isogeny of the N\'eron models, so
+Kummer classes are unramified. Isogenous elliptic curves over a finite field have equally many points, and
+$\phi$ is bijective on the formal groups; hence $\#(E^\eta(F_v)/\phi E(F_v))=\#E(F_v)[\phi]=\#V^{G_{F_v}}
+=\#H^1_{\mathrm{ur}}(F_v,V)$.
+
+(3) We verify the hypotheses and calculation of Lemma~\ref{oddcyc:localchange} for these cubics. Let $M$ be the
+unramified quadratic extension of $F_v$. It contains $\mu_3$, and $G_M$ acts trivially on $V$ by
+Lemma~\ref{two:roots}(1) and the sign description of $V$. Write $d=d_0\pi^{j}$ with $d_0$ a unit and $3\nmid j$, and let $E_0$ be the Jacobian of
+$y^3=d_0f_\lambda(x)$, which has good reduction. Over $M$, $E$ is the twist of $E_0$ by the character
+$\sigma\mapsto\sigma(\pi^{j/3})/\pi^{j/3}$, identifying $\mu_3$ with the
+automorphism group $\langle\zeta\rangle$ by $\zeta_3\mapsto\zeta$. Inertia acts trivially on
+$E_0[3]$, so a generator of tame inertia acts on $E[3]=E[\varpi^2]$ by $\zeta^{\pm1}$, and its fixed points are
+$E[\varpi]=V$. The compact group $E(M)$ has an open pro-$2$ subgroup preserved by $\zeta$ (intersect the finitely many $\zeta$-translates of any open pro-$2$ subgroup). On it $[-3]$, and hence $\varpi$, is bijective. Passing to its finite quotient shows
+$\#(E(M)/\varpi E(M))=\#E(M)[\varpi]=3$. A generator $T\in V$ is not in $\varpi E(M)$: if $T=\varpi S$ with
+$S\in E(M)$, then $S\in E[3]$ is fixed by inertia, so $S\in V$ and $\varpi S=0$. For a geometric lift $S$ with $\varpi S=T$, the Kummer cocycle takes the
+value $(\zeta^{\pm1}-1)S=\bigl((\zeta^{\pm1}-1)/\varpi\bigr)T\ne0$ on the inertia generator. Thus the Kummer image
+over $M$ is a line which restricts injectively to
+$\operatorname{Hom}(I_M,V)=V\otimes\operatorname{Hom}(\mathbb Z_3(1),\F_3)$.
+
+Restriction identifies $H^1(F_v,V)$ with the $\operatorname{Gal}(M/F_v)$-invariants of $H^1(M,V)$, and $U_v(E)$ with the
+invariants of the Kummer image over $M$, by restriction and corestriction as in
+Lemma~\ref{oddcyc:descent}. Frobenius acts on $V$ by $\chi_{\lambda,v}(\operatorname{Fr}_v)$ and on $\mu_3$ by
+$q_v\equiv\eta_v(\operatorname{Fr}_v)$. Hence the line is fixed pointwise exactly when $\chi_{\lambda,v}=\eta_v$. The image contains
+no nonzero unramified class.
+\end{proof}
+
+At a place where $\lambda$ is a unit the resulting dimensions are as follows.
+\begin{center}
+\begin{tabular}{@{}llccc@{}}
+\hline
+& & & \multicolumn{2}{c}{$\dim U_v(E)$}\\
+$\deg v$ & Frobenius on $\Omega$ & $\dim H^1(F_v,V)$ & $3\mid v(d)$ & $3\nmid v(d)$\\
+\hline
+odd & identity or $3$-cycle & $1$ & $1$ & $0$\\
+odd & transposition & $1$ & $0$ & $1$\\
+even & identity or $3$-cycle & $2$ & $1$ & $1$ (transverse)\\
+even & transposition & $0$ & $0$ & $0$\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Choosing the three branch fields and the auxiliary primes}\label{two:parameters}
+
+Fix $b\in k[r]$. Choose $s=r^{2^j}$ with $3\deg s>\deg b$ if $b\ne0$, and set $c=b+s^3$.
+Then $c$ is a nonconstant polynomial. It is a cube at infinity, since
+$c=s^3(1+b/s^3)$ and a unit with residue $1$ is a cube by Hensel's lemma.
+
+\begin{proposition}[Prescribing the branch fields]\label{two:params}
+There are distinct monic irreducible polynomials $A_1,A_2,B_1,B_2,B_3$ of odd degree,
+all prime to $c$, and $w_1,w_2,w_3\in k[r]$ with the following properties.
+Put $\lambda_i=c(1+cw_i^3)^3$, let $M_i$ be the splitting field of
+$z^3+z+\lambda_i$, and write $\chi_i,\psi_i$ for the characters of
+Lemma~\ref{two:marked}. Write $\Omega_i$ for the three roots of $f_{\lambda_i}$,
+identified by reciprocation with the three roots of this cubic.
+\begin{enumerate}
+\item At $B_i$, $v_{B_i}(\lambda_i)=3$. At $B_j$ for $j\ne i$,
+$\lambda_i$ is a unit and $z^3+z+\lambda_i$ is irreducible modulo $B_j$.
+\item At $A_i$ for $i=1,2$, $\lambda_i$ is a unit with
+$\operatorname{Tr}_{\kappa(A_i)/\mathbb F_2}(1/\lambda_i)=0$ and
+$v_{A_i}(\lambda_j)=3$ for $j\ne i$.
+\end{enumerate}
+Each $M_i/F$ has Galois group $S_3$. Its sign character $\chi_i$ ramifies at $B_i$,
+where the other two splitting fields are unramified. For $i=1,2$, Frobenius at $A_i$
+is a transposition on $\Omega_i$ and the characters $\chi_j$ for $j\ne i$ are ramified there.
+\end{proposition}
+\begin{proof}
+Choose five such primes outside the finite support of $c$, with $\deg A_i\ge3$.
+There are irreducibles over $\mathbb F_2$ of each positive degree.
+Write $P$ for any one of these primes. Cubing permutes $\kappa(P)$ because
+$\#\kappa(P)\equiv2\bmod3$. Thus
+$w\mapsto\bar c(1+\bar c w^3)^3$ permutes $\kappa(P)$.
+To obtain an irreducible reduction, choose a $\rho$ omitted by
+$z\mapsto z^3+z$ on $\kappa(P)$. Such a $\rho$ exists because $0$ and $1$ have the
+same image, and $\rho\ne0$ since $0$ lies in the image.
+The cubic $z^3+z+\rho$ has no root in $\kappa(P)$ and hence is irreducible.
+At $A_i$, the trace kernel contains a nonzero element since $\deg A_i\ge3$.
+Prescribe $\lambda_i$ modulo $A_i$ to be its reciprocal.
+
+To prescribe a triple zero, first solve $1+\bar c\bar w^3=0$. Its derivative with
+respect to $w$ is $\bar c\bar w^2\ne0$. As the lift of $\bar w$ modulo $P^2$
+varies, $(1+cw^3)/P$ takes every residue modulo $P$. Choose a nonzero one.
+This gives $v_P(1+cw^3)=1$. The Chinese remainder theorem now gives each $w_i$
+with all its prescribed residues. In particular all $\lambda_i$ are nonzero.
+
+Irreducibility at any $B_j$ with $j\ne i$ makes the Galois group transitive.
+Lemma~\ref{two:roots} gives the asserted ramification and shows that $\chi_i$
+is nontrivial. A transitive subgroup of $S_3$ with nontrivial sign is $S_3$.
+At $A_i$ the absolute trace of $1+1/\lambda_i$ is $1$, since $\deg A_i$ is odd.
+By Lemma~\ref{two:marked} Frobenius is an odd permutation.
+\end{proof}
+
+Write $V_i=\mathbb F_3(\chi_i)$ and let $\alpha_i$ denote the class of its
+three-point torsor. Set $L=M_1M_2M_3F'$ and $\Gamma=\operatorname{Gal}(L/F)$.
+
+\begin{lemma}[Independence and inflated classes]\label{two:indep}
+The natural map $\Gamma\to S_3^3\times C_2$ is an isomorphism, with $C_2$ acting on $F'$.
+Moreover
+\[
+ H^1(\Gamma,V_i)=\mathbb F_3\alpha_i,\qquad
+ \alpha_i\ne0,\qquad H^1(\Gamma,V_i\otimes\eta)=0 .
+\]
+\end{lemma}
+\begin{proof}
+For each $i$, the compositum of the other two splitting fields and the full constant
+extension $\overline{\mathbb F}_2(r)$ is unramified at $B_i$. Its intersection with $M_i$
+is Galois over $F$. Every nontrivial Galois subextension of the $S_3$-extension $M_i/F$
+contains the quadratic field of $\chi_i$, which ramifies at $B_i$. The intersection
+is therefore $F$. Adjoining the fields successively gives the claimed direct product.
+
+The kernel of projection to the $i$th $S_3$ acts trivially on $V_i$ and has
+abelianization of exponent two. Inflation--restriction therefore identifies
+$H^1(\Gamma,V_i)$ with $H^1(S_3,\mathbb F_3(\mathrm{sgn}))$. Restricting to
+$A_3$ identifies the latter group with
+$\operatorname{Hom}(A_3,\mathbb F_3)^{S_3/A_3}$, because $2$ is invertible in
+$\mathbb F_3$. A transposition acts by inversion on $A_3$ and by $-1$ on the
+coefficients, so this space has dimension one. The torsor of branch points has no
+fixed point by transitivity, and hence its class spans it. For $V_i\otimes\eta$
+the last $C_2$ acts by $-1$. Its invariants and its positive-degree cohomology vanish,
+so inflation--restriction gives the last equality.
+\end{proof}
+
+\begin{lemma}[Primes with prescribed Frobenius and localizations]\label{two:prime}
+Given a finite set $\mathcal S$ of monic primes, one may prescribe independently
+the Frobenius conjugacy classes in all three $M_i/F$, the degree modulo $6$, and
+the residue in $\kappa(P)^\times/(\kappa(P)^\times)^3$ for every $P\in\mathcal S$
+of a new monic prime $\pi$ outside any given finite set and outside $\mathcal S$.
+Suppose the prescribed degree is even and the Frobenius on $M_i$ is the identity.
+Given
+\[
+ \beta_+\in H^1(F,V_i)\setminus\mathbb F_3\alpha_i,\qquad
+ 0\ne\beta_-\in H^1(F,V_i\otimes\eta),
+\]
+one may also require that the restrictions of both classes to $F'$ have unramified,
+nonzero localization at each of the two places of $F'$ over $\pi$.
+\end{lemma}
+\begin{proof}
+Put $U_+=V_i$ and $U_-=V_i\otimes\eta$. In the case with additional classes,
+their restrictions to $G_L$ are nonzero $\Gamma$-equivariant homomorphisms by
+Lemma~\ref{two:indep} and inflation--restriction. Their joint image projects onto
+each factor of $U_+\oplus U_-$ and equals that direct sum. Indeed, a proper
+subspace surjecting onto both lines would be the graph of a $\Gamma$-equivariant
+isomorphism, whereas the last $C_2$ acts on the two lines by opposite signs.
+
+For cocycles $b_+,b_-$ representing the classes, let $N$ be the fixed field
+of the kernel of $\sigma\mapsto(b_+(\sigma),b_-(\sigma),\bar\sigma)$, where
+$\bar\sigma$ is its image in $\Gamma$. The image contains the full translation
+subgroup by the preceding paragraph and projects onto $\Gamma$, hence it is
+$(U_+\oplus U_-)\rtimes\Gamma$. Each $U_\pm$ has zero coinvariants since its
+character is nontrivial. Thus the abelianization is $\Gamma^{\mathrm{ab}}=C_2^4$.
+When no classes are prescribed, take $N=L$, with the same abelianization.
+
+Let $R$ be the maximal exponent-three subextension of the Carlitz cyclotomic
+extension of conductor $\prod_{P\in\mathcal S}P$, with $R=F$ for
+$\mathcal S=\varnothing$. By the Carlitz Artin map and the Chinese remainder
+theorem, $\operatorname{Gal}(R/F)$ is the product of the specified residue
+quotients and Frobenius at $\pi$ is the tuple of classes of $\pi$.
+The full cyclotomic field is the compositum of the extensions of conductor $P$.
+In each, the decomposition group at infinity is
+$\mathbb F_2^\times=1$ \cite[pp.~61--62 and Proposition~1(i)]{NX}.
+Thus the rational place at infinity splits completely in $R$, and its exact
+constant field is $\mathbb F_2$. In particular $R$ and
+$F_6=\mathbb F_{64}(r)$ are linearly disjoint over $F$. The intersection
+$N\cap RF_6$ is abelian over $F$ of exponent dividing two. The maximal such
+subextension of $RF_6/F$ is the constant quadratic extension $F'$, since
+$\operatorname{Gal}(RF_6/F)=\operatorname{Gal}(R/F)\times C_6$. As
+$F'\subset N$, this intersection is exactly $F'$.
+
+Choose $\gamma\in\Gamma$ with the prescribed branch components and with
+constant component given by the prescribed degree parity. The latter condition
+is precisely the compatibility on $F'$ with the prescribed degree modulo six.
+The congruences prescribe an element of $\operatorname{Gal}(R/F)$ independently.
+If classes are prescribed, lift $\gamma$ to $(u_+,u_-,\gamma)$ in
+$\operatorname{Gal}(N/F)$ with $u_+,u_-$ nonzero. All the chosen elements extend
+to one element of $\operatorname{Gal}(NRF_6/F)$ by the intersection calculation.
+Function-field Chebotarev \cite[Theorem~9.13A]{Rosen} supplies unramified monic
+primes with its Frobenius conjugacy class, avoiding the excluded finite set.
+
+In the additional case $\gamma$ acts trivially on $U_\pm$. The evaluation
+of each unramified cohomology class on a representative of Frobenius is
+therefore $u_\pm$, with no ambiguity from a coboundary. Conjugating the
+representative multiplies each value by the corresponding character and
+preserves nonvanishing. Both completions of $F'$ over $\pi$ have residue
+degree one over $F_\pi$ because $\deg\pi$ is even, giving the asserted
+localizations. On identifying the two copies of $V_i$ over $F'$, the two
+classes lie in the $+$ and $-$ eigenspaces of the constant involution
+respectively.
+\end{proof}
+
+\subsubsection{A common twist for the three cubic curves}\label{two:surgery}
+
+For $a\in F^\times$ write $C_i^a$ for the curve
+$y^3=a c^{i-1}f_{\lambda_i}(x)$ and $E_i^a$ for its Jacobian. Write
+\[
+ S_i^+(a)=\Sel_{\phi}(E_i^a/F),\qquad
+ S_i^-(a)=\Sel_{\phi^\vee}((E_i^a)^\eta/F),\qquad
+ D_i(a)=\dim S_i^+(a)-\dim S_i^-(a).
+\]
+Dimensions are over $\F_3$. These two Selmer groups are subspaces of
+$H^1(F,V_i)$ and $H^1(F,V_i\otimes\eta)$, respectively. By the
+restriction and corestriction argument of Lemma~\ref{oddcyc:descent},
+their direct sum identifies with $\Sel_{\varpi}(E_i^a/F')$. They are
+finite by the Kummer sequence, finite generation of $E_i^a(F')$, and
+Lemma~\ref{two:geometry}.
+Denote by $\mathcal S(a)$ the finite set of monic primes dividing
+$\lambda_1\lambda_2\lambda_3$ or satisfying $3\nmid v_P(a)$.
+Outside $\mathcal S(a)$ all three Jacobians have good reduction at finite
+places by Lemma~\ref{two:local}, since $c$ divides each $\lambda_i$.
+
+\begin{lemma}[The initial marked classes]\label{two:initial}
+For each $i$, the curve $C_i^1$ has a point over every completion of $F$,
+and $\alpha_i\in S_i^+(1)$.
+\end{lemma}
+\begin{proof}
+At infinity take $x=0$, since $f_{\lambda_i}(0)=1$ and $c$ is a cube there.
+At a finite zero of $\lambda_i$ take a branch point, using
+Lemma~\ref{two:roots}. At all other finite places $c$ and $\lambda_i$ are
+units. The reduced plane cubic is smooth. Its genus is one, so the Weil
+bound gives at least $q_v+1-2\sqrt{q_v}>0$ residue points. A smooth
+point lifts by Hensel's lemma. By Lemma~\ref{two:marked}, the image of
+$\alpha_i$ in $H^1(F,E_i^1)$ is the class of $C_i^1$. It vanishes
+everywhere locally, which is precisely the local Kummer condition on
+$\alpha_i$.
+\end{proof}
+
+\begin{lemma}[Local changes in the Selmer difference]\label{two:twist}
+Let $a,e\in F^\times$, with $e$ a cube at infinity, and let
+$\Sigma=\{P:3\nmid v_P(e)\}$ among finite places. Suppose $e$ is a
+local cube at $\mathcal S(a)\smallsetminus\Sigma$. Fix $i$ and suppose
+that at every $v\in\Sigma$ either $\chi_i$ is ramified or
+$v(\lambda_i)=0$ and $3\mid v(a)$. The local conditions agree away from
+$\Sigma$, and $D_i(ae)-D_i(a)$ is the sum, over $v\in\Sigma$, of
+\[
+ \begin{cases}
+ -1 & \deg v\text{ odd and }\chi_{i,v}=1,\\
+ +1 & \deg v\text{ odd and }\chi_{i,v}=\eta_v,\\
+ 0  & \deg v\text{ even or }\chi_{i,v}\text{ ramified}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For each twist, the local $\phi$- and $\phi^\vee$-Kummer images are exact
+annihilators under the Tate pairing between $H^1(F_v,V_i)$ and
+$H^1(F_v,V_i\otimes\eta)$
+\cite[Ch.~I, Corollary~2.3, Theorem~3.4 and Remark~3.6]{Milne}.
+The two kernel modules and their pairing have the same identification
+for both twists: over a splitting field the cubic twist is an
+isomorphism of polarized Jacobians, and its cocycle fixes both kernels.
+The Poitou--Tate comparison in Proposition~\ref{oddcyc:wiles}
+therefore applies to these order-three modules in characteristic two.
+It gives the change of $D_i$ as the sum of the changes of the dimensions
+of the local $\phi$-Kummer images.
+
+At a place where $e$ is a cube the identification comes from a local
+isomorphism of curves. At any remaining place outside $\Sigma$ both
+images are the unramified subgroup by Lemma~\ref{two:local}. At a place
+in $\Sigma$ where $\chi_i$ ramifies the local cohomology is zero for both
+kernels. Otherwise $\lambda_i$ and $c$ are units,
+$3\mid v(ac^{i-1})$, and $3\nmid v(aec^{i-1})$.
+Lemma~\ref{two:local} gives the change as
+$[\chi_{i,v}=\eta_v]-[\chi_{i,v}=1]$, where brackets denote indicators.
+This vanishes at even-degree places since $\eta_v=1$ there.
+\end{proof}
+
+\begin{proposition}[Equalizing the parities]\label{two:parity}
+A choice of $a$ that is a cube at infinity gives
+$\alpha_i\in S_i^+(a)$ for all $i$ and
+$D_1(a)\equiv D_2(a)\equiv D_3(a)\pmod 2$.
+\end{proposition}
+\begin{proof}
+Start with $a=1$. For each $i=1,2$ whose parity differs from that of
+$D_3(a)$, use its distinguished prime $A_i$ from
+Proposition~\ref{two:params}. By Lemma~\ref{two:prime} choose a new monic
+prime $P\notin\mathcal S(a)$ of even degree with
+$\deg P\equiv-\deg A_i\pmod3$, acting as a transposition on each
+$\Omega_j$. At every even-degree prime of $\mathcal S(a)$ prescribe
+$P$ to have residue $A_i^{-1}$ modulo cubes. Put $e=A_iP$, identifying
+$A_i$ with its monic generator. This is a cube at infinity since it is
+monic and its degree is divisible by three. At every finite prime in
+$\mathcal S(a)\smallsetminus\{A_i\}$ it is a unit and a local cube:
+at even degrees this follows by Hensel's lemma from the residue
+condition; at odd degrees every unit is a cube.
+
+At $A_i$ the $i$th curve has good reduction, and Frobenius on its roots
+is a transposition. The other two characters are ramified there.
+At $P$ all three local cohomology groups vanish by
+Lemma~\ref{two:local}. Thus multiplying $a$ by $e$ raises $D_i$ by one
+and fixes the other two differences. The $i$th new local condition at
+$A_i$ is the entire one-dimensional space; the other two modules have
+zero local cohomology there. All marked classes consequently remain.
+The unused distinguished prime has not divided any twisting factor, so
+the procedure applies there if required.
+\end{proof}
+
+\begin{proposition}[Adjusting all three differences]\label{two:adjust}
+There is an $a\in F^\times$, a cube at infinity, with
+$\alpha_i\in S_i^+(a)$ and $D_i(a)=1$ for $i=1,2,3$.
+\end{proposition}
+\begin{proof}
+Start with Proposition~\ref{two:parity}. For any vector
+$(\epsilon_1,\epsilon_2,\epsilon_3)\in\{1,-1\}^3$, use
+Lemma~\ref{two:prime} to choose a fresh prime $P$ of degree $3$ modulo
+$6$, with cube residue at the even-degree primes of $\mathcal S(a)$.
+Prescribe a transposition on $\Omega_i$ when $\epsilon_i=1$ and the
+identity when $\epsilon_i=-1$. As above, $P$ is a local cube at every
+place in $\mathcal S(a)$ and at infinity. Lemma~\ref{two:twist} yields
+$D_i(aP)=D_i(a)+\epsilon_i$. In the transposition case the new local
+condition is the full space. In the identity case it is zero, but the
+branch polynomial splits locally, so $\alpha_i$ restricts to zero by
+Lemma~\ref{two:marked}. Thus every move preserves all marked classes.
+
+The permitted moves include their own negatives. Their sums include
+twice each coordinate vector, for example
+$(1,1,1)+(1,-1,-1)=(2,0,0)$. Hence they generate every vector whose
+three coordinates have the same parity: subtract $(1,1,1)$ if those
+coordinates are odd. This applies to $(1-D_1,1-D_2,1-D_3)$.
+\end{proof}
+
+\begin{proposition}[Removing pairs of Selmer classes]\label{two:kill}
+A common twist $a\in F^\times$, a cube at infinity, satisfies
+$\Sel_{\varpi}(E_i^a/F')=\F_3\alpha_i$ for all three indices $i$.
+\end{proposition}
+\begin{proof}
+Begin with Proposition~\ref{two:adjust} and fix an index $i$ for which
+the Selmer group over $F'$ is larger than the marked line. Since $D_i=1$
+and $\alpha_i\ne0$, choose $\beta_+\in S_i^+(a)\smallsetminus\F_3\alpha_i$
+and $0\ne\beta_-\in S_i^-(a)$. Lemma~\ref{two:prime} gives a new monic
+prime $P\notin\mathcal S(a)$ of degree divisible by six, a cube at all
+even-degree primes in $\mathcal S(a)$, whose Frobenius is the identity
+on $\Omega_i$ and a transposition on the other two branch sets.
+Choose it so that both classes have nonzero unramified localization at
+$P$. The even-degree prime splits in $F'/F$, so its two completions
+upstairs are both $F_P$ and the nonzero evaluations furnished by the
+lemma are evaluations over $F_P$ itself. As before $P$ is a cube at all
+protected places and at infinity.
+
+For $j\ne i$ both local cohomology groups at $P$ vanish, so multiplying
+$a$ by $P$ leaves both of the $j$th Selmer groups unchanged. For $i$ the
+local cohomology for each of the mutually dual modules has dimension
+two. Denote the old and new plus Kummer lines at $P$ by $W$ and $W'$.
+They are distinct by Lemma~\ref{two:local}. The old and new minus
+lines are $W^\perp$ and $(W')^\perp$ by local duality, and are also
+distinct. At every other place the Kummer conditions agree on both
+sides, by Lemma~\ref{two:twist}.
+
+Let $x$ be a new plus Selmer class. Pairing it with the old minus class
+$\beta_-$ gives zero at every place other than $P$, by the local
+annihilator property. The sum of the local invariants vanishes by
+global reciprocity, hence $x_P$ annihilates $(\beta_-)_P$.
+This nonzero vector spans $W^\perp$, so $x_P\in W$; since also
+$x_P\in W'$, it vanishes. Conversely every old plus class vanishing at
+$P$ satisfies the new conditions. Interchanging plus and minus and using
+$(\beta_+)_P\ne0$ gives the same result for the minus classes. Thus the
+two new Selmer groups are precisely the kernels of localization at $P$
+on their old groups. Each loses one dimension because each old
+localization hits a nonzero vector in a line. The marked class stays:
+the branch polynomial splits at $P$. In particular $D_i$ stays equal to
+one. Repeat with fresh primes until $S_i^-=0$, and then repeat for the
+remaining indices. Finiteness of the Selmer groups makes the process
+terminate, and the last plus group at each index is its marked line.
+\end{proof}
+
+\subsubsection{From the Selmer lines to affine points}\label{two:end}
+
+\begin{proposition}[Rational points on the final cubic]\label{two:points}
+Fix $i$ and $a\in F^\times$. If
+$\Sel_{\varpi}(E_i^a/F')=\mathbb F_3\alpha_i$, then
+$C_i^a(F)$ is infinite. In particular the affine equation of $C_i^a$
+has a solution $(x_i,y_i)\in F^2$ with $y_i\ne0$.
+\end{proposition}
+
+\begin{proof}
+Write $C=C_i^a$ and $E=E_i^a$. Lemma~\ref{two:geometry} gives
+finiteness of $\Sha(E/F')[3^\infty]$. Apply
+Lemma~\ref{oddcyc:ct} with $O=\mathbb Z_3[\zeta]$. Its proof applies
+here because the quotient by $\zeta$ has genus zero, the principal
+polarization descends to $F$, and $\tau$ acts on $O$ by conjugation.
+The odd prime in the Cassels--Tate pairing is $3$, which is invertible
+in $F'$. Thus $\Sha(E/F')[3^\infty]=0$.
+
+Let $\xi\in H^1(F,E)$ be the image of the marked class
+$\alpha_i\in H^1(F,V_i)$. By Lemma~\ref{two:marked} it is the
+torsor class of $C$ and is killed by $3$. Over $F'$ its image is
+locally trivial by the Selmer condition, so the preceding vanishing
+gives $\operatorname{res}_{F'/F}\xi=0$. Corestriction then gives
+$2\xi=0$; consequently $\xi=0$. A point of $C(F)$ identifies $C$ with
+$E$ over $F$.
+
+To find a point off the branch and infinity loci, we show that
+$E(F)$ is infinite. The character $\chi_i$ is ramified at $B_i$,
+whereas $F'/F$ is unramified. Thus $V_i^{G_{F'}}=0$, and
+$\varpi^2=-3$ gives $E(F')[3]=0$. The nonzero marked class
+remains nonzero over $F'$ by restriction and corestriction. The Kummer
+sequence and the vanishing just proved identify this Selmer line with
+$E(F')/\varpi E(F')$. Choose $P\in E(F')$ representing its nonzero
+class. Every torsion point of $E(F')$ has order coprime to $3$ and
+therefore belongs to $3E(F')\subseteq\varpi E(F')$. Hence $P$ has
+infinite order. The two points
+\[
+                 P+\tau P,\qquad \varpi(P-\tau P)
+\]
+are $F$-rational since $\tau(\varpi)=-\varpi$. At least one has
+infinite order. Otherwise the finite kernel of $\varpi$ would imply
+that $P-\tau P$ is torsion, and adding $P+\tau P$ would give that
+$2P$ is torsion. Thus $C(F)$ is infinite. Only three geometric points
+have $y=0$, and at most three lie over $x=\infty$.
+\end{proof}
+
+\begin{proposition}[The pole predicate in characteristic two]\label{two:positive}
+For $K=\kappa(t)$ with $\kappa$ any finite field of characteristic two,
+the existential predicate $\Phi_u$ of
+\eqref{two:input}--\eqref{two:witness} satisfies
+\eqref{Phi1} and~\eqref{Phi2} with $\ell=3$, uniformly in $\kappa$.
+\end{proposition}
+
+\begin{proof}
+For the positive implication, take $F=\mathbb F_2(r)$, $u=r$ and
+$b=P(r)$ with $P\in\mathbb F_2[T]$. Proposition~\ref{two:params}
+supplies the parameters $s=r^{2^j},c,w_i,\lambda_i$ with
+$c\lambda_1\lambda_2\lambda_3\ne0$. Propositions~\ref{two:adjust}
+and~\ref{two:kill} supply a single multiplier $a\in F^\times$ giving
+all three marked Selmer lines. By Proposition~\ref{two:points} each
+$C_i^a$ has an affine $F$-point with $y_i\ne0$, so the equations and
+nonvanishing conditions in \eqref{two:witness} hold with $\delta=a^{-1}$.
+
+For nonconstant $u\in K$ apply the embedding $F\hookrightarrow K$,
+$r\mapsto u$, to these elements. It preserves the field equations and
+nonvanishing, and $\varphi_0(u,u^{2^j})$ holds in $K$.
+This proves the positive implication for
+every $P(u)\in\mathbb F_2[u]$. Lemma~\ref{two:pole} proves the
+negative implication directly at each place of $K$.
+\end{proof}
+
+\pdfbookmark[0]{References}{bibliography}
+\begingroup\small
+
+\begin{thebibliography}{BGW17}
+\setlength{\itemsep}{0pt}
+
+\bibitem[Abh03]{Abhyankar}
+S.~S.~Abhyankar. Galois theory of special trinomials. \emph{Rev. Mat. Iberoam.} \textbf{19},
+265--286, 2003.
+\href{https://doi.org/10.4171/rmi/346}{Article}.
+
+\bibitem[BE19]{BE}
+L.~Bary-Soroker and A.~Entin. Explicit Hilbert's irreducibility theorem in function fields,
+preprint, version~1, 2019.
+\href{https://arxiv.org/abs/1912.05162v1}{arXiv:1912.05162v1}. \href{https://doi.org/10.1090/conm/767/15402}{Published version}.
+
+\bibitem[BGW17]{BGW}
+M.~Bhargava, B.~H.~Gross and X.~Wang. A positive proportion of locally soluble hyperelliptic curves
+over $\mathbb Q$ have no point over any odd degree extension, with an appendix by T.~Dokchitser and
+V.~Dokchitser. \emph{J. Amer. Math. Soc.} \textbf{30}, 451--493, 2017.
+\href{https://doi.org/10.1090/jams/863}{Article}.
+
+\bibitem[CS21]{CTSBrauer}
+J.-L.~Colliot-Thélène and A.~N.~Skorobogatov. \emph{The Brauer--Grothendieck Group}, Ergeb. Math.
+Grenzgeb. (3) \textbf{71}, Springer, 2021.
+\href{https://doi.org/10.1007/978-3-030-74248-5}{Book}.
+
+\bibitem[Con06]{ConradLN}
+B.~Conrad. Chow's \(K/k\)-image and \(K/k\)-trace, and the Lang--Néron theorem. \emph{Enseign. Math.
+(2)} \textbf{52}, 37--108, 2006.
+\href{https://doi.org/10.5169/seals-2226}{Article}.
+
+\bibitem[CCH05]{CCHRoots}
+B.~Conrad, K.~Conrad and H.~Helfgott. Root numbers and ranks in positive characteristic. \emph{Adv.
+Math.} \textbf{198}, 684--731, 2005.
+\href{https://doi.org/10.1016/j.aim.2005.06.013}{Article}.
+
+\bibitem[Con26]{ConradPSL}
+K.~Conrad. Simplicity of \(\mathrm{PSL}_n(F)\), undated expository note, accessed 20 November 2026.
+\href{https://kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf}{Full text}.
+
+\bibitem[CFS10]{CFS}
+J.~E.~Cremona, T.~A.~Fisher and M.~Stoll. Minimisation and reduction of 2-, 3- and 4-coverings of elliptic curves.
+\emph{Algebra Number Theory} \textbf{4}, 763--820, 2010.
+\href{https://doi.org/10.2140/ant.2010.4.763}{Full text}.
+
+\bibitem[Cre13]{CreutzPic}
+B.~Creutz. Explicit descent in the Picard group of a cyclic cover of the projective line, in
+\emph{Algorithmic Number Theory (ANTS X)}, Open Book Ser. \textbf{1}, 295--315, 2013.
+\href{https://doi.org/10.2140/obs.2013.1.295}{Chapter}.
+
+\bibitem[Daa25]{DaansFrob}
+N.~Daans. Decidability of polynomial equations over function fields in positive characteristic,
+preprint, version~2, 2025.
+\href{https://arxiv.org/abs/2509.02290v2}{arXiv:2509.02290v2}.
+
+\bibitem[Fpt-A]{FptA}
+Arno Fehm. Existential definability in $\mathbb{F}_p(t)$.
+Project repository: \href{https://github.com/Arno-Fehm/Fpt}{GitHub}.
+
+\bibitem[Fis22]{FisherBQ}
+T.~Fisher. On binary quartics and the Cassels--Tate pairing. \emph{Res. Number Theory} \textbf{8},
+article~74, 2022.
+\href{https://doi.org/10.1007/s40993-022-00376-z}{Article}.
+
+\bibitem[HS16]{HS}
+Y.~Harpaz and A.~N.~Skorobogatov. Hasse principle for Kummer varieties. \emph{Algebra \& Number
+Theory} \textbf{10}, 813--841, 2016.
+\href{https://doi.org/10.2140/ant.2016.10.813}{Article}.
+
+\bibitem[KMR13]{KMR}
+Z.~Klagsbrun, B.~Mazur and K.~Rubin. Disparity in Selmer ranks of quadratic twists of elliptic
+curves. \emph{Ann. of Math.} \textbf{178}, 287--320, 2013.
+\href{https://doi.org/10.4007/annals.2013.178.1.5}{Article}.
+
+\bibitem[KW19]{KW}
+T.~Kleinjung and B.~Wesolowski. A new perspective on the powers of two descent for discrete
+logarithms in finite fields, in \emph{Algorithmic Number Theory (ANTS XIII)}, Open Book Ser.
+\textbf{2}, 343--352, 2019.
+\href{https://doi.org/10.2140/obs.2019.2.343}{Article}.
+
+\bibitem[KPV26]{KPV}
+A.~Kozachinskiy, H.~Pasten and X.~Vidaux. Why should \(\mathbb Z\) be Diophantine in \(\mathbb Q\)?
+Preprint, version~1, 2026.
+\href{https://arxiv.org/abs/2611.17124v1}{arXiv:2611.17124v1}.
+
+\bibitem[LN97]{LN}
+R.~Lidl and H.~Niederreiter. \emph{Finite Fields}, 2nd ed., Encyclopedia of Mathematics and its
+Applications \textbf{20}, Cambridge University Press, 1997.
+\href{https://doi.org/10.1017/CBO9780511525926}{Book}.
+
+\bibitem[MR07]{MRLocal}
+B.~Mazur and K.~Rubin. Finding large Selmer rank via an arithmetic theory of local constants.
+\emph{Ann. of Math.} \textbf{166}, 579--612, 2007.
+\href{https://doi.org/10.4007/annals.2007.166.579}{Article}.
+
+\bibitem[MR10]{MRTwists}
+B.~Mazur and K.~Rubin. Ranks of twists of elliptic curves and Hilbert's tenth problem. \emph{Invent.
+Math.} \textbf{181}, 541--575, 2010.
+\href{https://doi.org/10.1007/s00222-010-0252-0}{Article}.
+
+\bibitem[Mil67]{Milne_thesis}
+J.~S.~Milne. \emph{The conjectures of Birch and Swinnerton-Dyer for constant abelian varieties over function fields}, Ph.D. thesis, Harvard University, May 1967.
+\href{https://www.jmilne.org/math/articles/1967.html}{Author's notes}.
+
+\bibitem[Mil68]{MilneConstant}
+J.~S.~Milne. The Tate--\v{S}afarevi\v{c} group of a constant abelian variety. \emph{Invent. Math.}
+\textbf{6}, 91--105, 1968. Theorem~3 and Remark~(2) on p.~103.
+\href{https://doi.org/10.1007/BF01389836}{Article}.
+
+\bibitem[Mil06]{Milne}
+J.~S.~Milne. \emph{Arithmetic Duality Theorems}, 2nd ed., Part~I, BookSurge, 2006.
+\href{https://jmilne.org/math/Books/adt.html}{Full text}.
+
+\bibitem[Mor15]{MorganThesis}
+A.~J.~Morgan. \emph{2-Selmer parity for Jacobians of hyperelliptic curves in quadratic extensions}, Ph.D. thesis, University of Bristol, 2015.
+\href{https://amorgan516.github.io/files/pdfs/phd_thesis/thesis.pdf}{Full text}.
+
+\bibitem[NX97]{NX}
+H.~Niederreiter and C.~Xing. Cyclotomic function fields, Hilbert class fields, and global function
+fields with many rational places. \emph{Acta Arith.} \textbf{79}, 59--76, 1997.
+\href{https://doi.org/10.4064/aa-79-1-59-76}{Article}.
+
+\bibitem[Phe00]{PheidasPoles}
+T.~Pheidas. An effort to prove that the existential theory of $\mathbb Q$ is undecidable,
+in \emph{Hilbert's Tenth Problem: Relations with Arithmetic and Algebraic Geometry},
+Contemp. Math. \textbf{270}, Amer. Math. Soc., 237--252, 2000.
+\href{https://doi.org/10.1090/conm/270/04376}{Chapter}.
+
+\bibitem[PR12]{PR}
+B.~Poonen and E.~Rains. Random maximal isotropic subspaces and Selmer groups. \emph{J. Amer. Math.
+Soc.} \textbf{25}, 245--269, 2012.
+\href{https://doi.org/10.1090/S0894-0347-2011-00710-8}{Article}.
+
+\bibitem[PS97]{PoonenSchaeferSeven}
+B.~Poonen and E.~F.~Schaefer. Explicit descent for Jacobians of cyclic covers of the projective
+line. \emph{J. Reine Angew. Math.} \textbf{488}, 141--188, 1997.
+\href{https://doi.org/10.1515/crll.1997.488.141}{Article}.
+
+\bibitem[PS99]{PS}
+B.~Poonen and M.~Stoll. The Cassels--Tate pairing on polarized abelian varieties. \emph{Ann. of
+Math.} \textbf{150}, 1109--1149, 1999.
+\href{https://doi.org/10.2307/121064}{Article}.
+
+\bibitem[Ros02]{Rosen}
+M.~Rosen. \emph{Number Theory in Function Fields}, Graduate Texts in Mathematics \textbf{210},
+Springer, 2002.
+\href{https://doi.org/10.1007/978-1-4757-6046-0}{Book}.
+
+\bibitem[SS05]{SSD}
+A.~N.~Skorobogatov and P.~Swinnerton-Dyer. 2-descent on elliptic curves and rational points on
+certain Kummer surfaces. \emph{Adv. Math.} \textbf{198}, 448--483, 2005.
+\href{https://doi.org/10.1016/j.aim.2005.06.005}{Article}.
+
+\bibitem[Sta26]{Stacks}
+The Stacks Project Authors. \emph{The Stacks Project}, 2026.
+\href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz}, \href{https://stacks.math.columbia.edu/tag/0BS6}{Riemann--Roch}, \href{https://stacks.math.columbia.edu/tag/0H2V}{very ampleness}, and \href{https://stacks.math.columbia.edu/tag/0FD6}{Bertini}.
+
+\bibitem[Sti09]{Sticht}
+H.~Stichtenoth. \emph{Algebraic Function Fields and Codes}, 2nd ed., Graduate Texts in Mathematics
+\textbf{254}, Springer, 2009.
+\href{https://doi.org/10.1007/978-3-540-76878-4}{Book}.
+
+\bibitem[Tat75]{TateAlgorithm}
+J.~Tate. Algorithm for determining the type of a singular fiber in an elliptic pencil, in
+\emph{Modular Functions of One Variable IV}, Lecture Notes in Math. \textbf{476}, Springer, 33--52,
+1975.
+\href{https://doi.org/10.1007/BFb0097582}{Chapter}.
+
+\bibitem[TY14]{TY}
+F.~Trihan and S.~Yasuda. The \(\ell\)-parity conjecture for abelian varieties over function fields
+of characteristic \(p>0\). \emph{Compos. Math.} \textbf{150}, 507--522, 2014.
+\href{https://doi.org/10.1112/S0010437X13007501}{Article}.
+
+\bibitem[Yu16]{Yu}
+M.~Yu. Selmer ranks of twists of hyperelliptic curves and superelliptic curves. \emph{J. Number
+Theory} \textbf{160}, 148--185, 2016.
+\href{https://doi.org/10.1016/j.jnt.2015.08.009}{Article}.
+
+\end{thebibliography}\endgroup
+\end{document}
+
